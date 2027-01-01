@@ -13,13 +13,18 @@
   "application": [
     {
       "targets": ["tanmatsu"],
-      "revision": 4,
+      "revision": 5,
       "external_only": true,
       "type": "script",
       "interpreter": "at.cavac.graceloader",
       "executable": "app.so",
       "assets": [
-        {"source_file": "app.so", "target_file": "app.so"}
+        {"source_file": "app.so", "target_file": "app.so"},
+        {"source_file": "modules/barista.so", "target_file": "modules/barista.so"},
+        {"source_file": "modules/tinystories.so", "target_file": "modules/tinystories.so"},
+        {"source_file": "models.json", "target_file": "models.json"},
+        {"source_file": "barista_model.bin", "target_file": "barista_model.bin"},
+        {"source_file": "tinystories_model.bin", "target_file": "tinystories_model.bin"}
       ]
     }
   ]
