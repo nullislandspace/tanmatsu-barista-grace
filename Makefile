@@ -146,8 +146,10 @@ install: modules
 	for so in $(BUILD)/modules/*.so; do cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/modules/$$(basename $$so) ../../$$so; done
 	@echo "Uploading models.json..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/models.json ../../models.json
-	@echo "Uploading model.bin..."
-	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/model.bin ../../models/barista/assets/model.bin
+	@echo "Uploading barista_model.bin..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/barista_model.bin ../../models/barista/assets/model.bin
+	@echo "Uploading tinystories_model.bin..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/tinystories_model.bin ../../models/tinystories/assets/model.bin
 	@echo "=== Installation complete ==="
 
 GRACELOADER_SLUG ?= at.cavac.graceloader
@@ -205,7 +207,8 @@ apprepo: modules
 	mkdir -p $(APP_REPO_PATH)/modules
 	cp $(BUILD)/modules/*.so $(APP_REPO_PATH)/modules/
 	cp models.json $(APP_REPO_PATH)/models.json
-	cp models/barista/assets/model.bin $(APP_REPO_PATH)/model.bin
+	cp models/barista/assets/model.bin $(APP_REPO_PATH)/barista_model.bin
+	cp models/tinystories/assets/model.bin $(APP_REPO_PATH)/tinystories_model.bin
 	@echo "=== App repository updated at $(APP_REPO_PATH) ==="
 
 # Preparation
@@ -282,6 +285,9 @@ verify: build
 # Requires a sibling esp32-ai checkout (ESP32_AI, default ../esp32-ai)
 # at commit 52ebcbb; this is a check only, never a build step.
 ESP32_AI ?= ../esp32-ai
+# TinyStories vocab.h needs the `tokenizers` Python package (0.23.1);
+# HF_PY defaults to the local venv used for Phase 12, fall back to python3.
+HF_PY ?= /tmp/hfvenv/bin/python
 
 .PHONY: check-generated
 check-generated:
@@ -295,6 +301,10 @@ check-generated:
 	  --tokenizer models/barista/assets/tokenizer.json \
 	  --out $$tmp/tokenizer_encoder.h || exit 1; \
 	diff -r $$tmp models/barista/generated || { echo "generated headers differ from regeneration"; exit 1; }; \
+	$(HF_PY) $(ESP32_AI)/firmware/esp32_tinystories/tools/generate_vocab.py \
+	  --tokenizer models/tinystories/assets/tokenizer.json \
+	  --out $$tmp/vocab.h || exit 1; \
+	diff $$tmp/vocab.h models/tinystories/generated/vocab.h || { echo "tinystories vocab.h differs from regeneration"; exit 1; }; \
 	rm -rf $$tmp; \
 	echo "Generated headers byte-identical to regeneration."
 

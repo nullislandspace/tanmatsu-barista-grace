@@ -186,7 +186,7 @@ void app_main(void) {
         memset(entries, 0, sizeof(entries));
         snprintf(entries[0].name, sizeof(entries[0].name), "Barista");
         snprintf(entries[0].module, sizeof(entries[0].module), "modules/barista.so");
-        snprintf(entries[0].model, sizeof(entries[0].model), "model.bin");
+        snprintf(entries[0].model, sizeof(entries[0].model), "barista_model.bin");
         snprintf(entries[0].description, sizeof(entries[0].description), "Espresso Q&A (Barista)");
         count = 1;
         ESP_LOGW(TAG, "models.json missing/malformed; using built-in Barista entry");

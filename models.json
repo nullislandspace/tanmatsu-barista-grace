@@ -1,1 +1,1 @@
-[{"name": "Barista", "module": "modules/barista.so", "model": "model.bin", "description": "Espresso Q&A (Barista)"}]
+[{"name": "Barista", "module": "modules/barista.so", "model": "barista_model.bin", "description": "Espresso Q&A (Barista)"}, {"name": "TinyStories", "module": "modules/tinystories.so", "model": "tinystories_model.bin", "description": "TinyStories story generator"}]
