@@ -1,133 +1,78 @@
-# Tanmatsu graceloader template app project
+# Barista for Tanmatsu (Graceloader)
 
-This template project shows how to build an app for Tanmatsu using [Graceloader](https://github.com/nullislandspace/tanmatsu-graceloader)
+Barista is a small espresso Q&A model (PLE architecture, 4-bit weights)
+running entirely on the Tanmatsu ESP32-P4 via Graceloader. A picker
+(`app.so`) lists models from `models.json` on the SD card; each model is a
+dynamically loaded `modules/<name>.so` built like `app.so`, loading its
+`model.bin` from the install basepath into PSRAM.
 
-## 3D: SynthEngine3D
+## Models
 
-[SynthEngine3D](https://github.com/nullislandspace/synthengine3D) is the 3D engine for
-graceloader apps: a software rasteriser (z-buffer and raycast), PPA compositing, meshes,
-textures, lighting, audio and UI helpers, with its own `se_run()` main loop.
+| Model | Module | Model file | Behaviour |
+|---|---|---|---|
+| Barista | `modules/barista.so` | `barista_model.bin` (4,600,186 B) | Type a question, press Enter; up to 48 output pieces. ASCII only, no history. |
+| TinyStories | `modules/tinystories.so` | `tinystories_model.bin` (14,912,348 B) | Generates 200 tokens from the fixed prompt "Once upon a time" on entry; Enter regenerates. |
 
-The engine is **not** shipped with the template, so apps that do not want it are not
-carrying it around. What the template does ship is the build wiring, which sits idle until
-an app adds the engine. In a new app that wants 3D:
+Both share `llm.h` (vendored verbatim, MIT, see `models/*/LICENSE`) and use
+int8 staging of the core and tied head into PSRAM, with the hot working set
+(activations, norm vectors, int8 KV) in internal RAM first. The generation
+worker is pinned to Core 1; UI and HID input run on Core 0.
 
-```sh
-make engine     # git submodule add -b main git@github.com:nullislandspace/synthengine3D.git synthengine3D
-git add .gitmodules synthengine3D && git commit -m "Add SynthEngine3D"
-```
-
-`CMakeLists.txt` picks it up by itself: when `synthengine3D/CMakeLists.txt` exists it builds
-the engine, propagates its include directory (so app sources can `#include "synthengine3d.h"`)
-and folds its objects into `app.so`. When it does not, the link line is exactly the plain
-one, which is why every app can keep this template as `upstream` whether it uses 3D or not.
-
-Two things follow from it being a submodule:
-
-* clone such an app with `git clone --recursive`, or run `git submodule update --init` in it;
-* `git submodule update --remote synthengine3D` moves it to the newest engine, and an app
-  that wants a fixed version pins it (`ENGINE_REF=V2.0 make engine`, or check out the tag
-  inside `synthengine3D/` and commit the new pointer).
-
-Engine settings (list caps and the like) are compile definitions that must reach the
-`synthengine3d` target, so set them with `add_compile_definitions()` **before**
-`add_subdirectory(synthengine3D)` — see the engine's `docs/configuration.md`.
-
-## Automated device tests
-
-`main/testkit/` is a ready-made test loop for an app on real hardware. The host
-sends a command over the debug console, the app runs it inside its own frame
-loop, reports machine-readable records, and returns to the launcher by itself —
-so `make cycle` builds, installs, runs, tests and comes back with a verdict
-without anyone touching the badge.
+## Install (SD card only)
 
 ```sh
-make cycle       TEST="perf  scene=title secs=20"       # frame rate, phase split, primitive counts
-make cycle       TEST="shots scene=title ms=0,1500,4000" # render exact instants, save PNGs + hashes
-make testrefs    TEST="shots scene=title ms=0,1500,4000" # store those hashes as the references
-make testcompare TEST="shots scene=title ms=0,1500,4000" # compare against them: a regression test
-make recover                                             # after a crash or a hang
+make build
+make modules
+make install   # uploads app.so, modules/*.so, models.json, model files
 ```
 
-Results land in `results/<UTC>-<test>-<scene>/` as `console.log` + `result.json`;
-references live in `tests/refs/manifest.json`. Exit codes: 0 ok, 1 link, 2 crash,
-3 the test reported bad, 4 an image mismatch, 5 usage.
+`metadata.json` has `"external_only": true`, so the launcher only installs
+this app on the SD card (`/sd/apps/at.cavac.barista/`). Run the app from
+the launcher. F1 returns to the launcher; Esc returns from a model to the
+picker.
 
-**Which serial port.** A Tanmatsu shows two Espressif USB-serial units once
-the P4 is in debug mode: the P4's and the ESP32-C6 radio coprocessor's.
-Opening the C6's resets the radio and crashes the running badge, so the
-tests never guess a `/dev/ttyACM*`. `tools/p4port.sh` finds the P4's
-console by its USB hub port, which it learns during `make install`
-(BadgeLink mode); every tool checks a port with it before opening one. To
-name the console yourself, set `P4_CONSOLE` (checked the same way; an
-`rfc2217://` URL is taken as given). `PORT` is not read. `install` and
-`run` talk to the P4 over USB directly unless `BADGELINKPORT` is set.
-`tools/p4port_test.sh` tests `p4port.sh` against fake USB trees.
+## Keyboard
 
-### What it is
+Native badge keys and USB keyboard both work (merged via `gl_input`):
 
-| File | What |
-|---|---|
-| `testkit/debugcon.*` | The console listener: `PING`, `RUN <test> k=v`, `EXIT`, `BADGELINK`, read through the USB-serial/JTAG **driver** (graceloader 2.4.0+ exports it). Emits a `READY` record every 2 s while idle, so the host can find the app without sending anything. |
-| `testkit/report.*` | The record format: `@@SR-<KIND>@@ <json> @@<crc32>@@`, one line, CRC'd so a line another task interleaved into it is dropped rather than believed. |
-| `testkit/devtest.*` | The two tests (`perf`, `shots`) and the runner that drives them. |
-| `testkit/profile.*` | Per-phase frame timing (`prof_begin`/`prof_end`), reported in each `PERF` record. The phase names are yours. |
-| `testkit/screenshot.*` | Framebuffer → PNG on the SD card, with a deflate *stored* stream so it needs 64 KB of PSRAM rather than a ~130 KB compressor in scarce internal RAM. |
-| `testkit/showtime.*` | The clock everything hangs off: real time, or fixed steps of 1/fps, or set outright. |
-| `tools/testrun.py` | The host side: connect, identify, refuse a stale build, run, collect, compare, write results. |
-| `tools/recover.py` | Get a wedged badge back. |
+- Type, Backspace, Enter (submit / regenerate), Ctrl-C clears the input.
+- Up/Down/PgUp/PgDn/Home/End scroll the transcript.
+- `k`/`j` move the picker selection; Enter launches the selected model.
 
-### Wiring it into an app
+## Display
 
-1. Add `main/testkit/*.c` to `APP_SOURCES`, and `main` to `APP_INCLUDES` (it is
-   there already). Set the app's paths and name while you are there:
+RGB565 framebuffer, Hershey vector text (vendored from SynthEngine,
+`main/text/`), not PAX bitmap fonts — tokens stream as they are generated.
+The UI is a scrollable transcript taking most of the screen plus an input
+box at the bottom.
 
-   ```cmake
-   add_compile_definitions(SCREENSHOT_DIR="/sd/myapp")
-   # REPORT_PREFIX="SR" by default; change it only if two apps' logs mix,
-   # and pass the same to testrun.py with --prefix.
-   ```
+## Debug console
 
-2. Tell the kit how to address your content — one struct, five functions:
+Standard `ESP_LOG` on the USB-serial/JTAG console (as in other Graceloader
+projects). Each answer/generation logs:
 
-   ```c
-   static devtest_content_t const CONTENT = {
-       .select    = level_select,     // play this one from its start; false if unknown
-       .duration  = level_duration,   // seconds, <= 0 for endless
-       .started   = level_started,    // show time at which it began
-       .name      = level_name,       // what is selected now
-       .shot_name = level_section,    // sub-section for per-shot stats, or ""
-   };
-   static devtest_config_t const TEST = {
-       .app = "tld.username.myapp", .shot_dir = "/sd/myapp/test", .content = &CONTENT,
-   };
-   ```
+- `[N pieces/tokens, M ms, X per/s]`, profile buckets (input/attn/ffn/ple/head),
+- `per-forward: ms/fwd`, `heap free: internal/psram`, and at boot
+  `build:` (magic, bytes, FNV-1a fingerprint, SRAM fallbacks) and `config:`.
 
-3. Call it from the frame loop:
+Parse a captured console log with `tools/benchmark_parse.py` (see
+`RESULTS.md`). The S3 Barista baseline is 60.2 ms/piece.
 
-   ```c
-   on_init:    devtest_start(&TEST);
-   on_update:  showtime_frame(); devtest_update(); /* then advance your own content */
-   on_render:  /* draw the frame */ devtest_after_render(fb, rast_us);
-   per second: devtest_period(fps, frame_ms);
-   ```
+## Limits
 
-An app without SynthEngine3D compiles the kit with `TESTKIT_NO_ENGINE`: it then
-reports timings and heap, and the primitive counts read zero.
+- ASCII input only; answers are espresso-domain Q&A, capped at 48 pieces.
+- No conversation history, no model-specific tuning beyond the upstream
+  weights. A future Tanmatsu-specific model (see `PLAN.md` Phase 13) is
+  planned once training artifacts exist.
 
-### The one precondition
+## Development
 
-The `shots` test renders *chosen instants*: it sets the clock instead of running
-it. That is only meaningful if what you draw is a **pure function of
-`showtime_now()`** — same t, same picture. Get that right and a stored hash is a
-real regression test, a host-side checker can replay the same instant (see the
-engine's `docs/testing.md`), and a video export can render far slower than real
-time without changing a frame. An app that accumulates per-frame `dt`, or draws
-from unseeded randomness, can still use `perf`, but its shot hashes will wobble
-and the references mean nothing.
+- `make check-generated` regenerates committed headers from committed assets
+  (Barista + TinyStories) and diffs byte-for-byte.
+- `make verify` checks `app.so` symbols against `fakelib/liball.so`.
+- See `PLAN.md` for the phased plan and status.
 
 ## License
 
-This software is under the [MIT license](https://opensource.org/license/mit). The MIT license allows others to build upon your work without restrictions while also making sure you retain your attribution.
-
-(C) 2026 Rene Schickbauer
+MIT (see `models/*/LICENSE` for the vendored model runtime; Hershey glyph
+data is public domain). (C) 2026 Rene Schickbauer

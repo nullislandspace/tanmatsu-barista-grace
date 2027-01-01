@@ -2,7 +2,7 @@
   "name": "Barista",
   "description": "Barista LLM on Tanmatsu: ask a question, get an answer",
   "categories": ["tools"],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "icon": {
     "16x16": "icon16.png",
     "32x32": "icon32.png",
@@ -13,7 +13,7 @@
   "application": [
     {
       "targets": ["tanmatsu"],
-      "revision": 3,
+      "revision": 4,
       "external_only": true,
       "type": "script",
       "interpreter": "at.cavac.graceloader",
