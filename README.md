@@ -26,6 +26,10 @@ make modules
 make install   # uploads app.so, modules/*.so, models.json, model files
 ```
 
+For faster re-testing after the first full install, `make flash` uploads
+only `app.so`, `modules/*.so`, `metadata.json` and `models.json` and
+leaves icons and the large model `.bin` files untouched.
+
 `metadata.json` has `"external_only": true`, so the launcher only installs
 this app on the SD card (`/sd/apps/at.cavac.barista/`). Run the app from
 the launcher. F1 returns to the launcher; Esc returns from a model to the

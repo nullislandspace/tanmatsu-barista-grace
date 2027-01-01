@@ -124,28 +124,38 @@ badgelink:
 # whose /dev/serial/by-path name has colons in it too.
 BADGELINK_CONN := $(if $(BADGELINKPORT),$(if $(shell echo '$(BADGELINKPORT)' | grep -E '^[^/]+:[0-9]+$$'),--tcp,--port) $(BADGELINKPORT))
 
-.PHONY: install
-install: modules
-	@echo "=== Installing to device ==="
+# Fast re-flash for testing: code + metadata only (app.so, modules/*.so,
+# metadata.json, models.json). Icons and the large model .bin files are
+# left untouched, so the slow BadgeLink model uploads are skipped.
+.PHONY: flash
+flash: modules
+	@echo "=== Flashing code to device (icons and model .bin files untouched) ==="
 	# BadgeLink mode: the moment to learn the P4's USB port (tools/p4port.sh).
 	tools/p4port.sh --learn || true
 	@echo "Creating directory $(APP_INSTALL_PATH)..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs mkdir $(APP_INSTALL_PATH) || true
 	@echo "Uploading metadata.json..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/metadata.json ../../metadata/metadata.json
+	@echo "Uploading app.so..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/app.so ../../$(BUILD)/app.so
+	@echo "Uploading modules..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs mkdir $(APP_INSTALL_PATH)/modules || true
+	for so in $(BUILD)/modules/*.so; do \
+	  (cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/modules/$$(basename $$so) ../../$$so) || exit 1; \
+	done
+	@echo "Uploading models.json..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/models.json ../../models.json
+	@echo "=== Flash complete ==="
+
+.PHONY: install
+install: flash
+	@echo "=== Installing icons and model files to device ==="
 	@echo "Uploading icon16.png..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/icon16.png ../../metadata/icon16.png
 	@echo "Uploading icon32.png..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/icon32.png ../../metadata/icon32.png
 	@echo "Uploading icon64.png..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/icon64.png ../../metadata/icon64.png
-	@echo "Uploading app.so..."
-	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/app.so ../../$(BUILD)/app.so
-	@echo "Uploading modules..."
-	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs mkdir $(APP_INSTALL_PATH)/modules || true
-	for so in $(BUILD)/modules/*.so; do cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/modules/$$(basename $$so) ../../$$so; done
-	@echo "Uploading models.json..."
-	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/models.json ../../models.json
 	@echo "Uploading barista_model.bin..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/barista_model.bin ../../models/barista/assets/model.bin
 	@echo "Uploading tinystories_model.bin..."
@@ -209,6 +219,8 @@ apprepo: modules
 	cp models.json $(APP_REPO_PATH)/models.json
 	cp models/barista/assets/model.bin $(APP_REPO_PATH)/barista_model.bin
 	cp models/tinystories/assets/model.bin $(APP_REPO_PATH)/tinystories_model.bin
+	# Fail if any asset promised by metadata.json is missing from the repo.
+	@python3 -c "import json, os, sys; d=json.load(open('metadata/metadata.json')); missing=[a['source_file'] for app in d['application'] for a in app.get('assets', []) if not os.path.exists(os.path.join('$(APP_REPO_PATH)', a['source_file']))]; sys.exit('missing assets: ' + ','.join(missing)) if missing else print('apprepo check: all ' + str(sum(len(app.get('assets', [])) for app in d['application'])) + ' metadata assets present')"
 	@echo "=== App repository updated at $(APP_REPO_PATH) ==="
 
 # Preparation
