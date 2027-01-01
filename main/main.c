@@ -9,12 +9,14 @@
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_types.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "hal/lcd_types.h"
 #include "nvs_flash.h"
 #include "pax_fonts.h"
 #include "pax_gfx.h"
 #include "pax_text.h"
 #include "portmacro.h"
+#include "freertos/FreeRTOS.h"
 #include "ui.h"
 #include "models_json.h"
 #include "se_text.h"
@@ -25,6 +27,17 @@
 // Constants
 static char const TAG[] = "main";
 
+// One physical HID key arrives as SCANCODE, then NAVIGATION, then
+// KEYBOARD (gl_hidhost injects all three). Guard special keys so only
+// the first event acts; later duplicates within 100 ms are dropped.
+static int64_t last_special_us = 0;
+static bool special_once(void) {
+    int64_t now = esp_timer_get_time();
+    if (now - last_special_us < 100000) return false;
+    last_special_us = now;
+    return true;
+}
+
 // Global variables
 static size_t                       display_h_res        = 0;
 static size_t                       display_v_res        = 0;
@@ -34,6 +47,11 @@ static pax_buf_t                    fb                   = {0};
 static QueueHandle_t                input_event_queue    = NULL;
 
 static ui_state_t                 ui                   = {0};
+
+// Picker entries live in BSS, not on the main task stack: 16 x 544 B
+// would overflow the ~8 KiB main-task stack and trip stack protection
+// in app_main's prologue.
+static model_entry_t             entries[16]          = {0};
 
 ui_state_t *app_ui_state(void) { return &ui; }
 
@@ -52,6 +70,35 @@ static void ui_blit_cb(void *ctx) {
 }
 
 static void draw_picker(const model_entry_t *entries, int count, int selected);
+
+// Load and run the selected model module, then redraw the picker.
+static void launch_selected(const char *base, const model_entry_t *entries, int count, int selected) {
+    if (!special_once()) return;
+    char module_path[320], model_path[320];
+    snprintf(module_path, sizeof(module_path), "%s/%s", base, entries[selected].module);
+    snprintf(model_path, sizeof(model_path), "%s/%s", base, entries[selected].model);
+    ESP_LOGI(TAG, "picker: launching %s (%s)", entries[selected].name, module_path);
+    ui.transcript_len = 0;
+    if (ui.transcript) ui.transcript[0] = '\0';
+    ui.input_len = 0; ui.input[0] = '\0'; ui.scroll_lines = 0;
+    graceloader_module_t *mod = NULL;
+    if (graceloader_module_load(module_path, &mod) && mod) {
+        void (*entry)(int, char const **, char const **) =
+            (void (*)(int, char const **, char const **))graceloader_module_entrypoint(mod);
+        if (entry) {
+            const char *argv[3] = { module_path, module_path, model_path };
+            entry(3, argv, NULL);
+        }
+        graceloader_module_unload(mod);
+        ui.transcript_len = 0;
+        if (ui.transcript) ui.transcript[0] = '\0';
+        ui.input_len = 0; ui.input[0] = '\0'; ui.scroll_lines = 0;
+    } else {
+        ESP_LOGE(TAG, "module load failed: %s", module_path);
+        ui_set_status(&ui, "module load failed");
+    }
+    draw_picker(entries, count, selected);
+}
 
 void app_main(void) {
     // Start the GPIO interrupt service
@@ -162,11 +209,10 @@ void app_main(void) {
     bsp_led_send();                  // Send data to the coprocessor
     bsp_led_set_mode(false);         // Take control over all LEDs by disabling automatic mode
 
-    ui_init(&ui, &fb, ui_blit_cb, NULL, (int)display_h_res, (int)display_v_res);
+    ui_init(&ui, &fb, ui_blit_cb, NULL, (int)display_v_res, (int)display_h_res);
 
     const char *base = graceloader_get_install_basepath();
     if (!base) base = "/sd/apps/at.cavac.barista";
-    model_entry_t entries[16];
     int count = 0;
     {
         char path[256];
@@ -203,36 +249,11 @@ void app_main(void) {
             case INPUT_EVENT_TYPE_KEYBOARD: {
                 char ch = event.args_keyboard.ascii;
                 if (ch == '\n') {
-                    char module_path[320], model_path[320];
-                    snprintf(module_path, sizeof(module_path), "%s/%s", base, entries[selected].module);
-                    snprintf(model_path, sizeof(model_path), "%s/%s", base, entries[selected].model);
-                    ESP_LOGI(TAG, "picker: launching %s (%s)", entries[selected].name, module_path);
-                    ui.transcript_len = 0;
-                    if (ui.transcript) ui.transcript[0] = '\0';
-                    ui.input_len = 0; ui.input[0] = '\0'; ui.scroll_lines = 0;
-                    graceloader_module_t *mod = NULL;
-                    if (graceloader_module_load(module_path, &mod) && mod) {
-                        void (*entry)(int, char const **, char const **) =
-                            (void (*)(int, char const **, char const **))graceloader_module_entrypoint(mod);
-                        if (entry) {
-                            const char *argv[3] = { module_path, module_path, model_path };
-                            entry(3, argv, NULL);
-                        }
-                        graceloader_module_unload(mod);
-                        ui.transcript_len = 0;
-                        if (ui.transcript) ui.transcript[0] = '\0';
-                        ui.input_len = 0; ui.input[0] = '\0'; ui.scroll_lines = 0;
-                    } else {
-                        ESP_LOGE(TAG, "module load failed: %s", module_path);
-                        ui_set_status(&ui, "module load failed");
-                    }
-                    draw_picker(entries, count, selected);
+                    launch_selected(base, entries, count, selected);
                 } else if (ch == 'k' || ch == 'K') {
-                    if (selected > 0) selected--;
-                    draw_picker(entries, count, selected);
+                    if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); }
                 } else if (ch == 'j' || ch == 'J') {
-                    if (selected + 1 < count) selected++;
-                    draw_picker(entries, count, selected);
+                    if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
                 }
                 break;
             }
@@ -242,8 +263,8 @@ void app_main(void) {
                     case BSP_INPUT_NAVIGATION_KEY_F1: bsp_device_restart_to_launcher(); break;
                     case BSP_INPUT_NAVIGATION_KEY_F2: bsp_input_set_backlight_brightness(0); break;
                     case BSP_INPUT_NAVIGATION_KEY_F3: bsp_input_set_backlight_brightness(100); break;
-                    case BSP_INPUT_NAVIGATION_KEY_UP: if (selected > 0) selected--; draw_picker(entries, count, selected); break;
-                    case BSP_INPUT_NAVIGATION_KEY_DOWN: if (selected + 1 < count) selected++; draw_picker(entries, count, selected); break;
+                    case BSP_INPUT_NAVIGATION_KEY_UP: if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); } break;
+                    case BSP_INPUT_NAVIGATION_KEY_DOWN: if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); } break;
                     default: break;
                 }
                 break;
@@ -251,27 +272,64 @@ void app_main(void) {
             case INPUT_EVENT_TYPE_ACTION:
                 ESP_LOGI(TAG, "Action event 0x%0" PRIX32 ": %s", (uint32_t)event.args_action.type, event.args_action.state ? "yes" : "no");
                 break;
-            case INPUT_EVENT_TYPE_SCANCODE:
-                ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, (uint32_t)event.args_scancode.scancode);
+            case INPUT_EVENT_TYPE_SCANCODE: {
+                // USB HID keys arrive as scancodes, not ASCII. gl_hidhost
+                // marks releases with the 0x80 bit on plain (< 0x100)
+                // codes; escaped (>= 0x100) codes are presses.
+                unsigned int raw = (unsigned int)event.args_scancode.scancode;
+                if (raw < 0x100 && (raw & BSP_INPUT_SCANCODE_RELEASE_MODIFIER)) break;
+                if (raw >= 0x100) {
+                    switch (raw) {
+                        case BSP_INPUT_SCANCODE_ESCAPED_KPENTER:
+                            launch_selected(base, entries, count, selected);
+                            break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_UP:
+                            if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); }
+                            break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN:
+                            if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
+                            break;
+                        default:
+                            ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, raw);
+                            break;
+                    }
+                    break;
+                }
+                unsigned int code = raw & ~BSP_INPUT_SCANCODE_RELEASE_MODIFIER;
+                switch (code) {
+                    case BSP_INPUT_SCANCODE_ENTER:
+                        launch_selected(base, entries, count, selected);
+                        break;
+                    case BSP_INPUT_SCANCODE_K:
+                        if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); }
+                        break;
+                    case BSP_INPUT_SCANCODE_J:
+                        if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
+                        break;
+                    default:
+                        ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, raw);
+                        break;
+                }
                 break;
+            }
             default: break;
         }
     }
 }
 
 static void draw_picker(const model_entry_t *entries, int count, int selected) {
-    pax_background(&fb, 0xFFFFFFFFu);
-    pax_simple_rect(&fb, 0xFF111111u, 0, 0, (int)display_h_res, 20);
-    rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 8, 2, "Barista models - Up/Down, Enter to load");
+    pax_background(&fb, 0xFF000000u);
+    pax_simple_rect(&fb, 0xFFFFFFFFu, 0, 0, (int)display_v_res, 20);
+    rendertext_draw(&fb, 0xFF000000u, NULL, 16.0f, 8, 2, "Barista models - Up/Down, Enter to load");
     int y = 36;
     for (int i = 0; i < count; i++) {
         if (i == selected) {
-            pax_simple_rect(&fb, 0xFF111111u, 8, y - 2, (int)display_h_res - 16, 44);
-            rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 16, y, entries[i].name);
-            rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 16, y + 20, entries[i].description);
-        } else {
+            pax_simple_rect(&fb, 0xFFFFFFFFu, 8, y - 2, (int)display_v_res - 16, 44);
             rendertext_draw(&fb, 0xFF000000u, NULL, 16.0f, 16, y, entries[i].name);
             rendertext_draw(&fb, 0xFF000000u, NULL, 16.0f, 16, y + 20, entries[i].description);
+        } else {
+            rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 16, y, entries[i].name);
+            rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 16, y + 20, entries[i].description);
         }
         y += 56;
     }

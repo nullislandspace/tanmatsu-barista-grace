@@ -1,14 +1,27 @@
 #include <stdio.h>
+#include <inttypes.h>
 #include <string.h>
 
 #include "bsp/device.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "gl_input.h"
 #include "ui.h"
 #include "tinystories_core.h"
 #include "graceloader.h"
 
 static const char TAG[] = "tinystories_module";
+
+// One physical HID key arrives as SCANCODE, then NAVIGATION, then
+// KEYBOARD (gl_hidhost injects all three). Guard special keys so only
+// the first event acts; later duplicates within 100 ms are dropped.
+static int64_t last_special_us = 0;
+static bool special_once(void) {
+    int64_t now = esp_timer_get_time();
+    if (now - last_special_us < 100000) return false;
+    last_special_us = now;
+    return true;
+}
 
 // Emit adapter: decoded token bytes have no embedded NULs (ASCII
 // TinyStories domain), but copy into a NUL-terminated buffer anyway
@@ -30,6 +43,21 @@ static void emit_bytes(const unsigned char *bytes, int len, void *ctx) {
 // only runs generation against that shared UI and returns on Esc/F1,
 // so the picker can unload it and show the list again.
 // Unlike Barista there is no input box: Enter regenerates a story.
+
+// Generate one story. Used by KEYBOARD Enter, NAVIGATION RETURN and
+// SCANCODE ENTER/KPENTER (USB Enter has no ASCII mapping).
+static void generate_story(ui_state_t *ui, tinystories_state_t *state) {
+    if (!special_once()) return;
+    if (!state->ready) return;
+    ui_append_text(ui, "\n--- new story ---\n");
+    tinystories_stats_t s2;
+    tinystories_generate(state, emit_bytes, ui, &s2);
+    ui_append_text(ui, "\n");
+    char status[64];
+    snprintf(status, sizeof(status), "%d tokens, %.1f/s", s2.tokens, s2.tokens_per_sec);
+    ui_set_status(ui, status);
+}
+
 void _start(int argc, char const **argv, char const **envp) {
     (void)envp;
     ui_state_t *ui = app_ui_state();
@@ -63,28 +91,48 @@ void _start(int argc, char const **argv, char const **envp) {
         if (xQueueReceive(input_queue, &event, portMAX_DELAY) != pdTRUE) continue;
         switch (event.type) {
             case INPUT_EVENT_TYPE_KEYBOARD: {
-                if (event.args_keyboard.ascii == '\n' && state.ready) {
-                    ui_append_text(ui, "\n--- new story ---\n");
-                    tinystories_stats_t s2;
-                    tinystories_generate(&state, emit_bytes, ui, &s2);
-                    ui_append_text(ui, "\n");
-                    char status[64];
-                    snprintf(status, sizeof(status), "%d tokens, %.1f/s", s2.tokens, s2.tokens_per_sec);
-                    ui_set_status(ui, status);
-                }
+                ESP_LOGI(TAG, "keyboard ascii=%d", (int)(unsigned char)event.args_keyboard.ascii);
+                if (event.args_keyboard.ascii == '\n') generate_story(ui, &state);
                 break;
             }
             case INPUT_EVENT_TYPE_NAVIGATION: {
                 if (!event.args_navigation.state) break;
                 switch (event.args_navigation.key) {
-                    case BSP_INPUT_NAVIGATION_KEY_UP: ui_scroll_lines(ui, 1); break;
-                    case BSP_INPUT_NAVIGATION_KEY_DOWN: ui_scroll_lines(ui, -1); break;
-                    case BSP_INPUT_NAVIGATION_KEY_PGUP: ui_scroll_lines(ui, 10); break;
-                    case BSP_INPUT_NAVIGATION_KEY_PGDN: ui_scroll_lines(ui, -10); break;
-                    case BSP_INPUT_NAVIGATION_KEY_HOME: ui_scroll_lines(ui, 1000); break;
-                    case BSP_INPUT_NAVIGATION_KEY_END: ui_scroll_to_bottom(ui); break;
-                    case BSP_INPUT_NAVIGATION_KEY_ESC: return;
-                    case BSP_INPUT_NAVIGATION_KEY_F1: bsp_device_restart_to_launcher(); break;
+                    case BSP_INPUT_NAVIGATION_KEY_RETURN: generate_story(ui, &state); break;
+                    case BSP_INPUT_NAVIGATION_KEY_UP: if (special_once()) ui_scroll_lines(ui, 1); break;
+                    case BSP_INPUT_NAVIGATION_KEY_DOWN: if (special_once()) ui_scroll_lines(ui, -1); break;
+                    case BSP_INPUT_NAVIGATION_KEY_PGUP: if (special_once()) ui_scroll_lines(ui, 10); break;
+                    case BSP_INPUT_NAVIGATION_KEY_PGDN: if (special_once()) ui_scroll_lines(ui, -10); break;
+                    case BSP_INPUT_NAVIGATION_KEY_HOME: if (special_once()) ui_scroll_lines(ui, 1000); break;
+                    case BSP_INPUT_NAVIGATION_KEY_END: if (special_once()) ui_scroll_to_bottom(ui); break;
+                    case BSP_INPUT_NAVIGATION_KEY_ESC: if (special_once()) return; break;
+                    case BSP_INPUT_NAVIGATION_KEY_F1: if (special_once()) bsp_device_restart_to_launcher(); break;
+                    default: break;
+                }
+                break;
+            }
+            case INPUT_EVENT_TYPE_SCANCODE: {
+                unsigned int raw = (unsigned int)event.args_scancode.scancode;
+                ESP_LOGI(TAG, "scancode 0x%0" PRIX32, raw);
+                if (raw < 0x100 && (raw & BSP_INPUT_SCANCODE_RELEASE_MODIFIER)) break;
+                if (raw >= 0x100) {
+                    switch (raw) {
+                        case BSP_INPUT_SCANCODE_ESCAPED_KPENTER: generate_story(ui, &state); break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_UP: if (special_once()) ui_scroll_lines(ui, 1); break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN: if (special_once()) ui_scroll_lines(ui, -1); break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_PGUP: if (special_once()) ui_scroll_lines(ui, 10); break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_PGDN: if (special_once()) ui_scroll_lines(ui, -10); break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_HOME: if (special_once()) ui_scroll_lines(ui, 1000); break;
+                        case BSP_INPUT_SCANCODE_ESCAPED_GREY_END: if (special_once()) ui_scroll_to_bottom(ui); break;
+                        default: break;
+                    }
+                    break;
+                }
+                unsigned int code = raw & ~BSP_INPUT_SCANCODE_RELEASE_MODIFIER;
+                switch (code) {
+                    case BSP_INPUT_SCANCODE_ENTER: generate_story(ui, &state); break;
+                    case BSP_INPUT_SCANCODE_ESC: if (special_once()) return; break;
+                    case BSP_INPUT_SCANCODE_F1: if (special_once()) bsp_device_restart_to_launcher(); break;
                     default: break;
                 }
                 break;

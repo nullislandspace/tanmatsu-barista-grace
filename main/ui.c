@@ -102,11 +102,11 @@ void ui_init(ui_state_t *ui, pax_buf_t *fb, ui_blit_fn blit, void *blit_ctx, int
 
 void ui_draw_and_blit(ui_state_t *ui) {
     if (!ui->fb) return;
-    pax_background(ui->fb, UI_WHITE);
+    pax_background(ui->fb, UI_BLACK);
 
     // Status bar at the top.
-    pax_simple_rect(ui->fb, UI_DARK, 0, 0, ui->width, UI_STATUS_HEIGHT);
-    rendertext_draw(ui->fb, UI_WHITE, NULL, UI_FONT_SIZE, UI_MARGIN, 2, ui->status);
+    pax_simple_rect(ui->fb, UI_WHITE, 0, 0, ui->width, UI_STATUS_HEIGHT);
+    rendertext_draw(ui->fb, UI_BLACK, NULL, UI_FONT_SIZE, UI_MARGIN, 2, ui->status);
 
     // Transcript area.
     int transcript_top = UI_STATUS_HEIGHT;
@@ -125,7 +125,7 @@ void ui_draw_and_blit(ui_state_t *ui) {
             start -= ui->scroll_lines;
             if (start < 0) start = 0;
             for (int i = start; i < count && i < start + visible; i++) {
-                rendertext_draw(ui->fb, UI_BLACK, NULL, UI_FONT_SIZE,
+                rendertext_draw(ui->fb, UI_WHITE, NULL, UI_FONT_SIZE,
                                 UI_MARGIN, transcript_top + (i - start) * UI_LINE_HEIGHT, lines[i]);
             }
         }
@@ -134,10 +134,12 @@ void ui_draw_and_blit(ui_state_t *ui) {
 
     // Input box at the bottom.
     int input_y = ui->height - UI_INPUT_HEIGHT;
-    pax_simple_rect(ui->fb, UI_DARK, 0, input_y, ui->width, UI_INPUT_HEIGHT);
+    pax_simple_rect(ui->fb, UI_WHITE, 0, input_y, ui->width, UI_INPUT_HEIGHT);
     char prompt[520];
     snprintf(prompt, sizeof(prompt), "> %s", ui->input);
-    rendertext_draw(ui->fb, UI_WHITE, NULL, UI_FONT_SIZE, UI_MARGIN, input_y + 16, prompt);
+    rendertext_draw(ui->fb, UI_BLACK, NULL, UI_FONT_SIZE, UI_MARGIN, input_y + 16, prompt);
+    // Cursor: black bar just past the prompt text.
+    pax_simple_rect(ui->fb, UI_BLACK, (int)((float)UI_MARGIN + text_width(prompt)), input_y + 16, 3, 16);
 
     if (ui->blit) ui->blit(ui->blit_ctx);
 }
