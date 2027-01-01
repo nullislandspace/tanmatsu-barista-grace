@@ -59,7 +59,7 @@ void app_main(void) {
     const bsp_configuration_t bsp_configuration = {
         .display =
             {
-                .requested_color_format = BSP_DISPLAY_COLOR_FORMAT_24_888RGB,
+                .requested_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB,
                 .num_fbs                = 1,
             },
     };

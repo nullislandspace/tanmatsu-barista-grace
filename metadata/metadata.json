@@ -1,6 +1,6 @@
 {
-  "name": "Grace Template",
-  "description": "Template app using Graceloader",
+  "name": "Barista",
+  "description": "Barista LLM on Tanmatsu: ask a question, get an answer",
   "categories": ["tools"],
   "version": "0.1.0",
   "icon": {
@@ -13,7 +13,8 @@
   "application": [
     {
       "targets": ["tanmatsu"],
-      "revision": 2,
+      "revision": 3,
+      "external_only": true,
       "type": "script",
       "interpreter": "at.cavac.graceloader",
       "executable": "app.so",
