@@ -1,11 +1,14 @@
 # Barista on Tanmatsu — implementation plan
 
-Status: **planning only — no implementation yet.** This file is the tracker; update it
-as phases land. Phase 0 static checks are done (see §4); the hardware boot probe
-for internal RAM / core affinity is still pending. Debug console is settled (§8.5).
+Status: **Phase 0 done — GO for Graceloader.** This file is the tracker; update it
+as phases land. The hardware boot probe ran on hardware 2027-01-01 (10 s console-
+attach delay, stages A–C + pinned workers on both cores; probe code reverted
+after capture — see Phase 0 results in §5). Debug console is settled (§8.5).
 §8.3/§8.4/§8.6/§8.7 settled 2027-01-01 (commit generated headers; MIT
 licence copied verbatim into the project; RGB565 + Hershey text; slug
-`at.cavac.barista`). §8.1/§8.2 still need the Phase 0 hardware probe.
+`at.cavac.barista`). §8.1/§8.2 settled by the probe measurements (pinning
+under generation load remains a Phase 7 check). Next: Phase 1a, then the
+runtime port.
 
 ## 1. Goal
 
@@ -28,7 +31,7 @@ ESP32-S3 Arduino to this Graceloader app for the Tanmatsu (ESP32-P4):
 | Fact | Evidence |
 |---|---|
 | Template is a clean Graceloader clone; `main/main.c` already does BSP init, PAX framebuffer, `bsp_display_blit`, `gl_input_get_queue` | `main/main.c`, `CMakeLists.txt` |
-| USB keyboard needs **no TinyUSB work**: `gl_input_*` merges native + USB-A HID keyboard into one queue; `gl_input_init` is called by Graceloader (`main.c:136`). Its core/task affinity is **not yet verified** — Phase 0 probe | `include/gl_input.h`, `tanmatsu-graceloader/main/main.c` |
+| USB keyboard needs **no TinyUSB work**: `gl_input_*` merges native + USB-A HID keyboard into one queue; `gl_input_init` is called by Graceloader (`main.c:136`). Probe: main task ran on Core 0; pinned workers on both cores ran 15 s. No input events were logged during the worker windows (typing not captured), so HID-under-load is still unverified — Phase 7 | Phase 0 hardware probe 2027-01-01 |
 | Keyboard events arrive as `INPUT_EVENT_TYPE_KEYBOARD` with `ascii`/`utf8`/`modifiers`; navigation/scancode also available | `include/bsp/input.h`, `main/main.c` |
 | Display size/format is runtime-discovered: `bsp_display_get_parameters()` + `bsp_display_get_default_rotation()`, then PAX `pax_buf_init` | `main/main.c` |
 | `heap_caps_malloc` with `MALLOC_CAP_SPIRAM` / `MALLOC_CAP_INTERNAL`, `heap_caps_get_free_size`, `esp_timer_get_time` are exported to apps | `include/esp_heap_caps.h`, `include/esp_timer.h`, Graceloader `kbelf_lib_all.c` |
@@ -39,8 +42,8 @@ ESP32-S3 Arduino to this Graceloader app for the Tanmatsu (ESP32-P4):
 | Runtime is portable single-header C: `runtime/llm.h` (560 lines) + `runtime/bpe_tokenizer.h`; host verify in `runtime/host_verify/` | `esp32-ai/runtime/` |
 | Original measures (ESP32-S3, 240 MHz): ~60.2 ms/piece serial-only, 49.6 ms/forward, dual-core 1.75×; profile buckets: input / attn / ffn / ple / head | `firmware/esp32_barista/README.md`, `esp32_barista.ino` |
 | Original constraints to preserve: ASCII-only input, 48 max pieces, answer room reserved against `seq_len`, boot guards (vocab / out2in / tokenizer vs model) | `esp32_barista.ino` |
-| Graceloader config: 2 FreeRTOS cores; PSRAM HEX 200 MHz, `SPIRAM_MALLOC_RESERVE_INTERNAL=65536`, `SPIRAM_MALLOC_ALWAYSINTERNAL=16384` (small allocs stay internal) | `sdkconfig_tanmatsu:3129,2707,2710` — **total/free internal SRAM under Graceloader is NOT yet measured** (Phase 0 probe) |
-| `xTaskCreatePinnedToCore` / `esp_cpu_get_core_id()` exported to apps; `gl_input_init()` called by Graceloader at `main.c:136` (HID/host bring-up is Graceloader-side; its exact task/core affinity is probe-only, not yet statically verified) | `symbol_export/all`, `include/esp_cpu.h`, `tanmatsu-graceloader/main/main.c` |
+| Graceloader config: 2 FreeRTOS cores; PSRAM HEX 200 MHz, `SPIRAM_MALLOC_RESERVE_INTERNAL=65536`, `SPIRAM_MALLOC_ALWAYSINTERNAL=16384` (small allocs stay internal). **Measured 2027-01-01**: after BSP/PAX internal free 452,899 B / total 608,795 B / largest 376,832 B; PSRAM free 31,242,560 B / total 33,551,640 B | `sdkconfig_tanmatsu:3129,2707,2710`; Phase 0 probe |
+| `xTaskCreatePinnedToCore` / `esp_cpu_get_core_id()` exported to apps; `gl_input_init()` called by Graceloader at `main.c:136` (HID/host bring-up is Graceloader-side). **Measured**: main task Core 0; pinned workers ran on Core 0 (18,784,342 iters / 15 s) and Core 1 (18,773,795 iters / 15 s) | `symbol_export/all`, `include/esp_cpu.h`; Phase 0 probe |
 | Memory-measurement precedent: `heap_caps_get_info`/`get_free_size`/`get_largest_free_block` for `MALLOC_CAP_INTERNAL` + `MALLOC_CAP_SPIRAM`; worker pinned Core 1 (`WORKER_CORE 1`) | `tanmatsu-synthminer-grace/main/main.c:444-466`, `main/world/chunk_worker.c:63,730` |
 | Generated headers are **gitignored** (`firmware/**/generated/`) in `esp32-ai`; `deploy.sh` regenerates them every run — see §8.3 for what they are and the commit-vs-generate decision | `esp32-ai/.gitignore:18`, `firmware/esp32_barista/tools/` |
 | **SD→PSRAM pitfall**: on IDF 6, large direct SD reads into PSRAM (>~16 KB, sector-aligned DMA) can corrupt memory; safe pattern is ≤4 KB chunks through an internal-RAM bounce buffer | `tanmatsu-graceloader/idf6_sd_fuckup.md` |
@@ -136,8 +139,8 @@ column. `[ ]` = not started, `[~]` = in progress, `[x]` = done.
 
 | Phase | Status | Acceptance criteria | Evidence |
 |---|---|---|---|
-| 0. Plan + decisions (§8) | [~] | Plan reviewed; §8 settled; internal-RAM/core probe run on hardware | Static: sdkconfig + exports checked 2027-01-01; hardware probe pending |
-| 1a. Graceloader extension (early) | [ ] | `app.so`-as-builtin in `tanmatsu-graceloader` + `libapp.so` stub; mirrored in `virtual-tanmatsu-graceloader` (`module_shim.c`); backward-compat gate: existing compiled apps still run | Gate: Phase 0 go/no-go for Graceloader first |
+| 0. Plan + decisions (§8) | [x] | Plan reviewed; §8 settled; internal-RAM/core probe run on hardware | Hardware probe 2027-01-01: stages A–C + both-core workers recorded (§5 Phase 0 results); GO Graceloader; probe reverted. Residual: input during generation — Phase 7 |
+| 1a. Graceloader extension (early) | [~] | `app.so`-as-builtin in `tanmatsu-graceloader` + `libapp.so` stub; mirrored in `virtual-tanmatsu-graceloader` (`module_shim.c`); backward-compat gate: existing compiled apps still run | Graceloader 42983b5 (2.9.5/rev 26, `make build` + `make sync-template` OK, pushed); virtual e93a1af (`make build` OK, pushed); upstream fakelib merged into this repo. Pending: `libapp.so` stub generation (Phase 11 build) and hardware backward-compat run |
 | 1. Identity + SD-only install | [ ] | `metadata.json` renamed, `external_only: true`; `Makefile` `APP_INSTALL_BASE_PATH=/sd/apps/`; `make install` lands on SD only | — |
 | 2. Artifacts + generated headers | [ ] | Pinned artifacts fetched/verified; generated headers produced and committed (Barista first, then per §9); boot guards pass | — |
 | 3. Runtime port (llm.h, tokenizer, staging) | [ ] | Host verify passes against golden; on-device boot prints fingerprint + guards. Core shared source compiled into each module (§9) | — |
@@ -180,6 +183,35 @@ Acceptance: recorded numbers decide (i) how much hot set fits internal RAM
 pinning, (iii) Graceloader-vs-standalone decision. If internal RAM is too
 small *and* pinning breaks HID, only then fall back to a standalone app
 (user preference: Graceloader if possible).
+
+**Results (hardware, 2027-01-01, 10 s console-attach delay; probe reverted after capture):**
+
+| Stage | Internal free / total / largest | PSRAM free / total / largest |
+|---|---|---|
+| A — before BSP | 466,103 / 609,039 / 376,832 | 33,549,828 / 33,551,772 / 33,030,144 |
+| B — after BSP/PAX | 452,899 / 608,795 / 376,832 | 31,242,560 / 33,551,640 / 30,932,992 |
+| C — model+hotset | 420,127 / 608,791 / 344,064 | 11,581,752 / 33,551,632 / 11,534,336 |
+| C — after free | = B exactly (no leak/fragmentation) | = B exactly |
+
+Stage C held Barista 4,600,186 B + TinyStories 14,912,348 B in PSRAM plus
+32 KiB internal — all allocated successfully; freeing returned the heap
+exactly to stage B. BSP/PAX cost only ~13 KiB of internal free and
+~2.3 MB of PSRAM (framebuffer).
+
+Workers: main task on Core 0 throughout; pinned worker on Core 0 did
+18,784,342 iterations in 15,000,001 µs, on Core 1 did 18,773,795 in
+15,000,001 µs — pinning works on both cores. **No input events were
+logged during either window**, so HID-under-load was not demonstrated
+either way.
+
+**Decision: GO for Graceloader.** After BSP/PAX, 452,899 B internal
+free with a 376,832 B largest block is ample for the hot set (32 KiB
+probe succeeded; an int8 KV cache for Barista shape would be 196,608 B,
+while int16 KV at 393,216 B would exceed the largest block — Phase 4
+sizing). PSRAM leaves 31.2 MB free after BSP and both models co-resident
+still leave 11.5 MB free. Default pinning: matvec/generation worker on
+Core 1 (synthminer precedent), main/UI/HID on Core 0 — to be confirmed
+under generation load in Phase 7.
 
 ### Phase 1a — Graceloader extension, early (gated on Phase 0 go/no-go)
 
@@ -413,15 +445,17 @@ why modules cannot call `app.so` today.
 
 ## 8. Open decisions — settle before coding
 
-1. **Internal RAM** — *probe pending, not a guess*: static config only proves
-   64 KiB reserved / 16 KiB always-internal. Phase 0 hardware probe (§5) must
-   measure total/free/largest internal heap at boot, after BSP/PAX, and after
-   model allocation. Only then decide hot-set sizing and 16- vs 24-bit
-   framebuffer (§8.7).
-2. **Core pinning** — *probe pending*: `xTaskCreatePinnedToCore` is exported and
-   synthminer pins its worker to Core 1, but `gl_input`'s actual core/task
-   affinity is not yet verified. Phase 0 probe (§5) decides generation/worker
-   pinning from measured HID latency, not from assumption.
+1. **Internal RAM** — **settled by probe**: after BSP/PAX internal free
+   452,899 B / total 608,795 B / largest 376,832 B; PSRAM free
+   31,242,560 B. Hot set goes in internal RAM (32 KiB probe succeeded;
+   int8 KV cache 196,608 B fits the largest block, int16 KV 393,216 B
+   does not — Phase 4 sizing). Framebuffer stays PSRAM, RGB565 (§8.7).
+2. **Core pinning** — **settled by probe, with one residual**: pinning
+   works on both cores (15 s workers, ~18.8 M iterations each); main
+   task is Core 0. Default: generation/matvec worker on Core 1, UI/HID
+   on Core 0. Residual: no input was captured during the worker windows,
+   so HID-under-load is unproven — Phase 7 must type during generation
+   before relying on the Core 1 pin under load.
 3. **Artifacts location + generated headers** — **settled**: one-time
    generation, then commit `assets/` + generated headers (see §8.3).
    Reproducible future builds need no Python/`uv`.
