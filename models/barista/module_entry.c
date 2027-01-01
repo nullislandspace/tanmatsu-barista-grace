@@ -64,6 +64,7 @@ void _start(int argc, char const **argv, char const **envp) {
     if (barista_init(&state, argv[2]) != 0) {
         ui_set_status(ui, "model load failed");
         ui_append_text(ui, "Barista: model load failed.\n");
+        barista_teardown(&state);
         return;
     }
     ui_set_status(ui, "READY>");
@@ -72,6 +73,7 @@ void _start(int argc, char const **argv, char const **envp) {
     QueueHandle_t input_queue = NULL;
     if (gl_input_get_queue(&input_queue) != ESP_OK || !input_queue) {
         ESP_LOGE(TAG, "gl_input_get_queue failed");
+        barista_teardown(&state);
         return;
     }
     while (1) {
@@ -103,7 +105,7 @@ void _start(int argc, char const **argv, char const **envp) {
                     case BSP_INPUT_NAVIGATION_KEY_HOME: if (special_once()) ui_scroll_lines(ui, 1000); break;
                     case BSP_INPUT_NAVIGATION_KEY_END: if (special_once()) ui_scroll_to_bottom(ui); break;
                     case BSP_INPUT_NAVIGATION_KEY_BACKSPACE: if (special_once()) ui_backspace(ui); break;
-                    case BSP_INPUT_NAVIGATION_KEY_ESC: if (special_once()) return; break;
+                    case BSP_INPUT_NAVIGATION_KEY_ESC: if (special_once()) { barista_teardown(&state); return; } break;
                     case BSP_INPUT_NAVIGATION_KEY_F1: if (special_once()) bsp_device_restart_to_launcher(); break;
                     default: break;
                 }
@@ -130,7 +132,7 @@ void _start(int argc, char const **argv, char const **envp) {
                 switch (code) {
                     case BSP_INPUT_SCANCODE_ENTER: submit_question(ui, &state); break;
                     case BSP_INPUT_SCANCODE_BACKSPACE: if (special_once()) ui_backspace(ui); break;
-                    case BSP_INPUT_SCANCODE_ESC: if (special_once()) return; break;
+                    case BSP_INPUT_SCANCODE_ESC: if (special_once()) { barista_teardown(&state); return; } break;
                     case BSP_INPUT_SCANCODE_F1: if (special_once()) bsp_device_restart_to_launcher(); break;
                     default: break;
                 }

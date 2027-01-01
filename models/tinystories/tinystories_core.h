@@ -38,6 +38,11 @@ typedef struct {
 // Returns 0 on success; on failure logs the reason and returns -1.
 int tinystories_init(tinystories_state_t *state, const char *model_path);
 
+// Stop the Core 1 worker and free every allocation made by
+// tinystories_init (model image, int8 staging, scratch, SRAM norm
+// copies). Safe to call after a failed init, too.
+void tinystories_teardown(tinystories_state_t *state);
+
 // Prime with the fixed prompt and generate N_GENERATE tokens, emitting
 // each decoded token through emit. Fills stats on every call.
 void tinystories_generate(tinystories_state_t *state,

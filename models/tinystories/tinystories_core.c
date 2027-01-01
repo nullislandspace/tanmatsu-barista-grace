@@ -25,6 +25,29 @@ static Model model;
 static Scratch scratch;
 static int sram_fallbacks = 0;
 
+static volatile bool worker_stop = false;
+
+// Registry of every heap allocation made by init, so teardown can
+// free them all (the staged int8 buffers are only reachable through
+// the QT pointers, scratch/norm copies through statics).
+static void *tracked[160];
+static int tracked_count = 0;
+static void track(void *p) {
+  if (p && tracked_count < (int)(sizeof(tracked) / sizeof(tracked[0])))
+    tracked[tracked_count++] = p;
+}
+
+// Remove a pointer from the registry before freeing it manually, so
+// teardown does not free it a second time.
+static void untrack(void *p) {
+  for (int i = 0; i < tracked_count; i++) {
+    if (tracked[i] == p) {
+      tracked[i] = tracked[--tracked_count];
+      return;
+    }
+  }
+}
+
 // ---- dual-core per-layer matvec (worker pinned to Core 1) ------------------
 static TaskHandle_t worker_h, main_h;
 static const QT *job_t;
@@ -37,6 +60,9 @@ static void worker_main(void *arg) {
   (void)arg;
   for (;;) {
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+    if (worker_stop) {
+      vTaskDelete(NULL);
+    }
     matvec_i8_range(job_t, job_xq, job_xs, job_y, 0, job_split);
     xTaskNotifyGive(main_h);
   }
@@ -61,7 +87,11 @@ static void layer_matvec_par(const QT *t, const float *x, float *y) {
 }
 
 // ---- allocation tiers ------------------------------------------------------
-static void *ps(size_t n) { return heap_caps_malloc(n, MALLOC_CAP_SPIRAM); }
+static void *ps(size_t n) {
+  void *p = heap_caps_malloc(n, MALLOC_CAP_SPIRAM);
+  track(p);
+  return p;
+}
 
 static void *ps_or_die(size_t n, const char *what) {
   void *p = ps(n);
@@ -75,6 +105,7 @@ static void *ps_or_die(size_t n, const char *what) {
 // Internal SRAM for the hot working set, PSRAM fallback (counted and logged).
 static void *sram_or_ps(size_t n, const char *what) {
   void *p = heap_caps_malloc(n, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+  track(p);
   if (p) return p;
   ++sram_fallbacks;
   ESP_LOGW(TAG, "SRAM full, %s -> PSRAM (%u B)", what, (unsigned)n);
@@ -104,6 +135,7 @@ static void copy_norms_to_sram(void) {
   for (int i = 0; i < n_vec; i++) {
     size_t bytes = (size_t)sizes[i] * sizeof(float);
     void *dst = heap_caps_malloc(bytes, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    track(dst);
     if (!dst) {
       ++sram_fallbacks;
       continue;
@@ -183,6 +215,7 @@ static int load_model_from_sd(tinystories_state_t *state, const char *model_path
       (uint8_t *)heap_caps_malloc(TINYSTORIES_BOUNCE_BYTES, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   if (!bounce) {
     ESP_LOGE(TAG, "internal bounce alloc failed (%u B)", TINYSTORIES_BOUNCE_BYTES);
+    untrack(image);
     free(image);
     fclose(f);
     return -1;
@@ -196,6 +229,7 @@ static int load_model_from_sd(tinystories_state_t *state, const char *model_path
     if (got != want) {
       ESP_LOGE(TAG, "model short read at %u/%u", (unsigned)done, (unsigned)len);
       free(bounce);
+    untrack(image);
       free(image);
       fclose(f);
       return -1;
@@ -211,6 +245,7 @@ static int load_model_from_sd(tinystories_state_t *state, const char *model_path
   fclose(f);
   if (llm_load(image, &model)) {
     ESP_LOGE(TAG, "bad model image: %s", model_path);
+    untrack(image);
     free(image);
     return -1;
   }
@@ -273,6 +308,29 @@ int tinystories_init(tinystories_state_t *state, const char *model_path) {
            state->dual_core_active);
   state->ready = 1;
   return 0;
+}
+
+void tinystories_teardown(tinystories_state_t *state) {
+  if (worker_h) {
+    worker_stop = true;
+    xTaskNotifyGive(worker_h);
+    vTaskDelay(pdMS_TO_TICKS(20));
+    worker_h = NULL;
+  }
+  for (int i = tracked_count - 1; i >= 0; i--) heap_caps_free(tracked[i]);
+  tracked_count = 0;
+  memset(&scratch, 0, sizeof(scratch));
+  memset(&model, 0, sizeof(model));
+  main_h = NULL;
+  worker_stop = false;
+  if (state) {
+    state->image = NULL;
+    state->image_len = 0;
+    state->ready = 0;
+  }
+  ESP_LOGI(TAG, "teardown: heap free internal %u B, psram %u B",
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+           (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
 }
 
 static void emit_token(int tok, tinystories_emit_fn emit, void *ctx) {

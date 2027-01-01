@@ -38,6 +38,11 @@ typedef struct {
 // Returns 0 on success; on failure logs the reason and returns -1.
 int barista_init(barista_state_t *state, const char *model_path);
 
+// Stop the Core 1 worker and free every allocation made by
+// barista_init (model image, int8 staging, scratch, SRAM norm
+// copies). Safe to call after a failed init, too.
+void barista_teardown(barista_state_t *state);
+
 // Encode question and generate one answer, emitting each piece.
 // Fills stats (profile buckets and heap free) on every call.
 void barista_answer(barista_state_t *state, const char *question,
