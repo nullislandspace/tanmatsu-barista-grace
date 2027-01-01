@@ -11,6 +11,7 @@ project(app C)
 set(APP_SOURCES
     main/main.c
     main/crt0.c
+    main/barista/barista_core.c
 )
 
 # Automated device tests (main/testkit/, README "Automated device tests").
@@ -29,6 +30,7 @@ set(APP_SOURCES
 # Include directories — add paths to your headers here
 set(APP_INCLUDES
     main
+    main/barista
     include
     include/esp_additions/include
 )

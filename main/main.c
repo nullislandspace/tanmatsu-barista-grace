@@ -15,6 +15,8 @@
 #include "pax_gfx.h"
 #include "pax_text.h"
 #include "portmacro.h"
+#include "barista/barista_core.h"
+#include "graceloader.h"
 
 // Constants
 static char const TAG[] = "main";
@@ -26,6 +28,17 @@ static bsp_display_color_format_t   display_color_format = BSP_DISPLAY_COLOR_FOR
 static bsp_display_endianness_t     display_data_endian  = BSP_DISPLAY_ENDIAN_LITTLE;
 static pax_buf_t                    fb                   = {0};
 static QueueHandle_t                input_event_queue    = NULL;
+
+static barista_state_t             barista_state        = {0};
+static char                       question_line[512]    = {0};
+static int                       question_len          = 0;
+
+// Phase 3 interim emit: log each piece; Phase 6 replaces this with the
+// Hershey transcript UI.
+static void emit_piece(const char *word, bool space_before, void *ctx) {
+    (void)ctx;
+    ESP_LOGI(TAG, "%s%s", space_before ? " " : "", word);
+}
 
 #if defined(CONFIG_BSP_TARGET_KAMI)
 // Temporary addition for supporting epaper devices (irrelevant for Tanmatsu)
@@ -156,26 +169,37 @@ void app_main(void) {
     pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 0, "Welcome! Press any key to trigger an event.");
     blit();
 
+    // Load the model from the install basepath on SD (Phase 5 loader lives
+    // in barista_core.c); generation runs on the Core 1 worker.
+    {
+        char model_path[256];
+        const char *base = graceloader_get_install_basepath();
+        snprintf(model_path, sizeof(model_path), "%s/model.bin", base ? base : "/sd/apps/at.cavac.barista");
+        if (barista_init(&barista_state, model_path) != 0) {
+            ESP_LOGE(TAG, "barista_init failed; input still accepted");
+        } else {
+            ESP_LOGI(TAG, "READY>");
+        }
+    }
+
     while (1) {
         bsp_input_event_t event;
         if (xQueueReceive(input_event_queue, &event, portMAX_DELAY) == pdTRUE) {
             switch (event.type) {
                 case INPUT_EVENT_TYPE_KEYBOARD: {
-                    if (event.args_keyboard.ascii != '\b' ||
-                        event.args_keyboard.ascii != '\t') {  // Ignore backspace & tab keyboard events
-                        ESP_LOGI(TAG, "Keyboard event %c (%02x) %s", event.args_keyboard.ascii,
-                                 (uint8_t)event.args_keyboard.ascii, event.args_keyboard.utf8);
-                        pax_simple_rect(&fb, WHITE, 0, 0, pax_buf_get_width(&fb), 72);
-                        pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 0, "Keyboard event");
-                        char text[64];
-                        snprintf(text, sizeof(text), "ASCII:     %c (0x%02x)", event.args_keyboard.ascii,
-                                 (uint8_t)event.args_keyboard.ascii);
-                        pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 18, text);
-                        snprintf(text, sizeof(text), "UTF-8:     %s", event.args_keyboard.utf8);
-                        pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 36, text);
-                        snprintf(text, sizeof(text), "Modifiers: 0x%0" PRIX32, event.args_keyboard.modifiers);
-                        pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 54, text);
-                        blit();
+                    char ch = event.args_keyboard.ascii;
+                    if (ch == '\n') {
+                        question_line[question_len] = '\0';
+                        if (question_len && barista_state.ready) {
+                            barista_stats_t stats;
+                            ESP_LOGI(TAG, "Q: %s", question_line);
+                            barista_answer(&barista_state, question_line, emit_piece, NULL, &stats);
+                        }
+                        question_len = 0;
+                    } else if (ch == '\b') {
+                        if (question_len > 0) question_len--;
+                    } else if (ch >= 32 && ch < 127 && question_len < (int)sizeof(question_line) - 1) {
+                        question_line[question_len++] = ch;
                     }
                     break;
                 }
