@@ -12,6 +12,8 @@ set(APP_SOURCES
     main/main.c
     main/crt0.c
     main/barista/barista_core.c
+    main/ui.c
+    main/text/rendertext.c
 )
 
 # Automated device tests (main/testkit/, README "Automated device tests").
@@ -31,6 +33,8 @@ set(APP_SOURCES
 set(APP_INCLUDES
     main
     main/barista
+    main/text
+    main/text/internal
     include
     include/esp_additions/include
 )

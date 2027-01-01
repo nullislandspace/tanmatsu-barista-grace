@@ -16,6 +16,7 @@
 #include "pax_text.h"
 #include "portmacro.h"
 #include "barista/barista_core.h"
+#include "ui.h"
 #include "graceloader.h"
 
 // Constants
@@ -30,15 +31,7 @@ static pax_buf_t                    fb                   = {0};
 static QueueHandle_t                input_event_queue    = NULL;
 
 static barista_state_t             barista_state        = {0};
-static char                       question_line[512]    = {0};
-static int                       question_len          = 0;
-
-// Phase 3 interim emit: log each piece; Phase 6 replaces this with the
-// Hershey transcript UI.
-static void emit_piece(const char *word, bool space_before, void *ctx) {
-    (void)ctx;
-    ESP_LOGI(TAG, "%s%s", space_before ? " " : "", word);
-}
+static ui_state_t                 ui                   = {0};
 
 #if defined(CONFIG_BSP_TARGET_KAMI)
 // Temporary addition for supporting epaper devices (irrelevant for Tanmatsu)
@@ -47,6 +40,11 @@ static pax_col_t palette[] = {0xffffffff, 0xff000000, 0xffff0000};  // white, bl
 
 void blit(void) {
     bsp_display_blit(0, 0, display_h_res, display_v_res, pax_buf_get_pixels(&fb));
+}
+
+static void ui_blit_cb(void *ctx) {
+    (void)ctx;
+    blit();
 }
 
 void app_main(void) {
@@ -165,9 +163,8 @@ void app_main(void) {
     // If you want to run something at an interval in this same main thread you can replace portMAX_DELAY with an amount
     // of ticks to wait, for example pdMS_TO_TICKS(1000)
 
-    pax_background(&fb, WHITE);
-    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 0, "Welcome! Press any key to trigger an event.");
-    blit();
+    ui_init(&ui, &fb, ui_blit_cb, NULL, (int)display_h_res, (int)display_v_res);
+    ui_append_text(&ui, "Barista — type a question and press Enter.\n");
 
     // Load the model from the install basepath on SD (Phase 5 loader lives
     // in barista_core.c); generation runs on the Core 1 worker.
@@ -177,8 +174,10 @@ void app_main(void) {
         snprintf(model_path, sizeof(model_path), "%s/model.bin", base ? base : "/sd/apps/at.cavac.barista");
         if (barista_init(&barista_state, model_path) != 0) {
             ESP_LOGE(TAG, "barista_init failed; input still accepted");
+            ui_set_status(&ui, "model load failed");
         } else {
             ESP_LOGI(TAG, "READY>");
+            ui_set_status(&ui, "READY>");
         }
     }
 
@@ -189,67 +188,81 @@ void app_main(void) {
                 case INPUT_EVENT_TYPE_KEYBOARD: {
                     char ch = event.args_keyboard.ascii;
                     if (ch == '\n') {
-                        question_line[question_len] = '\0';
-                        if (question_len && barista_state.ready) {
+                        if (ui.input_len && barista_state.ready) {
                             barista_stats_t stats;
-                            ESP_LOGI(TAG, "Q: %s", question_line);
-                            barista_answer(&barista_state, question_line, emit_piece, NULL, &stats);
+                            char question[512];
+                            snprintf(question, sizeof(question), "%s", ui.input);
+                            ESP_LOGI(TAG, "Q: %s", question);
+                            ui_append_text(&ui, "Q: ");
+                            ui_append_text(&ui, question);
+                            ui_append_text(&ui, "\n");
+                            ui_clear_input(&ui);
+                            barista_answer(&barista_state, question, ui_emit_piece, &ui, &stats);
+                            ui_append_text(&ui, "\n");
+                            char status[64];
+                            snprintf(status, sizeof(status), "%d pieces, %.1f/s", stats.pieces, stats.pieces_per_sec);
+                            ui_set_status(&ui, status);
                         }
-                        question_len = 0;
+                        ui_clear_input(&ui);
                     } else if (ch == '\b') {
-                        if (question_len > 0) question_len--;
-                    } else if (ch >= 32 && ch < 127 && question_len < (int)sizeof(question_line) - 1) {
-                        question_line[question_len++] = ch;
+                        ui_backspace(&ui);
+                    } else if (ch == 3) {
+                        ui_clear_input(&ui);
+                    } else {
+                        ui_key_char(&ui, ch);
                     }
                     break;
                 }
                 case INPUT_EVENT_TYPE_NAVIGATION: {
                     ESP_LOGI(TAG, "Navigation event %0" PRIX32 ": %s", (uint32_t)event.args_navigation.key,
                              event.args_navigation.state ? "pressed" : "released");
-
-                    if (event.args_navigation.key == BSP_INPUT_NAVIGATION_KEY_F1) {
-                        bsp_device_restart_to_launcher();
+                    if (!event.args_navigation.state) break;
+                    switch (event.args_navigation.key) {
+                        case BSP_INPUT_NAVIGATION_KEY_F1:
+                            bsp_device_restart_to_launcher();
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_F2:
+                            bsp_input_set_backlight_brightness(0);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_F3:
+                            bsp_input_set_backlight_brightness(100);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_UP:
+                            ui_scroll_lines(&ui, 1);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_DOWN:
+                            ui_scroll_lines(&ui, -1);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_PGUP:
+                            ui_scroll_lines(&ui, 10);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_PGDN:
+                            ui_scroll_lines(&ui, -10);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_HOME:
+                            ui_scroll_lines(&ui, 1000);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_END:
+                            ui_scroll_to_bottom(&ui);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_BACKSPACE:
+                            ui_backspace(&ui);
+                            break;
+                        case BSP_INPUT_NAVIGATION_KEY_ESC:
+                            ui_clear_input(&ui);
+                            break;
+                        default:
+                            break;
                     }
-                    if (event.args_navigation.key == BSP_INPUT_NAVIGATION_KEY_F2) {
-                        bsp_input_set_backlight_brightness(0);
-                    }
-                    if (event.args_navigation.key == BSP_INPUT_NAVIGATION_KEY_F3) {
-                        bsp_input_set_backlight_brightness(100);
-                    }
-
-                    pax_simple_rect(&fb, WHITE, 0, 100, pax_buf_get_width(&fb), 72);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 100 + 0, "Navigation event");
-                    char text[64];
-                    snprintf(text, sizeof(text), "Key:       0x%0" PRIX32, (uint32_t)event.args_navigation.key);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 100 + 18, text);
-                    snprintf(text, sizeof(text), "State:     %s", event.args_navigation.state ? "pressed" : "released");
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 100 + 36, text);
-                    snprintf(text, sizeof(text), "Modifiers: 0x%0" PRIX32, event.args_navigation.modifiers);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 100 + 54, text);
-                    blit();
                     break;
                 }
                 case INPUT_EVENT_TYPE_ACTION: {
                     ESP_LOGI(TAG, "Action event 0x%0" PRIX32 ": %s", (uint32_t)event.args_action.type,
                              event.args_action.state ? "yes" : "no");
-                    pax_simple_rect(&fb, WHITE, 0, 200 + 0, pax_buf_get_width(&fb), 72);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 200 + 0, "Action event");
-                    char text[64];
-                    snprintf(text, sizeof(text), "Type:      0x%0" PRIX32, (uint32_t)event.args_action.type);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 200 + 36, text);
-                    snprintf(text, sizeof(text), "State:     %s", event.args_action.state ? "yes" : "no");
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 200 + 54, text);
-                    blit();
                     break;
                 }
                 case INPUT_EVENT_TYPE_SCANCODE: {
                     ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, (uint32_t)event.args_scancode.scancode);
-                    pax_simple_rect(&fb, WHITE, 0, 300 + 0, pax_buf_get_width(&fb), 72);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 300 + 0, "Scancode event");
-                    char text[64];
-                    snprintf(text, sizeof(text), "Scancode:  0x%0" PRIX32, (uint32_t)event.args_scancode.scancode);
-                    pax_draw_text(&fb, BLACK, pax_font_sky_mono, 16, 0, 300 + 36, text);
-                    blit();
                     break;
                 }
                 default:
