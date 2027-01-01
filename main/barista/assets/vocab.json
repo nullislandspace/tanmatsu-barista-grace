@@ -1,0 +1,3429 @@
+{
+ "version": "v2-output-vocab-1",
+ "total": 854,
+ "tokens": [
+  {
+   "token": "<pad>",
+   "tier": "punctuation"
+  },
+  {
+   "token": "<bos>",
+   "tier": "punctuation"
+  },
+  {
+   "token": "<eos>",
+   "tier": "punctuation"
+  },
+  {
+   "token": "<unk>",
+   "tier": "punctuation"
+  },
+  {
+   "token": ",",
+   "tier": "punctuation"
+  },
+  {
+   "token": ".",
+   "tier": "punctuation"
+  },
+  {
+   "token": ":",
+   "tier": "punctuation"
+  },
+  {
+   "token": ";",
+   "tier": "punctuation"
+  },
+  {
+   "token": "?",
+   "tier": "punctuation"
+  },
+  {
+   "token": "a",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "across",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "actually",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "add",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "adjust",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "adjustable",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "adjusting",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "adjustment",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "adjustments",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "after",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "allows",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "alone",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "always",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "an",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "and",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "another",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "anything",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "approved",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "are",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "at",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "authoritative",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "avoid",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "back",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "backflush",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "backflushing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "bag",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "bags",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "barely",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "baseline",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "basket",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "baskets",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "beans",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "bed",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "before",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "better",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "beverage",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "beverage-yield",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "bitter",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "bitterness",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "brew",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "by",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "calculated",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "calculates",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "can",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "candidate",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "careful",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "case",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "cause",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "causes",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "change",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "changes",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "changing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "channeling",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "check",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "chemicals",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "chokes",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "choose",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "clashing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "cleaner",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "cleaning",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "clears",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "clue",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "coarse",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "coarsen",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "coarser",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "coffee",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "compare",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "compares",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "comparison",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "confirm",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "conflict",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "conflicting",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "consistent",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "contact",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "correct",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "couple",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "crawls",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "damage",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "darker",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "date",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "degrees",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "descale",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "descaler",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "descaling",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "details",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "detergent",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "dial-in",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "did",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "different",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "differently",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "distribute",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "distribution",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "do",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "documented",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "does",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "dose",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "down",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "dripping",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "dropped",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "easily",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "either",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "else",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "even",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "evenly",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "example",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "expect",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "extract",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "extraction",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "extracts",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fast",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "faster",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fighting",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fine",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fine-tuning",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "finer",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "firmware",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "first",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fix",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fixed",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "flat",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "flow",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "follow",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "for",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "found",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "fresh",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "from",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "give",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "gives",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "go",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "going",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "grind",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "grinder",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "grinding",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "ground",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "grounds",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "guide",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "gushing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "hard",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "have",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "hides",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "high",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "higher",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "hold",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "household",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "how",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "i",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "if",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "improve",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "improvise",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "in",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "inconclusive",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "instead",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "invites",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "is",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "isolate",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "it",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "its",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "jetting",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "judge",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "keep",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "keeping",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "know",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "known",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "last",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "leans",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "less",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "level",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "lighter",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "like",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "likely",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "localized",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "lock",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "look",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "looked",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "lower",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "machine",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "machines",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "made",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "manual",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "manufacturers",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "mask",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "matters",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "may",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "me",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "mean",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "means",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "measured",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "meter",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "mix",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "mixed",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "mixes",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "mode",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "model",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "more",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "most",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "move",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "moving",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "much",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "need",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "never",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "new",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "next",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "not",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "note",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "now",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "numbers",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "of",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "off",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "often",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "on",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "once",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "one",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "one-sided",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "ones",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "only",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "or",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "orifice",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "over-extracted",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "over-extraction",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "over-extracts",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "overdosing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "own",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "part",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "parts",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "passed",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "past",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "pattern",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "pick",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "please",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "plus",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "point",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "points",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "prep",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "preparation",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "pressurized",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "previous",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "problem",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "problems",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "procedure",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "procedures",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "products",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "provide",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "puck",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "pull",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "qualified",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "ran",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "rather",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "ratio",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "re-pull",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "reaches",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "read",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "readings",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "reads",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "recipe",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "recommended",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "record",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "reduced",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "regions",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "related",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "relevant",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "repeatability",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "repeats",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "resets",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "rest",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "restore",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "results",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "return",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "reverse",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "right",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "roast",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "roasts",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "routine",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "run",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "running",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "runs",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "safe",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "same",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "seals",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "see",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "service",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "setting",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "settings",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "settle",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "settles",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "several",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "share",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "shot",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "shots",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "single",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "slow",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "small",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "so",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "solution",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "something",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "sooner",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "sour",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "spot",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "sprays",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "stable",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "stalling",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "steady",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "step",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "steps",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "stick",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "stop",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "storage",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "storing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "stream",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "supported",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "supports",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "switch",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "tamp",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "target",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "taste",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "tastes",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "tell",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "temperature",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "test",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "testing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "than",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "that",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "thats",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "the",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "them",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "then",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "there",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "they",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "thing",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "things",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "this",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "those",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "though",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "through",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "tight",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "time",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "to",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "together",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "too",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "tool",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "touching",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "traces",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "try",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "tweak",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "under-extracted",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "under-extraction",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "under-extracts",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "uneven",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "until",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "use",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "useful",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "using",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "usual",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "usually",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "values",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "variable",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "vary",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "visible",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "want",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "was",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "water",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "way",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "weak",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "what",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "whats",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "when",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "where",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "whether",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "which",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "while",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "will",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "with",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "without",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "work",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "works",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "worth",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "yield",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "you",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "your",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "youre",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "youve",
+   "tier": "answers_existing"
+  },
+  {
+   "token": "about",
+   "tier": "function"
+  },
+  {
+   "token": "again",
+   "tier": "function"
+  },
+  {
+   "token": "against",
+   "tier": "function"
+  },
+  {
+   "token": "ago",
+   "tier": "function"
+  },
+  {
+   "token": "all",
+   "tier": "function"
+  },
+  {
+   "token": "almost",
+   "tier": "function"
+  },
+  {
+   "token": "already",
+   "tier": "function"
+  },
+  {
+   "token": "also",
+   "tier": "function"
+  },
+  {
+   "token": "although",
+   "tier": "function"
+  },
+  {
+   "token": "am",
+   "tier": "function"
+  },
+  {
+   "token": "amount",
+   "tier": "function"
+  },
+  {
+   "token": "any",
+   "tier": "function"
+  },
+  {
+   "token": "arent",
+   "tier": "function"
+  },
+  {
+   "token": "around",
+   "tier": "function"
+  },
+  {
+   "token": "as",
+   "tier": "function"
+  },
+  {
+   "token": "ask",
+   "tier": "function"
+  },
+  {
+   "token": "asks",
+   "tier": "function"
+  },
+  {
+   "token": "away",
+   "tier": "function"
+  },
+  {
+   "token": "be",
+   "tier": "function"
+  },
+  {
+   "token": "because",
+   "tier": "function"
+  },
+  {
+   "token": "become",
+   "tier": "function"
+  },
+  {
+   "token": "becomes",
+   "tier": "function"
+  },
+  {
+   "token": "been",
+   "tier": "function"
+  },
+  {
+   "token": "being",
+   "tier": "function"
+  },
+  {
+   "token": "best",
+   "tier": "function"
+  },
+  {
+   "token": "between",
+   "tier": "function"
+  },
+  {
+   "token": "both",
+   "tier": "function"
+  },
+  {
+   "token": "build",
+   "tier": "function"
+  },
+  {
+   "token": "builds",
+   "tier": "function"
+  },
+  {
+   "token": "but",
+   "tier": "function"
+  },
+  {
+   "token": "came",
+   "tier": "function"
+  },
+  {
+   "token": "cannot",
+   "tier": "function"
+  },
+  {
+   "token": "cant",
+   "tier": "function"
+  },
+  {
+   "token": "carefully",
+   "tier": "function"
+  },
+  {
+   "token": "clearly",
+   "tier": "function"
+  },
+  {
+   "token": "come",
+   "tier": "function"
+  },
+  {
+   "token": "comes",
+   "tier": "function"
+  },
+  {
+   "token": "could",
+   "tier": "function"
+  },
+  {
+   "token": "day",
+   "tier": "function"
+  },
+  {
+   "token": "days",
+   "tier": "function"
+  },
+  {
+   "token": "didnt",
+   "tier": "function"
+  },
+  {
+   "token": "difference",
+   "tier": "function"
+  },
+  {
+   "token": "doesnt",
+   "tier": "function"
+  },
+  {
+   "token": "doing",
+   "tier": "function"
+  },
+  {
+   "token": "done",
+   "tier": "function"
+  },
+  {
+   "token": "dont",
+   "tier": "function"
+  },
+  {
+   "token": "during",
+   "tier": "function"
+  },
+  {
+   "token": "each",
+   "tier": "function"
+  },
+  {
+   "token": "early",
+   "tier": "function"
+  },
+  {
+   "token": "end",
+   "tier": "function"
+  },
+  {
+   "token": "enough",
+   "tier": "function"
+  },
+  {
+   "token": "every",
+   "tier": "function"
+  },
+  {
+   "token": "everything",
+   "tier": "function"
+  },
+  {
+   "token": "exactly",
+   "tier": "function"
+  },
+  {
+   "token": "find",
+   "tier": "function"
+  },
+  {
+   "token": "finds",
+   "tier": "function"
+  },
+  {
+   "token": "generally",
+   "tier": "function"
+  },
+  {
+   "token": "get",
+   "tier": "function"
+  },
+  {
+   "token": "gets",
+   "tier": "function"
+  },
+  {
+   "token": "getting",
+   "tier": "function"
+  },
+  {
+   "token": "goes",
+   "tier": "function"
+  },
+  {
+   "token": "good",
+   "tier": "function"
+  },
+  {
+   "token": "got",
+   "tier": "function"
+  },
+  {
+   "token": "gradually",
+   "tier": "function"
+  },
+  {
+   "token": "had",
+   "tier": "function"
+  },
+  {
+   "token": "happen",
+   "tier": "function"
+  },
+  {
+   "token": "happens",
+   "tier": "function"
+  },
+  {
+   "token": "has",
+   "tier": "function"
+  },
+  {
+   "token": "havent",
+   "tier": "function"
+  },
+  {
+   "token": "help",
+   "tier": "function"
+  },
+  {
+   "token": "helped",
+   "tier": "function"
+  },
+  {
+   "token": "helps",
+   "tier": "function"
+  },
+  {
+   "token": "here",
+   "tier": "function"
+  },
+  {
+   "token": "inside",
+   "tier": "function"
+  },
+  {
+   "token": "into",
+   "tier": "function"
+  },
+  {
+   "token": "isnt",
+   "tier": "function"
+  },
+  {
+   "token": "issue",
+   "tier": "function"
+  },
+  {
+   "token": "item",
+   "tier": "function"
+  },
+  {
+   "token": "itself",
+   "tier": "function"
+  },
+  {
+   "token": "just",
+   "tier": "function"
+  },
+  {
+   "token": "keeps",
+   "tier": "function"
+  },
+  {
+   "token": "knows",
+   "tier": "function"
+  },
+  {
+   "token": "later",
+   "tier": "function"
+  },
+  {
+   "token": "least",
+   "tier": "function"
+  },
+  {
+   "token": "leave",
+   "tier": "function"
+  },
+  {
+   "token": "leaves",
+   "tier": "function"
+  },
+  {
+   "token": "let",
+   "tier": "function"
+  },
+  {
+   "token": "lets",
+   "tier": "function"
+  },
+  {
+   "token": "little",
+   "tier": "function"
+  },
+  {
+   "token": "long",
+   "tier": "function"
+  },
+  {
+   "token": "looking",
+   "tier": "function"
+  },
+  {
+   "token": "looks",
+   "tier": "function"
+  },
+  {
+   "token": "make",
+   "tier": "function"
+  },
+  {
+   "token": "makes",
+   "tier": "function"
+  },
+  {
+   "token": "making",
+   "tier": "function"
+  },
+  {
+   "token": "many",
+   "tier": "function"
+  },
+  {
+   "token": "matter",
+   "tier": "function"
+  },
+  {
+   "token": "maybe",
+   "tier": "function"
+  },
+  {
+   "token": "might",
+   "tier": "function"
+  },
+  {
+   "token": "mostly",
+   "tier": "function"
+  },
+  {
+   "token": "moved",
+   "tier": "function"
+  },
+  {
+   "token": "must",
+   "tier": "function"
+  },
+  {
+   "token": "my",
+   "tier": "function"
+  },
+  {
+   "token": "near",
+   "tier": "function"
+  },
+  {
+   "token": "needs",
+   "tier": "function"
+  },
+  {
+   "token": "no",
+   "tier": "function"
+  },
+  {
+   "token": "normally",
+   "tier": "function"
+  },
+  {
+   "token": "nothing",
+   "tier": "function"
+  },
+  {
+   "token": "notice",
+   "tier": "function"
+  },
+  {
+   "token": "other",
+   "tier": "function"
+  },
+  {
+   "token": "others",
+   "tier": "function"
+  },
+  {
+   "token": "otherwise",
+   "tier": "function"
+  },
+  {
+   "token": "our",
+   "tier": "function"
+  },
+  {
+   "token": "out",
+   "tier": "function"
+  },
+  {
+   "token": "outside",
+   "tier": "function"
+  },
+  {
+   "token": "over",
+   "tier": "function"
+  },
+  {
+   "token": "per",
+   "tier": "function"
+  },
+  {
+   "token": "possibly",
+   "tier": "function"
+  },
+  {
+   "token": "probably",
+   "tier": "function"
+  },
+  {
+   "token": "properly",
+   "tier": "function"
+  },
+  {
+   "token": "put",
+   "tier": "function"
+  },
+  {
+   "token": "quickly",
+   "tier": "function"
+  },
+  {
+   "token": "quite",
+   "tier": "function"
+  },
+  {
+   "token": "raise",
+   "tier": "function"
+  },
+  {
+   "token": "rarely",
+   "tier": "function"
+  },
+  {
+   "token": "repeat",
+   "tier": "function"
+  },
+  {
+   "token": "roughly",
+   "tier": "function"
+  },
+  {
+   "token": "say",
+   "tier": "function"
+  },
+  {
+   "token": "says",
+   "tier": "function"
+  },
+  {
+   "token": "second",
+   "tier": "function"
+  },
+  {
+   "token": "seem",
+   "tier": "function"
+  },
+  {
+   "token": "seemed",
+   "tier": "function"
+  },
+  {
+   "token": "seems",
+   "tier": "function"
+  },
+  {
+   "token": "set",
+   "tier": "function"
+  },
+  {
+   "token": "should",
+   "tier": "function"
+  },
+  {
+   "token": "show",
+   "tier": "function"
+  },
+  {
+   "token": "shows",
+   "tier": "function"
+  },
+  {
+   "token": "simply",
+   "tier": "function"
+  },
+  {
+   "token": "since",
+   "tier": "function"
+  },
+  {
+   "token": "slightly",
+   "tier": "function"
+  },
+  {
+   "token": "slowly",
+   "tier": "function"
+  },
+  {
+   "token": "some",
+   "tier": "function"
+  },
+  {
+   "token": "sometimes",
+   "tier": "function"
+  },
+  {
+   "token": "soon",
+   "tier": "function"
+  },
+  {
+   "token": "sound",
+   "tier": "function"
+  },
+  {
+   "token": "sounds",
+   "tier": "function"
+  },
+  {
+   "token": "start",
+   "tier": "function"
+  },
+  {
+   "token": "starting",
+   "tier": "function"
+  },
+  {
+   "token": "starts",
+   "tier": "function"
+  },
+  {
+   "token": "stay",
+   "tier": "function"
+  },
+  {
+   "token": "stayed",
+   "tier": "function"
+  },
+  {
+   "token": "stays",
+   "tier": "function"
+  },
+  {
+   "token": "still",
+   "tier": "function"
+  },
+  {
+   "token": "stops",
+   "tier": "function"
+  },
+  {
+   "token": "such",
+   "tier": "function"
+  },
+  {
+   "token": "sure",
+   "tier": "function"
+  },
+  {
+   "token": "take",
+   "tier": "function"
+  },
+  {
+   "token": "takes",
+   "tier": "function"
+  },
+  {
+   "token": "taking",
+   "tier": "function"
+  },
+  {
+   "token": "tells",
+   "tier": "function"
+  },
+  {
+   "token": "their",
+   "tier": "function"
+  },
+  {
+   "token": "theres",
+   "tier": "function"
+  },
+  {
+   "token": "these",
+   "tier": "function"
+  },
+  {
+   "token": "theyre",
+   "tier": "function"
+  },
+  {
+   "token": "times",
+   "tier": "function"
+  },
+  {
+   "token": "took",
+   "tier": "function"
+  },
+  {
+   "token": "touch",
+   "tier": "function"
+  },
+  {
+   "token": "tried",
+   "tier": "function"
+  },
+  {
+   "token": "trying",
+   "tier": "function"
+  },
+  {
+   "token": "typically",
+   "tier": "function"
+  },
+  {
+   "token": "under",
+   "tier": "function"
+  },
+  {
+   "token": "unless",
+   "tier": "function"
+  },
+  {
+   "token": "up",
+   "tier": "function"
+  },
+  {
+   "token": "us",
+   "tier": "function"
+  },
+  {
+   "token": "used",
+   "tier": "function"
+  },
+  {
+   "token": "uses",
+   "tier": "function"
+  },
+  {
+   "token": "very",
+   "tier": "function"
+  },
+  {
+   "token": "wait",
+   "tier": "function"
+  },
+  {
+   "token": "wants",
+   "tier": "function"
+  },
+  {
+   "token": "wasnt",
+   "tier": "function"
+  },
+  {
+   "token": "watch",
+   "tier": "function"
+  },
+  {
+   "token": "we",
+   "tier": "function"
+  },
+  {
+   "token": "week",
+   "tier": "function"
+  },
+  {
+   "token": "weeks",
+   "tier": "function"
+  },
+  {
+   "token": "well",
+   "tier": "function"
+  },
+  {
+   "token": "went",
+   "tier": "function"
+  },
+  {
+   "token": "were",
+   "tier": "function"
+  },
+  {
+   "token": "who",
+   "tier": "function"
+  },
+  {
+   "token": "whole",
+   "tier": "function"
+  },
+  {
+   "token": "whose",
+   "tier": "function"
+  },
+  {
+   "token": "why",
+   "tier": "function"
+  },
+  {
+   "token": "within",
+   "tier": "function"
+  },
+  {
+   "token": "wont",
+   "tier": "function"
+  },
+  {
+   "token": "worked",
+   "tier": "function"
+  },
+  {
+   "token": "working",
+   "tier": "function"
+  },
+  {
+   "token": "worse",
+   "tier": "function"
+  },
+  {
+   "token": "worst",
+   "tier": "function"
+  },
+  {
+   "token": "would",
+   "tier": "function"
+  },
+  {
+   "token": "wrong",
+   "tier": "function"
+  },
+  {
+   "token": "yes",
+   "tier": "function"
+  },
+  {
+   "token": "yet",
+   "tier": "function"
+  },
+  {
+   "token": "youll",
+   "tier": "function"
+  },
+  {
+   "token": "yourself",
+   "tier": "function"
+  },
+  {
+   "token": "acidic",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "acidity",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "adjusted",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "aftertaste",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "age",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "aged",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "airtight",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "aroma",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "ashy",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "assume",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "astringency",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "astringent",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "backflushes",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "balance",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "balanced",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "baselines",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "batch",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "bean",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "blend",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "blonding",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "body",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "bottomless",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "brewing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "brews",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "bright",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "buildup",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "burning",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "burnt",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "burr",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "burrs",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "changed",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "channel",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "channelled",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "channelling",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "channels",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "choke",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "choking",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "clean",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "cleans",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "click",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "clicks",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "clumping",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "clumps",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "clumpy",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "coarseness",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "comparable",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "compared",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "confirms",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "consistency",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "container",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "cool",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "cooler",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "crema",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "cup",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "cups",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "damaged",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dark",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dates",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "degree",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "descales",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "describe",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "diagnose",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dial",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dialing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "distributing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "documentation",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "doses",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dosing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "drink",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "drip",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "drips",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dry",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "drying",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "dull",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "edge",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "edges",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "espresso",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "evenness",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "evidence",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "extracted",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "extracting",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "extractions",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "filter",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "filtered",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "fineness",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "finish",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "finishes",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "flavor",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "flavour",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "flowing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "flows",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "flush",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "flushing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "freshly",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "gasket",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "gram",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "grams",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "grinders",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "grinds",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "group",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "gush",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "gushes",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "harsh",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "head",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "heat",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "heavy",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "hole",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "hollow",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "hopper",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "hot",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "hotter",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "inconsistent",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "instructions",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "jet",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "jets",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "leak",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "leaking",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "leaks",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "leveling",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "light",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "limescale",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "log",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "logged",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "longer",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "lopsided",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "maintenance",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "manuals",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "manufacturer",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "measure",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "measurement",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "measurements",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "medium",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "meters",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "mouthfeel",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "muddy",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "normal",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "notch",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "notches",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "noted",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "notes",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "oils",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "origin",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "output",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "over-extract",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pale",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "patchy",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "portafilter",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pour",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pouring",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pours",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "preheat",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "preinfuse",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "preinfusion",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pressure",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pulled",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pulling",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "pulls",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "quicker",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "ratios",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "recipes",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "recommends",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "recorded",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "records",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "redistribute",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "reference",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "repeatable",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "report",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "reports",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "residue",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "rested",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "resting",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "restricted",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "result",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "retention",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "roasted",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "safety",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "scale",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "scales",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "schedule",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "screen",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "seal",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "seconds",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "sharp",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "shorter",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "shower",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "side",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "sides",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "sideways",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "size",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "slower",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "smell",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "smells",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "smoke",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "smoking",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "smooth",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "sourness",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "split",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "splits",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "spout",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "spouts",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "spray",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "spraying",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "stability",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "stale",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "stall",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "stalls",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "store",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "stored",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "streams",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "strong",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "stronger",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "sweet",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "sweetness",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "switched",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "switching",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "symptom",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "symptoms",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tamped",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tamper",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tamping",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tart",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tasted",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tasting",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "technician",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "temperatures",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tested",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tests",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "texture",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "thin",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "tighter",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "timer",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "timing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "track",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "trickle",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "trickles",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "turn",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "typical",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unbalanced",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unchanged",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "under-extract",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unevenly",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unlikely",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unsafe",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unstable",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "unusual",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "variables",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "variation",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "volume",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "warm",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "watery",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "weaker",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "weigh",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "weighing",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "weight",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "worn",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "yields",
+   "tier": "domain_expansion"
+  },
+  {
+   "token": "double",
+   "tier": "numbers"
+  },
+  {
+   "token": "few",
+   "tier": "numbers"
+  },
+  {
+   "token": "half",
+   "tier": "numbers"
+  },
+  {
+   "token": "three",
+   "tier": "numbers"
+  },
+  {
+   "token": "twice",
+   "tier": "numbers"
+  },
+  {
+   "token": "two",
+   "tier": "numbers"
+  }
+ ],
+ "tier_counts": {
+  "punctuation": 9,
+  "answers_existing": 380,
+  "function": 203,
+  "domain_expansion": 256,
+  "numbers": 6
+ }
+}

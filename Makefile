@@ -240,6 +240,27 @@ verify: build
 
 # Cleaning
 
+# Regeneration check: rebuild the committed generated headers from the
+# committed assets with the upstream tools and diff byte-for-byte.
+# Requires a sibling esp32-ai checkout (ESP32_AI, default ../esp32-ai)
+# at commit 52ebcbb; this is a check only, never a build step.
+ESP32_AI ?= ../esp32-ai
+
+.PHONY: check-generated
+check-generated:
+	@echo "=== Checking generated headers against committed assets ==="
+	tmp=$$(mktemp -d); \
+	python3 $(ESP32_AI)/firmware/esp32_barista/tools/generate_vocab_headers.py \
+	  --vocab main/barista/assets/vocab.json \
+	  --layout main/barista/assets/layout.json \
+	  --out-dir $$tmp || exit 1; \
+	python3 $(ESP32_AI)/firmware/esp32_barista/tools/generate_tokenizer_header.py \
+	  --tokenizer main/barista/assets/tokenizer.json \
+	  --out $$tmp/tokenizer_encoder.h || exit 1; \
+	diff -r $$tmp main/barista/generated || { echo "generated headers differ from regeneration"; exit 1; }; \
+	rm -rf $$tmp; \
+	echo "Generated headers byte-identical to regeneration."
+
 .PHONY: clean
 clean:
 	rm -rf $(BUILD)
