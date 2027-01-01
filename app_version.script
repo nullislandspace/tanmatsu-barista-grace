@@ -1,4 +1,8 @@
-/* Only export _start to the dynamic symbol table.
-   All other symbols are local — this dramatically reduces
-   .dynsym/.dynstr/.hash/.rela.dyn overhead. */
-{ global: _start; local: *; };
+/* Export _start plus the shared UI surface (ui_* + app_ui_state) so
+   dynamically loaded modules can call into app.so via the app.so
+   builtin (Phase 1a). This ld only allows one global pattern per
+   version node, so each exported set gets its own named node; all
+   other symbols are local. */
+VER_APP { global: _start; local: *; };
+VER_UI { global: ui_*; local: *; };
+VER_APPUI { global: app_*; local: *; };

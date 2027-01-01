@@ -11,7 +11,7 @@ project(app C)
 set(APP_SOURCES
     main/main.c
     main/crt0.c
-    main/barista/barista_core.c
+    main/models_json.c
     main/ui.c
     main/text/rendertext.c
 )
@@ -32,7 +32,6 @@ set(APP_SOURCES
 # Include directories — add paths to your headers here
 set(APP_INCLUDES
     main
-    main/barista
     main/text
     main/text/internal
     include

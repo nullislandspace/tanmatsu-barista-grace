@@ -50,3 +50,7 @@ void ui_scroll_lines(ui_state_t *ui, int delta);
 void ui_scroll_to_bottom(ui_state_t *ui);
 
 void ui_set_status(ui_state_t *ui, const char *status);
+
+// Exported from app.so (app_version.script) so dynamically loaded modules
+// can use the picker-owned UI state via the app.so builtin.
+ui_state_t *app_ui_state(void);

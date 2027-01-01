@@ -1,0 +1,65 @@
+cmake_minimum_required(VERSION 3.16)
+if(NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../../toolchain-app.cmake")
+endif()
+project(barista_module C)
+
+set(APP_SOURCES
+    barista_core.c
+    module_entry.c
+)
+
+set(APP_INCLUDES
+    ../../main
+    ../../main/text
+    ../../main/text/internal
+    .
+    ../../include
+    ../../include/esp_additions/include
+)
+
+add_library(module_obj OBJECT ${APP_SOURCES})
+target_include_directories(module_obj PRIVATE ${APP_INCLUDES})
+target_compile_options(module_obj PRIVATE
+    -Wall -Wextra -Wno-unused-parameter
+    -Os -fPIC
+    -ffunction-sections -fdata-sections -fno-common
+    -D__thread=
+    -DESP_PLATFORM
+)
+target_compile_options(module_obj PRIVATE
+    "SHELL:-include freertos/FreeRTOS.h"
+    "SHELL:-include freertos/semphr.h"
+    "SHELL:-include freertos/task.h"
+    "SHELL:-include freertos/queue.h"
+    "SHELL:-include freertos/event_groups.h"
+)
+
+set(LINK_SCRIPT ${CMAKE_BINARY_DIR}/link_module.sh)
+file(GENERATE OUTPUT ${LINK_SCRIPT} CONTENT
+"#!/bin/sh
+${CMAKE_C_COMPILER} \\
+    -march=rv32imafc_zicsr_zifencei_zaamo_zalrsc_xesploop_xespv2p1 -mabi=ilp32f \\
+    -shared -nostdlib \\
+    -Wl,--gc-sections \\
+    -Wl,-Bsymbolic \\
+    -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/../../app_version.script \\
+    -Wl,-T,${CMAKE_CURRENT_SOURCE_DIR}/../../app.ld \\
+    -Wl,-Map=${CMAKE_BINARY_DIR}/barista.map \\
+    -L${CMAKE_CURRENT_SOURCE_DIR}/../../fakelib \\
+    $<JOIN:$<TARGET_OBJECTS:module_obj>, > \\
+    -lapp -lall \\
+    -o ${CMAKE_BINARY_DIR}/barista.so
+")
+
+add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/barista.so
+    COMMAND sh ${LINK_SCRIPT}
+    DEPENDS module_obj
+        $<TARGET_OBJECTS:module_obj>
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../app.ld
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../app_version.script
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../fakelib/liball.so
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../fakelib/libapp.so
+    COMMENT "Linking barista.so"
+)
+add_custom_target(barista ALL DEPENDS ${CMAKE_BINARY_DIR}/barista.so)

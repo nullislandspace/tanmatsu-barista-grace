@@ -15,8 +15,11 @@
 #include "pax_gfx.h"
 #include "pax_text.h"
 #include "portmacro.h"
-#include "barista/barista_core.h"
 #include "ui.h"
+#include "models_json.h"
+#include "se_text.h"
+#include "shapes/pax_misc.h"
+#include "shapes/pax_rects.h"
 #include "graceloader.h"
 
 // Constants
@@ -30,8 +33,9 @@ static bsp_display_endianness_t     display_data_endian  = BSP_DISPLAY_ENDIAN_LI
 static pax_buf_t                    fb                   = {0};
 static QueueHandle_t                input_event_queue    = NULL;
 
-static barista_state_t             barista_state        = {0};
 static ui_state_t                 ui                   = {0};
+
+ui_state_t *app_ui_state(void) { return &ui; }
 
 #if defined(CONFIG_BSP_TARGET_KAMI)
 // Temporary addition for supporting epaper devices (irrelevant for Tanmatsu)
@@ -46,6 +50,8 @@ static void ui_blit_cb(void *ctx) {
     (void)ctx;
     blit();
 }
+
+static void draw_picker(const model_entry_t *entries, int count, int selected);
 
 void app_main(void) {
     // Start the GPIO interrupt service
@@ -156,118 +162,118 @@ void app_main(void) {
     bsp_led_send();                  // Send data to the coprocessor
     bsp_led_set_mode(false);         // Take control over all LEDs by disabling automatic mode
 
-    // Main section of the app
-
-    // This example shows how to read from the BSP event queue to read input events
-
-    // If you want to run something at an interval in this same main thread you can replace portMAX_DELAY with an amount
-    // of ticks to wait, for example pdMS_TO_TICKS(1000)
-
     ui_init(&ui, &fb, ui_blit_cb, NULL, (int)display_h_res, (int)display_v_res);
-    ui_append_text(&ui, "Barista — type a question and press Enter.\n");
 
-    // Load the model from the install basepath on SD (Phase 5 loader lives
-    // in barista_core.c); generation runs on the Core 1 worker.
+    const char *base = graceloader_get_install_basepath();
+    if (!base) base = "/sd/apps/at.cavac.barista";
+    model_entry_t entries[16];
+    int count = 0;
     {
-        char model_path[256];
-        const char *base = graceloader_get_install_basepath();
-        snprintf(model_path, sizeof(model_path), "%s/model.bin", base ? base : "/sd/apps/at.cavac.barista");
-        if (barista_init(&barista_state, model_path) != 0) {
-            ESP_LOGE(TAG, "barista_init failed; input still accepted");
-            ui_set_status(&ui, "model load failed");
-        } else {
-            ESP_LOGI(TAG, "READY>");
-            ui_set_status(&ui, "READY>");
-        }
-    }
-
-    while (1) {
-        bsp_input_event_t event;
-        if (xQueueReceive(input_event_queue, &event, portMAX_DELAY) == pdTRUE) {
-            switch (event.type) {
-                case INPUT_EVENT_TYPE_KEYBOARD: {
-                    char ch = event.args_keyboard.ascii;
-                    if (ch == '\n') {
-                        if (ui.input_len && barista_state.ready) {
-                            barista_stats_t stats;
-                            char question[512];
-                            snprintf(question, sizeof(question), "%s", ui.input);
-                            ESP_LOGI(TAG, "Q: %s", question);
-                            ui_append_text(&ui, "Q: ");
-                            ui_append_text(&ui, question);
-                            ui_append_text(&ui, "\n");
-                            ui_clear_input(&ui);
-                            barista_answer(&barista_state, question, ui_emit_piece, &ui, &stats);
-                            ui_append_text(&ui, "\n");
-                            char status[64];
-                            snprintf(status, sizeof(status), "%d pieces, %.1f/s", stats.pieces, stats.pieces_per_sec);
-                            ui_set_status(&ui, status);
-                        }
-                        ui_clear_input(&ui);
-                    } else if (ch == '\b') {
-                        ui_backspace(&ui);
-                    } else if (ch == 3) {
-                        ui_clear_input(&ui);
-                    } else {
-                        ui_key_char(&ui, ch);
-                    }
-                    break;
-                }
-                case INPUT_EVENT_TYPE_NAVIGATION: {
-                    ESP_LOGI(TAG, "Navigation event %0" PRIX32 ": %s", (uint32_t)event.args_navigation.key,
-                             event.args_navigation.state ? "pressed" : "released");
-                    if (!event.args_navigation.state) break;
-                    switch (event.args_navigation.key) {
-                        case BSP_INPUT_NAVIGATION_KEY_F1:
-                            bsp_device_restart_to_launcher();
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_F2:
-                            bsp_input_set_backlight_brightness(0);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_F3:
-                            bsp_input_set_backlight_brightness(100);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_UP:
-                            ui_scroll_lines(&ui, 1);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_DOWN:
-                            ui_scroll_lines(&ui, -1);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_PGUP:
-                            ui_scroll_lines(&ui, 10);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_PGDN:
-                            ui_scroll_lines(&ui, -10);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_HOME:
-                            ui_scroll_lines(&ui, 1000);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_END:
-                            ui_scroll_to_bottom(&ui);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_BACKSPACE:
-                            ui_backspace(&ui);
-                            break;
-                        case BSP_INPUT_NAVIGATION_KEY_ESC:
-                            ui_clear_input(&ui);
-                            break;
-                        default:
-                            break;
-                    }
-                    break;
-                }
-                case INPUT_EVENT_TYPE_ACTION: {
-                    ESP_LOGI(TAG, "Action event 0x%0" PRIX32 ": %s", (uint32_t)event.args_action.type,
-                             event.args_action.state ? "yes" : "no");
-                    break;
-                }
-                case INPUT_EVENT_TYPE_SCANCODE: {
-                    ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, (uint32_t)event.args_scancode.scancode);
-                    break;
-                }
-                default:
-                    break;
+        char path[256];
+        snprintf(path, sizeof(path), "%s/models.json", base);
+        FILE *f = fopen(path, "rb");
+        if (f) {
+            static char buf[8192];
+            size_t n = fread(buf, 1, sizeof(buf) - 1, f);
+            fclose(f);
+            if (n > 0) {
+                buf[n] = '\0';
+                count = models_json_parse(buf, entries, 16);
             }
         }
     }
+    if (count <= 0) {
+        memset(entries, 0, sizeof(entries));
+        snprintf(entries[0].name, sizeof(entries[0].name), "Barista");
+        snprintf(entries[0].module, sizeof(entries[0].module), "modules/barista.so");
+        snprintf(entries[0].model, sizeof(entries[0].model), "model.bin");
+        snprintf(entries[0].description, sizeof(entries[0].description), "Espresso Q&A (Barista)");
+        count = 1;
+        ESP_LOGW(TAG, "models.json missing/malformed; using built-in Barista entry");
+    }
+    ESP_LOGI(TAG, "picker: %d model(s) from %s/models.json", count, base);
+
+    int selected = 0;
+    draw_picker(entries, count, selected);
+
+    while (1) {
+        bsp_input_event_t event;
+        if (xQueueReceive(input_event_queue, &event, portMAX_DELAY) != pdTRUE) continue;
+        switch (event.type) {
+            case INPUT_EVENT_TYPE_KEYBOARD: {
+                char ch = event.args_keyboard.ascii;
+                if (ch == '\n') {
+                    char module_path[320], model_path[320];
+                    snprintf(module_path, sizeof(module_path), "%s/%s", base, entries[selected].module);
+                    snprintf(model_path, sizeof(model_path), "%s/%s", base, entries[selected].model);
+                    ESP_LOGI(TAG, "picker: launching %s (%s)", entries[selected].name, module_path);
+                    ui.transcript_len = 0;
+                    if (ui.transcript) ui.transcript[0] = '\0';
+                    ui.input_len = 0; ui.input[0] = '\0'; ui.scroll_lines = 0;
+                    graceloader_module_t *mod = NULL;
+                    if (graceloader_module_load(module_path, &mod) && mod) {
+                        void (*entry)(int, char const **, char const **) =
+                            (void (*)(int, char const **, char const **))graceloader_module_entrypoint(mod);
+                        if (entry) {
+                            const char *argv[3] = { module_path, module_path, model_path };
+                            entry(3, argv, NULL);
+                        }
+                        graceloader_module_unload(mod);
+                        ui.transcript_len = 0;
+                        if (ui.transcript) ui.transcript[0] = '\0';
+                        ui.input_len = 0; ui.input[0] = '\0'; ui.scroll_lines = 0;
+                    } else {
+                        ESP_LOGE(TAG, "module load failed: %s", module_path);
+                        ui_set_status(&ui, "module load failed");
+                    }
+                    draw_picker(entries, count, selected);
+                } else if (ch == 'k' || ch == 'K') {
+                    if (selected > 0) selected--;
+                    draw_picker(entries, count, selected);
+                } else if (ch == 'j' || ch == 'J') {
+                    if (selected + 1 < count) selected++;
+                    draw_picker(entries, count, selected);
+                }
+                break;
+            }
+            case INPUT_EVENT_TYPE_NAVIGATION: {
+                if (!event.args_navigation.state) break;
+                switch (event.args_navigation.key) {
+                    case BSP_INPUT_NAVIGATION_KEY_F1: bsp_device_restart_to_launcher(); break;
+                    case BSP_INPUT_NAVIGATION_KEY_F2: bsp_input_set_backlight_brightness(0); break;
+                    case BSP_INPUT_NAVIGATION_KEY_F3: bsp_input_set_backlight_brightness(100); break;
+                    case BSP_INPUT_NAVIGATION_KEY_UP: if (selected > 0) selected--; draw_picker(entries, count, selected); break;
+                    case BSP_INPUT_NAVIGATION_KEY_DOWN: if (selected + 1 < count) selected++; draw_picker(entries, count, selected); break;
+                    default: break;
+                }
+                break;
+            }
+            case INPUT_EVENT_TYPE_ACTION:
+                ESP_LOGI(TAG, "Action event 0x%0" PRIX32 ": %s", (uint32_t)event.args_action.type, event.args_action.state ? "yes" : "no");
+                break;
+            case INPUT_EVENT_TYPE_SCANCODE:
+                ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, (uint32_t)event.args_scancode.scancode);
+                break;
+            default: break;
+        }
+    }
+}
+
+static void draw_picker(const model_entry_t *entries, int count, int selected) {
+    pax_background(&fb, 0xFFFFFFFFu);
+    pax_simple_rect(&fb, 0xFF111111u, 0, 0, (int)display_h_res, 20);
+    rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 8, 2, "Barista models - Up/Down, Enter to load");
+    int y = 36;
+    for (int i = 0; i < count; i++) {
+        if (i == selected) {
+            pax_simple_rect(&fb, 0xFF111111u, 8, y - 2, (int)display_h_res - 16, 44);
+            rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 16, y, entries[i].name);
+            rendertext_draw(&fb, 0xFFFFFFFFu, NULL, 16.0f, 16, y + 20, entries[i].description);
+        } else {
+            rendertext_draw(&fb, 0xFF000000u, NULL, 16.0f, 16, y, entries[i].name);
+            rendertext_draw(&fb, 0xFF000000u, NULL, 16.0f, 16, y + 20, entries[i].description);
+        }
+        y += 56;
+    }
+    blit();
 }

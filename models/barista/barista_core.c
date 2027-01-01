@@ -352,4 +352,6 @@ void barista_answer(barista_state_t *state, const char *question,
   }
   ESP_LOGI(TAG, "heap free: internal %u B, psram %u B",
            (unsigned)stats->internal_free, (unsigned)stats->psram_free);
+  ESP_LOGI(TAG, "per-forward: %.3f ms/fwd (%u fwd)", stats->forwards ? stats->ms / stats->forwards : 0.0,
+           (unsigned)stats->forwards);
 }

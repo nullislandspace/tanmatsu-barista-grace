@@ -125,7 +125,7 @@ badgelink:
 BADGELINK_CONN := $(if $(BADGELINKPORT),$(if $(shell echo '$(BADGELINKPORT)' | grep -E '^[^/]+:[0-9]+$$'),--tcp,--port) $(BADGELINKPORT))
 
 .PHONY: install
-install: build
+install: modules
 	@echo "=== Installing to device ==="
 	# BadgeLink mode: the moment to learn the P4's USB port (tools/p4port.sh).
 	tools/p4port.sh --learn || true
@@ -141,6 +141,13 @@ install: build
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/icon64.png ../../metadata/icon64.png
 	@echo "Uploading app.so..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/app.so ../../$(BUILD)/app.so
+	@echo "Uploading modules..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs mkdir $(APP_INSTALL_PATH)/modules || true
+	for so in $(BUILD)/modules/*.so; do cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/modules/$$(basename $$so) ../../$$so; done
+	@echo "Uploading models.json..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/models.json ../../models.json
+	@echo "Uploading model.bin..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/model.bin ../../models/barista/assets/model.bin
 	@echo "=== Installation complete ==="
 
 GRACELOADER_SLUG ?= at.cavac.graceloader
@@ -187,7 +194,7 @@ mode_debug:
 APP_REPO_PATH ?= ../tanmatsu-app-repository/$(APP_SLUG_NAME)
 
 .PHONY: apprepo
-apprepo: build
+apprepo: modules
 	@echo "=== Updating app repository ==="
 	mkdir -p $(APP_REPO_PATH)
 	cp metadata/metadata.json $(APP_REPO_PATH)/metadata.json
@@ -195,6 +202,10 @@ apprepo: build
 	cp metadata/icon32.png $(APP_REPO_PATH)/icon32.png
 	cp metadata/icon64.png $(APP_REPO_PATH)/icon64.png
 	cp $(BUILD)/app.so $(APP_REPO_PATH)/app.so
+	mkdir -p $(APP_REPO_PATH)/modules
+	cp $(BUILD)/modules/*.so $(APP_REPO_PATH)/modules/
+	cp models.json $(APP_REPO_PATH)/models.json
+	cp models/barista/assets/model.bin $(APP_REPO_PATH)/model.bin
 	@echo "=== App repository updated at $(APP_REPO_PATH) ==="
 
 # Preparation
@@ -221,6 +232,32 @@ removesdk:
 
 .PHONY: refreshsdk
 refreshsdk: removesdk sdk
+
+GRACELOADER_DIR ?= ../tanmatsu-graceloader
+PYTHON ?= $(shell find $(IDF_TOOLS_PATH) -path '*python_env*' -name python 2>/dev/null | head -1)
+PYTHON := $(if $(PYTHON),$(PYTHON),python3)
+
+# Build-time stub libapp.so from app.so's defined dynamic symbols (same
+# asm_lib approach as graceloader's symbol_export.sh for liball.so), so
+# modules can link against the shared UI surface exported by app.so.
+.PHONY: libapp
+libapp: build
+	@nm -D --defined-only $(BUILD)/app.so | awk '{print $$3}' | sed 's/@@.*//' | grep -v '^VER_' | sort -u > fakelib/libapp.symbols
+	@assembler=$$(find $(IDF_TOOLS_PATH) -name riscv32-esp-elf-cc | head -1); \
+	  test -n "$$assembler" || { echo "riscv32-esp-elf-cc not found"; exit 1; }; \
+	  $(PYTHON) $(GRACELOADER_DIR)/main/symbol_export.py --symbols fakelib/libapp.symbols --lib fakelib/libapp.so --assembler "$$assembler" -F=-march=rv32imafc_zicsr_zifencei_zaamo_zalrsc_xesploop_xespv2p1 -F=-mabi=ilp32f; \
+	  echo "libapp.so generated from app.so defined symbols"
+
+# Build every models/*/ module into $(BUILD)/modules/<name>.so.
+.PHONY: modules
+modules: libapp
+	@for d in models/*/; do \
+	  name=$$(basename $$d); \
+	  mkdir -p $(BUILD)/modules/$$name; \
+	  (cd $(BUILD)/modules/$$name && cmake ../../../models/$$name && make) || exit 1; \
+	  cp $(BUILD)/modules/$$name/$$name.so $(BUILD)/modules/$$name.so; \
+	  echo "Built $(BUILD)/modules/$$name.so"; \
+	done
 
 # Verification
 
@@ -251,13 +288,13 @@ check-generated:
 	@echo "=== Checking generated headers against committed assets ==="
 	tmp=$$(mktemp -d); \
 	python3 $(ESP32_AI)/firmware/esp32_barista/tools/generate_vocab_headers.py \
-	  --vocab main/barista/assets/vocab.json \
-	  --layout main/barista/assets/layout.json \
+	  --vocab models/barista/assets/vocab.json \
+	  --layout models/barista/assets/layout.json \
 	  --out-dir $$tmp || exit 1; \
 	python3 $(ESP32_AI)/firmware/esp32_barista/tools/generate_tokenizer_header.py \
-	  --tokenizer main/barista/assets/tokenizer.json \
+	  --tokenizer models/barista/assets/tokenizer.json \
 	  --out $$tmp/tokenizer_encoder.h || exit 1; \
-	diff -r $$tmp main/barista/generated || { echo "generated headers differ from regeneration"; exit 1; }; \
+	diff -r $$tmp models/barista/generated || { echo "generated headers differ from regeneration"; exit 1; }; \
 	rm -rf $$tmp; \
 	echo "Generated headers byte-identical to regeneration."
 
