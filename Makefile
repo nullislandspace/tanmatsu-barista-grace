@@ -161,6 +161,8 @@ install: flash
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/barista_model.bin ../../models/barista/assets/model.bin
 	@echo "Uploading tinystories_model.bin..."
 	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/tinystories_model.bin ../../models/tinystories/assets/model.bin
+	@echo "Uploading tanmatsuexpert_model.bin..."
+	cd badgelink/tools; ./badgelink.sh $(BADGELINK_CONN) fs upload $(APP_INSTALL_PATH)/tanmatsuexpert_model.bin ../../models/tanmatsuexpert/assets/model.bin
 	@echo "=== Installation complete ==="
 
 GRACELOADER_SLUG ?= at.cavac.graceloader
@@ -220,6 +222,7 @@ apprepo: modules
 	cp models.json $(APP_REPO_PATH)/models.json
 	cp models/barista/assets/model.bin $(APP_REPO_PATH)/barista_model.bin
 	cp models/tinystories/assets/model.bin $(APP_REPO_PATH)/tinystories_model.bin
+	cp models/tanmatsuexpert/assets/model.bin $(APP_REPO_PATH)/tanmatsuexpert_model.bin
 	# Fail if any asset promised by metadata.json is missing from the repo.
 	@python3 -c "import json, os, sys; d=json.load(open('metadata/metadata.json')); missing=[a['source_file'] for app in d['application'] for a in app.get('assets', []) if not os.path.exists(os.path.join('$(APP_REPO_PATH)', a['source_file']))]; sys.exit('missing assets: ' + ','.join(missing)) if missing else print('apprepo check: all ' + str(sum(len(app.get('assets', [])) for app in d['application'])) + ' metadata assets present')"
 	@echo "=== App repository updated at $(APP_REPO_PATH) ==="
@@ -332,11 +335,13 @@ emu-test: emu-install
 	   if [ $$rc -ne 0 ] && [ $$rc -ne 124 ]; then echo "    exit $$rc"; fail=1; fi; \
 	 done < $(EMU_TEST_FILE); \
 	 echo "--- $$n test(s) -> $(EMU_TEST_LOG)"; \
-	 grep -q 'picker: 2 model(s)' "$(EMU_TEST_LOG)" || { echo "FAIL: picker did not list 2 models"; fail=1; }; \
+	 grep -q 'picker: 3 model(s)' "$(EMU_TEST_LOG)" || { echo "FAIL: picker did not list 3 models"; fail=1; }; \
 	 grep -q 'picker: launching Barista' "$(EMU_TEST_LOG)" || { echo "FAIL: Barista not launched"; fail=1; }; \
 	 grep -q 'barista: \[' "$(EMU_TEST_LOG)" || { echo "FAIL: Barista generation did not report"; fail=1; }; \
 	 grep -q 'picker: launching TinyStories' "$(EMU_TEST_LOG)" || { echo "FAIL: TinyStories not launched"; fail=1; }; \
 	 grep -q 'tinystories: \[' "$(EMU_TEST_LOG)" || { echo "FAIL: TinyStories generation did not report"; fail=1; }; \
+	 grep -q 'picker: launching Tanmatsu Expert' "$(EMU_TEST_LOG)" || { echo "FAIL: Tanmatsu Expert not launched"; fail=1; }; \
+	 grep -q 'tanmatsuexpert: \[' "$(EMU_TEST_LOG)" || { echo "FAIL: Tanmatsu Expert generation did not report"; fail=1; }; \
 	 test $$fail -eq 0
 
 # Verification

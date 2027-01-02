@@ -1,0 +1,13 @@
+{
+  "metadata_schema_version": 1,
+  "model_binary_format": "PLE",
+  "model_binary_version": 1,
+  "model_binary_sha256": "6a711f5d3d823f5a66ecaa24b34750d0a32298f84eea84993c9aa64f7af78dd6",
+  "model_binary_bytes": 5246656,
+  "quantization_group_size": 128,
+  "input_vocab_size": 9359,
+  "output_vocab_size": 1535,
+  "head_is_tied": false,
+  "source_checkpoint_name": "tanmatsuexpert-s0.pt",
+  "source_checkpoint_sha256": "feb1efe2c464e961a327f491d4f8bdf498410f02b78df7cf2ef90257d7ad0117"
+}

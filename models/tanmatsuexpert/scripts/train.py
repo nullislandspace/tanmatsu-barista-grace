@@ -99,6 +99,11 @@ def main():
         x, y = make_batch(train_rows)
         _, loss = model(x, y); opt.zero_grad(set_to_none=True); loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
+        if (step + 1) % 25 == 0:
+            elapsed = time.time() - t0
+            pct = 100.0 * (step + 1) / steps
+            eta = elapsed * (steps - (step + 1)) / max(1, step + 1)
+            print(f"{tag} progress {step + 1}/{steps} ({pct:.1f}%) elapsed {elapsed:.0f}s ETA {eta:.0f}s", flush=True)
         if step % eval_every == 0 or step == steps - 1:
             vl = evaluate(); best = min(best, vl)
             history.append({"step": step, "train": loss.item(), "val": vl})
