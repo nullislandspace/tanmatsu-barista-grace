@@ -3,6 +3,8 @@ if(NOT CMAKE_TOOLCHAIN_FILE)
     set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../../toolchain-app.cmake")
 endif()
 project(barista_module C)
+option(BARISTA_TESTKIT "Enable debugcon testkit" OFF)
+option(BARISTA_DUAL_CORE "Enable dual-core worker" ON)
 
 set(APP_SOURCES
     barista_core.c
@@ -27,6 +29,14 @@ target_compile_options(module_obj PRIVATE
     -D__thread=
     -DESP_PLATFORM
 )
+if(BARISTA_TESTKIT)
+    target_compile_options(module_obj PRIVATE -DBARISTA_TESTKIT)
+endif()
+if(BARISTA_DUAL_CORE)
+    target_compile_options(module_obj PRIVATE -DBARISTA_DUAL_CORE=1)
+else()
+    target_compile_options(module_obj PRIVATE -DBARISTA_DUAL_CORE=0)
+endif()
 target_compile_options(module_obj PRIVATE
     "SHELL:-include freertos/FreeRTOS.h"
     "SHELL:-include freertos/semphr.h"

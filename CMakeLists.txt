@@ -16,22 +16,23 @@ set(APP_SOURCES
     main/text/rendertext.c
 )
 
-# Automated device tests (main/testkit/, README "Automated device tests").
-# Opt-in: uncomment to build them in, and set where shots go. An app
-# without SynthEngine3D adds TESTKIT_NO_ENGINE to the definitions.
-# list(APPEND APP_SOURCES
-#     main/testkit/debugcon.c
-#     main/testkit/devtest.c
-#     main/testkit/profile.c
-#     main/testkit/report.c
-#     main/testkit/screenshot.c
-#     main/testkit/showtime.c
-# )
-# add_compile_definitions(SCREENSHOT_DIR="/sd/myapp")
+# Debug-console testkit (main/testkit/debugcon.c + main/console.c): opt-in,
+# only for emulator runs (make emu-* sets BARISTA_TESTKIT=ON). No engine,
+# no devtest scene engine -- just the console listener and app verbs.
+option(BARISTA_TESTKIT "Enable debugcon testkit" OFF)
+if(BARISTA_TESTKIT)
+    list(APPEND APP_SOURCES
+        main/console.c
+        main/testkit/debugcon.c
+        main/testkit/report.c
+    )
+    add_compile_definitions(BARISTA_TESTKIT TESTKIT_NO_ENGINE)
+endif()
 
 # Include directories — add paths to your headers here
 set(APP_INCLUDES
     main
+    main/testkit
     main/text
     main/text/internal
     include

@@ -9,6 +9,9 @@
 #include "ui.h"
 #include "barista_core.h"
 #include "graceloader.h"
+#ifdef BARISTA_TESTKIT
+#include "console.h"
+#endif
 
 static const char TAG[] = "barista_module";
 
@@ -78,7 +81,16 @@ void _start(int argc, char const **argv, char const **envp) {
     }
     while (1) {
         bsp_input_event_t event;
-        if (xQueueReceive(input_queue, &event, portMAX_DELAY) != pdTRUE) continue;
+        // Drain queued input before pumping the next console line, so a
+        // batched script cannot inject Enter/EXIT before earlier keys land.
+        BaseType_t rc = xQueueReceive(input_queue, &event, 0);
+        if (rc != pdTRUE) {
+#ifdef BARISTA_TESTKIT
+            console_pump();
+#endif
+            rc = xQueueReceive(input_queue, &event, pdMS_TO_TICKS(50));
+        }
+        if (rc != pdTRUE) continue;
         switch (event.type) {
             case INPUT_EVENT_TYPE_KEYBOARD: {
                 char ch = event.args_keyboard.ascii;

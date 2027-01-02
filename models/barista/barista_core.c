@@ -20,6 +20,9 @@
 #define BARISTA_ANSWER_ROOM 56
 #define BARISTA_MAX_PIECES 48
 #define BARISTA_BOUNCE_BYTES 4096
+#ifndef BARISTA_DUAL_CORE
+#define BARISTA_DUAL_CORE 1
+#endif
 
 static const char *TAG = "barista";
 
@@ -311,15 +314,18 @@ int barista_init(barista_state_t *state, const char *model_path) {
            (unsigned)w[0], (unsigned)model.image_bytes, (unsigned)state->fingerprint,
            sram_fallbacks);
   main_h = xTaskGetCurrentTaskHandle();
-  if (xTaskCreatePinnedToCore(worker_main, "mv", 4096, NULL, 2, &worker_h, 1) ==
+  // No main handle means notifications cannot wake us, so the worker's
+  // result would race the next job; stay single-core.
+  if (BARISTA_DUAL_CORE && main_h && xTaskCreatePinnedToCore(worker_main, "mv", 4096, NULL, 2, &worker_h, 1) ==
       pdPASS) {
     model.layer_matvec = layer_matvec_par;
     if (model.out_head.w8) model.head_matvec = layer_matvec_par;
     state->dual_core_active = 1;
-  } else {
+  } else if (BARISTA_DUAL_CORE) {
     ESP_LOGW(TAG, "dual-core worker failed; running single core");
   }
-  ESP_LOGI(TAG, "config: profile=1 dual_core_requested=1 dual_core_active=%d",
+  ESP_LOGI(TAG, "config: profile=1 dual_core_requested=%d dual_core_active=%d",
+           BARISTA_DUAL_CORE,
            state->dual_core_active);
   state->ready = 1;
   return 0;

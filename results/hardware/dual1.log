@@ -1,0 +1,53 @@
+@@SR-READY@@ {"t":"READY","app":"at.cavac.barista","git":"unknown","built":"unknown","engine":"-","scene":"","free_int":444055,"free_psram":31890148} @@9f3c326f@@
+W (20476) debugcon: unknown command: I (2316) sdcard: PING
+@@SR-STATUS@@ {"t":"status","app":"at.cavac.barista","free_int":444055,"free_psram":31890148} @@e7ca09bb@@
+I (21296) main: picker: launching Barista (/sd/apps/at.cavac.barista/modules/barista.so)
+I (21296) kbelfx: Loading 0x141c0 bytes from 0x1000 to 0x48197000
+[33mKBELF: kbelf_reloc.c:234: Encountered DT_SYMBOLIC, but it is not yet supported[0m
+I (21376) graceloader_module: Loaded module /sd/apps/at.cavac.barista/modules/barista.so
+I (21986) barista: model: Vin=8057 Vout=854 D=128 L=6 H=4 F=384 P=128
+I (21986) barista: scratch in SRAM: 20396 B
+I (21986) barista: norms in SRAM: 20/20 vectors, 10320 B
+I (21986) barista: sram free 394 KB
+I (22086) barista: int8-staged 44 tensors | psram free 23.40 MB
+I (22096) barista: build: magic=00454c50 bytes=4600186 fp=e602146b scratch_sram=1 fallbacks=0
+I (22096) barista: config: profile=1 dual_core_requested=1 dual_core_active=1
+I (25186) barista_module: keyboard ascii=87
+I (25206) barista_module: keyboard ascii=104
+I (25226) barista_module: keyboard ascii=97
+I (25256) barista_module: keyboard ascii=116
+I (25286) barista_module: keyboard ascii=32
+I (25306) barista_module: keyboard ascii=105
+I (25336) barista_module: keyboard ascii=115
+I (25356) barista_module: keyboard ascii=32
+I (25386) barista_module: keyboard ascii=101
+I (25416) barista_module: keyboard ascii=115
+I (25436) barista_module: keyboard ascii=112
+I (25466) barista_module: keyboard ascii=114
+I (25486) barista_module: keyboard ascii=101
+I (25516) barista_module: keyboard ascii=115
+I (25546) barista_module: keyboard ascii=115
+I (25566) barista_module: keyboard ascii=111
+I (25596) barista_module: keyboard ascii=63
+I (25966) barista_module: scancode 0x1C
+I (29376) barista: [34 pieces, 3312 ms, 10.3 pieces/s]
+I (29376) barista: [profile 39 fwd | input 125ms 7% | attn 465ms 26% | ffn 862ms 49% | ple 207ms 12% | head 104ms 6% | accounted 53%]
+I (29376) barista: heap free: internal 399687 B, psram 24467348 B
+I (29376) barista: per-forward: 84.936 ms/fwd (39 fwd)
+I (41476) barista_module: scancode 0x1
+I (41496) barista: teardown: heap free internal 434607 B, psram 31720968 B
+I (42936) main: picker: launching TinyStories (/sd/apps/at.cavac.barista/modules/tinystories.so)
+I (42936) kbelfx: Loading 0x447b0 bytes from 0x1000 to 0x48197000
+[33mKBELF: kbelf_reloc.c:234: Encountered DT_SYMBOLIC, but it is not yet supported[0m
+I (43016) graceloader_module: Loaded module /sd/apps/at.cavac.barista/modules/tinystories.so
+I (44956) tinystories: model: Vin=32768 Vout=25353 D=96 L=6 H=4 F=66 P=128
+I (44956) tinystories: scratch in SRAM: 13360 B
+I (44956) tinystories: norms in SRAM: 20/20 vectors, 7888 B
+I (44956) tinystories: sram free 404 KB
+I (45146) tinystories: int8-staged 44 tensors | psram free 11.59 MB
+I (45146) tinystories: build: magic=00454c50 bytes=14912348 fp=a9bdd778 scratch_sram=1 fallbacks=0
+I (45146) tinystories: config: profile=1 dual_core_requested=1 dual_core_active=1
+I (68956) tinystories: [200 tokens, 23793 ms, 8.4 tok/s]
+I (68956) tinystories: [profile 200 fwd | input 543ms 3% | attn 3068ms 18% | ffn 1024ms 6% | ple 1075ms 6% | head 11642ms 67% | accounted 73%]
+I (68956) tinystories: heap free: internal 409155 B, psram 11993024 B
+I (68956) tinystories: per-forward: 118.964 ms/fwd (200 fwd)

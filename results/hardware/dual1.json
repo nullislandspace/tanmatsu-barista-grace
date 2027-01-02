@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "kind": "barista",
+      "units": 34,
+      "ms": 3312,
+      "per_sec": 10.3
+    },
+    {
+      "kind": "tinystories",
+      "units": 200,
+      "ms": 23793,
+      "per_sec": 8.4
+    }
+  ],
+  "profiles": [
+    {
+      "forwards": 39,
+      "input_ms": 125.0,
+      "input_pct": 7.0,
+      "attn_ms": 465.0,
+      "attn_pct": 26.0,
+      "ffn_ms": 862.0,
+      "ffn_pct": 49.0,
+      "ple_ms": 207.0,
+      "ple_pct": 12.0,
+      "head_ms": 104.0,
+      "head_pct": 6.0,
+      "accounted_pct": 53.0
+    },
+    {
+      "forwards": 200,
+      "input_ms": 543.0,
+      "input_pct": 3.0,
+      "attn_ms": 3068.0,
+      "attn_pct": 18.0,
+      "ffn_ms": 1024.0,
+      "ffn_pct": 6.0,
+      "ple_ms": 1075.0,
+      "ple_pct": 6.0,
+      "head_ms": 11642.0,
+      "head_pct": 67.0,
+      "accounted_pct": 73.0
+    }
+  ],
+  "config": {
+    "profile": "1",
+    "dual_core_requested": "1",
+    "dual_core_active": "1"
+  },
+  "fingerprint": "e602146b",
+  "fallbacks": 0,
+  "heap_free": {
+    "internal": 399687,
+    "psram": 24467348
+  },
+  "ms_per_unit": 115.83333333333333,
+  "units_per_sec": 8.633093525179856,
+  "dominant_bucket": "head_ms",
+  "bucket_ms": {
+    "input_ms": 668.0,
+    "attn_ms": 3533.0,
+    "ffn_ms": 1886.0,
+    "ple_ms": 1282.0,
+    "head_ms": 11746.0
+  }
+}

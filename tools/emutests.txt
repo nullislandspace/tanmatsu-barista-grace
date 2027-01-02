@@ -1,0 +1,6 @@
+# One launch per line; ';' between commands. Feeds the debug console via the
+# emulator's stdin. Functional smoke only -- no timing/performance asserts.
+# Verbs (main/console.c): UP DOWN ENTER ESC F1 TYPE <text> WAIT <ms> STATUS EXIT.
+PING; WAIT 500; STATUS; EXIT
+ENTER; WAIT 2000; TYPE What is espresso?; WAIT 300; ENTER; WAIT 3000; ESC; WAIT 500; EXIT
+DOWN; WAIT 300; ENTER; WAIT 3000; ESC; WAIT 500; EXIT

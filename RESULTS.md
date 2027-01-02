@@ -9,14 +9,25 @@
 
 ## Tanmatsu (ESP32-P4, Graceloader)
 
-Hardware measurements pending — install on SD and capture the debug
-console, then parse with:
+## Phase 4 A/B — dual-core vs single-core (hardware, 2027-01-02)
 
-```sh
-python3 tools/benchmark_parse.py console.log --expect dual_core_active=1 --out runs/before.json
-```
+Driven with `tools/hardware_run.py` (TESTKIT=ON), same prompt
+(`What is espresso?`) and 200-token TinyStories generation in both
+builds. `make flash TESTKIT=ON DUAL_CORE=1` vs `DUAL_CORE=0`.
 
-Record here, per run: fingerprint, `config:`, ms/piece (Barista) or
+| Build | Model | Result | per-forward | Dominant bucket |
+|---|---|---|---|---|
+| dual=1 | Barista | 34 pieces, 3312 ms, 10.3 pieces/s | 84.936 ms | ffn 49% |
+| dual=0 | Barista | 34 pieces, 4208 ms, 8.1 pieces/s | 107.909 ms | ffn 50% |
+| dual=1 | TinyStories | 200 tokens, 23793 ms, 8.4 tok/s | 118.964 ms | head 67% |
+| dual=0 | TinyStories | 200 tokens, 31273 ms, 6.4 tok/s | 156.365 ms | head 74% |
+
+Dual-core is faster on both models (Barista 1.27x, TinyStories 1.31x
+per-forward); default `DUAL_CORE=1` kept. Fingerprints `e602146b`
+(Barista) / `a9bdd778` (TinyStories), fallbacks 0 in both runs.
+Logs: `results/hardware/dual1.log` / `dual0.log`, parsed JSON alongside.
+
+Record per run: fingerprint, `config:`, ms/piece (Barista) or
 tok/s (TinyStories), dominant profile bucket, heap free. Tune the
 dominant bucket first (on S3 the head dominated memory traffic).
 

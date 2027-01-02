@@ -50,7 +50,7 @@ all: build
 build:
 	@echo "=== Building app.so ==="
 	mkdir -p $(BUILD)
-	cd $(BUILD) && cmake .. && make
+	cd $(BUILD) && cmake -DBARISTA_TESTKIT=$(if $(TESTKIT),ON,OFF) .. && make
 	@echo "=== Build complete: $(BUILD)/app.so ==="
 
 # SynthEngine3D, the 3D engine: not part of the template, added per app as a
@@ -85,6 +85,7 @@ engine:
 # TESTFLAGS=--fetch downloads the images too (slow).
 TEST ?=
 TESTFLAGS ?=
+DUAL_CORE ?= 1
 
 .PHONY: testrun cycle testrefs testcompare recover wait_console
 # The console appears once the app runs (the badge leaves BadgeLink mode
@@ -269,10 +270,74 @@ modules: libapp
 	@for d in models/*/; do \
 	  name=$$(basename $$d); \
 	  mkdir -p $(BUILD)/modules/$$name; \
-	  (cd $(BUILD)/modules/$$name && cmake ../../../models/$$name && make) || exit 1; \
+	  (cd $(BUILD)/modules/$$name && cmake -DBARISTA_TESTKIT=$(if $(TESTKIT),ON,OFF) -DBARISTA_DUAL_CORE=$(DUAL_CORE) ../../../models/$$name && make) || exit 1; \
 	  cp $(BUILD)/modules/$$name/$$name.so $(BUILD)/modules/$$name.so; \
 	  echo "Built $(BUILD)/modules/$$name.so"; \
 	done
+
+# Virtual graceloader (../virtual-tanmatsu-graceloader): same app.so on an
+# RV32 interpreter with an SDL window. Barista is staged by that repo's
+# tools/stage-app.py from metadata.json (app.so + modules + models.json +
+# icons + both model .bin files, disambiguated by parent directory).
+#   make emu-run            build (testkit ON), stage, run until window closes
+#   make emu-run EMU_SECS=20   ... and quit by itself after 20 s
+#   make emu-test          run tools/emutests.txt (functional smoke only;
+#                         performance numbers are device-only)
+EMU_DIR ?= ../virtual-tanmatsu-graceloader
+EMU_BIN ?= $(EMU_DIR)/build/graceloader-emulator
+EMU_INT ?= $(EMU_DIR)/int
+EMU_SD ?= $(EMU_DIR)/sd
+EMU_CARD ?= $(EMU_DIR)/card
+EMU_SECS ?= 0
+EMU_GUEST_PATH = $(APP_INSTALL_PATH)/app.so
+EMU_ARGS = --int $(EMU_INT) --sd $(EMU_SD) --card $(EMU_CARD) $(EMU_GUEST_PATH)
+
+.PHONY: emu-build
+emu-build:
+	$(MAKE) -C $(EMU_DIR) build
+
+.PHONY: emu-install
+emu-install: TESTKIT := ON
+emu-install: emu-build modules
+	@echo "=== Staging Barista into the virtual card ==="
+	python3 $(EMU_DIR)/tools/stage-app.py . --int $(EMU_INT) --sd $(EMU_SD)
+
+.PHONY: emu-run
+emu-run: emu-install
+	@if [ "$(EMU_SECS)" -gt 0 ]; then \
+	  timeout -k 2 "$(EMU_SECS)" "$(EMU_BIN)" $(EMU_ARGS) || test $$? -eq 124; \
+	else \
+	  "$(EMU_BIN)" $(EMU_ARGS); \
+	fi
+
+EMU_TEST_FILE ?= tools/emutests.txt
+EMU_TEST_LOG ?= results/emulator/latest.log
+EMU_TEST_SECS ?= 600
+
+.PHONY: emu-test
+emu-test: emu-install
+	@mkdir -p $(dir $(EMU_TEST_LOG))
+	@: > $(EMU_TEST_LOG)
+	@n=0; fail=0; \
+	 while IFS= read -r line; do \
+	   case "$$line" in ''|'#'*) continue;; esac; \
+	   n=$$((n+1)); \
+	   echo "--- $$line"; \
+	   out=$$(mktemp); \
+	   printf '%s\n' "$$line" | tr ';' '\n' | timeout -k 2 $(EMU_TEST_SECS) "$(EMU_BIN)" $(EMU_ARGS) > "$$out" 2>&1; \
+	   rc=$$?; \
+	   cat "$$out" >> "$(EMU_TEST_LOG)"; \
+	   grep -aE '@@SR-[A-Z]+@@' "$$out" | sed 's/^/    /'; \
+	   rm -f "$$out"; \
+	   if [ $$rc -ne 0 ] && [ $$rc -ne 124 ]; then echo "    exit $$rc"; fail=1; fi; \
+	 done < $(EMU_TEST_FILE); \
+	 echo "--- $$n test(s) -> $(EMU_TEST_LOG)"; \
+	 grep -q 'picker: 2 model(s)' "$(EMU_TEST_LOG)" || { echo "FAIL: picker did not list 2 models"; fail=1; }; \
+	 grep -q 'picker: launching Barista' "$(EMU_TEST_LOG)" || { echo "FAIL: Barista not launched"; fail=1; }; \
+	 grep -q 'barista: \[' "$(EMU_TEST_LOG)" || { echo "FAIL: Barista generation did not report"; fail=1; }; \
+	 grep -q 'picker: launching TinyStories' "$(EMU_TEST_LOG)" || { echo "FAIL: TinyStories not launched"; fail=1; }; \
+	 grep -q 'tinystories: \[' "$(EMU_TEST_LOG)" || { echo "FAIL: TinyStories generation did not report"; fail=1; }; \
+	 test $$fail -eq 0
 
 # Verification
 

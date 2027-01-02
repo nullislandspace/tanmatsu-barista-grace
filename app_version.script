@@ -6,3 +6,4 @@
 VER_APP { global: _start; local: *; };
 VER_UI { global: ui_*; local: *; };
 VER_APPUI { global: app_*; local: *; };
+VER_CONSOLE { global: console_*; local: *; };

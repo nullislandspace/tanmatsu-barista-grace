@@ -36,11 +36,25 @@
 typedef struct {
     char const* app;
     char const* (*state)(void);
+    // Optional: an app's own commands. The test kit only knows
+    // PING/RUN/EXIT/BADGELINK; `handles` says whether a line it does not
+    // know belongs to the app, in which case it is queued for the app's
+    // loop exactly like RUN is. NULL (what apps that do not need it get)
+    // leaves such a line unknown, as it always was.
+    bool (*handles)(char const* line);
 } debugcon_identity_t;
 
 // Start the listener task (installs the USB-serial/JTAG driver).
 // `id` must point at storage that outlives the call (a static).
 void debugcon_start(debugcon_identity_t const* id);
+
+// Stop the listener task and uninstall the USB-serial/JTAG driver,
+// freeing the USB PHY for a device controller. Waits up to 3 s for the
+// task to exit. Returns true when the driver is uninstalled.
+bool debugcon_stop(void);
+
+// Restart the listener task with the identity from the last debugcon_start.
+void debugcon_restart(void);
 
 // Take the next queued command line, if any, without blocking.
 bool debugcon_poll(char out[DEBUGCON_LINE_MAX]);

@@ -23,6 +23,10 @@
 #include "shapes/pax_misc.h"
 #include "shapes/pax_rects.h"
 #include "graceloader.h"
+#ifdef BARISTA_TESTKIT
+#include "console.h"
+#include "debugcon.h"
+#endif
 
 // Constants
 static char const TAG[] = "main";
@@ -30,11 +34,14 @@ static char const TAG[] = "main";
 // One physical HID key arrives as SCANCODE, then NAVIGATION, then
 // KEYBOARD (gl_hidhost injects all three). Guard special keys so only
 // the first event acts; later duplicates within 100 ms are dropped.
-static int64_t last_special_us = 0;
-static bool special_once(void) {
+// Guard per logical key (UP/DOWN/ENTER), not globally: injected
+// test-console events are batched, so a DOWN followed by an ENTER
+// arrives back-to-back and must not suppress the ENTER.
+static int64_t last_special_us[3] = {0, 0, 0};
+static bool special_once_key(int key) {
     int64_t now = esp_timer_get_time();
-    if (now - last_special_us < 100000) return false;
-    last_special_us = now;
+    if (now - last_special_us[key] < 100000) return false;
+    last_special_us[key] = now;
     return true;
 }
 
@@ -73,7 +80,7 @@ static void draw_picker(const model_entry_t *entries, int count, int selected);
 
 // Load and run the selected model module, then redraw the picker.
 static void launch_selected(const char *base, const model_entry_t *entries, int count, int selected) {
-    if (!special_once()) return;
+    if (!special_once_key(2)) return;
     char module_path[320], model_path[320];
     snprintf(module_path, sizeof(module_path), "%s/%s", base, entries[selected].module);
     snprintf(model_path, sizeof(model_path), "%s/%s", base, entries[selected].model);
@@ -198,6 +205,14 @@ void app_main(void) {
 
     // Get input event queue from graceloader (merges native + USB keyboard)
     ESP_ERROR_CHECK(gl_input_get_queue(&input_event_queue));
+#ifdef BARISTA_TESTKIT
+    static debugcon_identity_t const console_identity = {
+        .app = "at.cavac.barista",
+        .state = NULL,
+        .handles = console_handles,
+    };
+    debugcon_start(&console_identity);
+#endif
 
     // LEDs
     bsp_led_set_pixel(0, 0xFF0000);  // Red
@@ -244,16 +259,25 @@ void app_main(void) {
 
     while (1) {
         bsp_input_event_t event;
-        if (xQueueReceive(input_event_queue, &event, portMAX_DELAY) != pdTRUE) continue;
+        // Drain queued input before pumping the next console line, so a
+        // batched script cannot inject Enter/EXIT before earlier keys land.
+        BaseType_t rc = xQueueReceive(input_event_queue, &event, 0);
+        if (rc != pdTRUE) {
+#ifdef BARISTA_TESTKIT
+            console_pump();
+#endif
+            rc = xQueueReceive(input_event_queue, &event, pdMS_TO_TICKS(50));
+        }
+        if (rc != pdTRUE) continue;
         switch (event.type) {
             case INPUT_EVENT_TYPE_KEYBOARD: {
                 char ch = event.args_keyboard.ascii;
                 if (ch == '\n') {
                     launch_selected(base, entries, count, selected);
                 } else if (ch == 'k' || ch == 'K') {
-                    if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); }
+                    if (special_once_key(0) && selected > 0) { selected--; draw_picker(entries, count, selected); }
                 } else if (ch == 'j' || ch == 'J') {
-                    if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
+                    if (special_once_key(1) && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
                 }
                 break;
             }
@@ -263,8 +287,8 @@ void app_main(void) {
                     case BSP_INPUT_NAVIGATION_KEY_F1: bsp_device_restart_to_launcher(); break;
                     case BSP_INPUT_NAVIGATION_KEY_F2: bsp_input_set_backlight_brightness(0); break;
                     case BSP_INPUT_NAVIGATION_KEY_F3: bsp_input_set_backlight_brightness(100); break;
-                    case BSP_INPUT_NAVIGATION_KEY_UP: if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); } break;
-                    case BSP_INPUT_NAVIGATION_KEY_DOWN: if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); } break;
+                    case BSP_INPUT_NAVIGATION_KEY_UP: if (special_once_key(0) && selected > 0) { selected--; draw_picker(entries, count, selected); } break;
+                    case BSP_INPUT_NAVIGATION_KEY_DOWN: if (special_once_key(1) && selected + 1 < count) { selected++; draw_picker(entries, count, selected); } break;
                     default: break;
                 }
                 break;
@@ -284,10 +308,10 @@ void app_main(void) {
                             launch_selected(base, entries, count, selected);
                             break;
                         case BSP_INPUT_SCANCODE_ESCAPED_GREY_UP:
-                            if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); }
+                            if (special_once_key(0) && selected > 0) { selected--; draw_picker(entries, count, selected); }
                             break;
                         case BSP_INPUT_SCANCODE_ESCAPED_GREY_DOWN:
-                            if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
+                            if (special_once_key(1) && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
                             break;
                         default:
                             ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, raw);
@@ -301,10 +325,10 @@ void app_main(void) {
                         launch_selected(base, entries, count, selected);
                         break;
                     case BSP_INPUT_SCANCODE_K:
-                        if (special_once() && selected > 0) { selected--; draw_picker(entries, count, selected); }
+                        if (special_once_key(0) && selected > 0) { selected--; draw_picker(entries, count, selected); }
                         break;
                     case BSP_INPUT_SCANCODE_J:
-                        if (special_once() && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
+                        if (special_once_key(1) && selected + 1 < count) { selected++; draw_picker(entries, count, selected); }
                         break;
                     default:
                         ESP_LOGI(TAG, "Scancode event 0x%0" PRIX32, raw);
