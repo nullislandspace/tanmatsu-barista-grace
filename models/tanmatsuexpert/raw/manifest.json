@@ -1,0 +1,116 @@
+{
+  "docs_root": "/home/cavac/src/tanmatsu/tanmatsu-documentation/src",
+  "files": [
+    {
+      "file": "add-on/identification/index.md",
+      "bytes": 870,
+      "sha256": "6c4efb2603e57a172af728093d9cfe2335e6f7ec6379a3e06648d4caa777cb82"
+    },
+    {
+      "file": "add-on/index.md",
+      "bytes": 79,
+      "sha256": "dbb332c0ab2742b96a884e54a22fb15d928fb14a71bd596d57f6d3f854bc28b0"
+    },
+    {
+      "file": "add-on/jtag/index.md",
+      "bytes": 3113,
+      "sha256": "744f47df48ebc65423d82c6ef6f57e3fe4d77c63e0ef34ddbaf3de2655f030f9"
+    },
+    {
+      "file": "hardware/case/index.md",
+      "bytes": 1416,
+      "sha256": "06aa873983cd7c966bea68837a72bdc695ebd4268640cf67a203e02b0579bab2"
+    },
+    {
+      "file": "hardware/connectors/external-add-on-port/index.md",
+      "bytes": 2908,
+      "sha256": "503cf7e9637feff8406f487b7c733b5f100b5ae35b83bfdf644b963ac250fa68"
+    },
+    {
+      "file": "hardware/connectors/external-add-on-port/sao-adapter/index.md",
+      "bytes": 1172,
+      "sha256": "5d46dd6b9ac112737bc6900e91a7cb3d21bb3f28796756b108ab8a411f9ceded"
+    },
+    {
+      "file": "hardware/connectors/index.md",
+      "bytes": 4740,
+      "sha256": "d3ca82463aed8e8865e582da96a02bbe3b69aa781602b1d059eb863b6c1690da"
+    },
+    {
+      "file": "hardware/connectors/internal-add-on-port/index.md",
+      "bytes": 12642,
+      "sha256": "1d3d818036536f8c70934040b17d78c3fe4c26e27d75914e2486415db9ee257a"
+    },
+    {
+      "file": "hardware/i2c/index.md",
+      "bytes": 2899,
+      "sha256": "a83194231801e12c1d6392e18787772e799db2ee7c0cf56fedd323ff271c3934"
+    },
+    {
+      "file": "hardware/index.md",
+      "bytes": 6304,
+      "sha256": "c921b4a6d408bcf08eef006befa71e193ee6e6d4d04ac3979f828a1634465ec5"
+    },
+    {
+      "file": "hardware/keyboard/index.md",
+      "bytes": 2596,
+      "sha256": "a0270f44cb623a95207872ad16ccecaeb76a8cb5d0bbae76671690a0b99decc4"
+    },
+    {
+      "file": "hardware/specifications/index.md",
+      "bytes": 9340,
+      "sha256": "1f4bfc2950b56403b44276d9d07745719412e08f206909b8b6cab35327500db3"
+    },
+    {
+      "file": "index.md",
+      "bytes": 5269,
+      "sha256": "54280a8c8bb37180bfd793d146d4546b03ff52dfe0a32b4690a46d974570e931"
+    },
+    {
+      "file": "software/appfs/index.md",
+      "bytes": 4049,
+      "sha256": "c4bb25dc2eed3adc7c6a934d3cc97f4013aec886d8dfdf4164259d3759d4d8ba"
+    },
+    {
+      "file": "software/badgelink/index.md",
+      "bytes": 8832,
+      "sha256": "0b18b88180a0069b6be9047cb566fad6056398304b4bb99d89c00e237002e90c"
+    },
+    {
+      "file": "software/compiling_the_template_app/index.md",
+      "bytes": 4569,
+      "sha256": "a8abe34fede141635ca0b1c264456cc19911ae6ea873ee1234311dec831ba6be"
+    },
+    {
+      "file": "software/esp_idf_from_scratch/index.md",
+      "bytes": 7741,
+      "sha256": "dee12e1bf89ed0af5933a91153cc9d6d373ba762884a9cf837bf875fa7a16402"
+    },
+    {
+      "file": "software/flash_layout/index.md",
+      "bytes": 3607,
+      "sha256": "c1d1bd26552467e4587c876cd796a19c5d4f3ae5cc3f15068d88f32a48bf2eaa"
+    },
+    {
+      "file": "software/index.md",
+      "bytes": 4889,
+      "sha256": "15fd134a39ba8302abb2fe7659c55a738df8d004e29fe7f398cbe45368daede2"
+    },
+    {
+      "file": "software/installing_the_template_app/index.md",
+      "bytes": 2485,
+      "sha256": "9591e722152da38594a9d8354d3dfef064b2e45649c460739e4afa1daf608254"
+    },
+    {
+      "file": "software/meshtastic/index.md",
+      "bytes": 6464,
+      "sha256": "ded5d1ead93245d0aaf6179bf496fbc7e71fd0e4cd4cee941b11d8c6ea5968c5"
+    },
+    {
+      "file": "user_manual/index.md",
+      "bytes": 8167,
+      "sha256": "3b31103a704823cfe6f59d7f7f0f5eec3e3cf36353ba5fcd1eacacd78197d8e9"
+    }
+  ],
+  "total_bytes": 104151
+}

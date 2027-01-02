@@ -4,6 +4,10 @@ tags
 *.old
 .cache
 .IDF_TOOLS_PATH
+.IDF_PATH
+__pycache__/
+results/emulator/
+results/hardware/*.log
 REPOLAYOUT.md
 CLAUDE.md
 .vscode

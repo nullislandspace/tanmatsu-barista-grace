@@ -1,0 +1,2442 @@
+[
+  {
+    "id": "a_led_state",
+    "category": "hardware",
+    "canonical_answer": "a led middle right is blue when usb-a port power output enabled and off when disabled."
+  },
+  {
+    "id": "add_on_boards",
+    "category": "expansion",
+    "canonical_answer": "tanmatsu has add-on boards documented under identification and jtag."
+  },
+  {
+    "id": "addon_detection_eeprom",
+    "category": "expansion",
+    "canonical_answer": "both types of add-on boards can be automatically detected through the inclusion of a small 24c02 eeprom."
+  },
+  {
+    "id": "addon_eeprom_address_lines",
+    "category": "expansion",
+    "canonical_answer": "the three address lines a0, a1 and a2 of the eeprom chip are pulled down to ground."
+  },
+  {
+    "id": "addon_eeprom_i2c_address",
+    "category": "expansion",
+    "canonical_answer": "the eeprom chip address on the i2c bus is 0x50."
+  },
+  {
+    "id": "addon_eeprom_storage",
+    "category": "expansion",
+    "canonical_answer": "the eeprom stores 256 bytes of information, which tanmatsu can use to identify the type of add-on board installed."
+  },
+  {
+    "id": "addon_types",
+    "category": "expansion",
+    "canonical_answer": "tanmatsu supports two types of add-on boards: boards connected to the external catt add-on port and boards connected to the internal add-on port."
+  },
+  {
+    "id": "addressable_leds",
+    "category": "hardware",
+    "canonical_answer": "six sk6805-ec20 addressable leds controlled by coprocessor."
+  },
+  {
+    "id": "altgr_authoritative_layout",
+    "category": "open_source",
+    "canonical_answer": "the authoritative layout is the keymap table in badge_bsp_input.c at line 352."
+  },
+  {
+    "id": "altgr_combining_diacritics",
+    "category": "software",
+    "canonical_answer": "keys = ; ' , . and the shifted number row carry combining diacritical marks on the altgr layer that combine with the next character rather than printing standalone."
+  },
+  {
+    "id": "altgr_layer",
+    "category": "software",
+    "canonical_answer": "holding altgr and pressing a key enters an accented letter or symbol directly, with altgr and altgr plus shift variants."
+  },
+  {
+    "id": "app_entry_point",
+    "category": "software",
+    "canonical_answer": "the entry point of the app is the app_main() function in main/hello_world.c."
+  },
+  {
+    "id": "appfs",
+    "category": "software",
+    "canonical_answer": "appfs allows dynamically installing and running esp32 firmware from a special flash partition."
+  },
+  {
+    "id": "appfs_add_file_command",
+    "category": "software",
+    "canonical_answer": "to add firmware binaries use python appfs_add_file.py example.bin myapp.bin \"myapp\" \"my app\" 1."
+  },
+  {
+    "id": "appfs_app_changes",
+    "category": "software",
+    "canonical_answer": "apps do not require any changes to be started using appfs, you only need the appfs component to build a launcher menu."
+  },
+  {
+    "id": "appfs_bootloader_support",
+    "category": "software",
+    "canonical_answer": "appfs has bootloader modifications for the esp32, esp32-c6 and esp32-p4 included."
+  },
+  {
+    "id": "appfs_bootloader_symlinks",
+    "category": "software",
+    "canonical_answer": "to apply bootloader changes create bootloader_components and symlink managed_components/badgeteam__appfs to bootloader_components/appfs and managed_components/badgeteam__appfs/bootloader_main to bootloader_components/main."
+  },
+  {
+    "id": "appfs_component_status",
+    "category": "software",
+    "canonical_answer": "appfs is published as esp32-component-appfs."
+  },
+  {
+    "id": "appfs_delete_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh appfs delete synthwave removes the app from appfs using its slug filename."
+  },
+  {
+    "id": "appfs_dependency_command",
+    "category": "software",
+    "canonical_answer": "to include the appfs component use idf.py add-dependency \"badgeteam/appfs^1.0.0\"."
+  },
+  {
+    "id": "appfs_download_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh appfs download konsool64 konsool64.bin transfers a file on the appfs partition to your computer using slug and output filename."
+  },
+  {
+    "id": "appfs_esp_idf_version",
+    "category": "software",
+    "canonical_answer": "the current version of appfs supports esp-idf 5.3 and later."
+  },
+  {
+    "id": "appfs_filesystem",
+    "category": "software",
+    "canonical_answer": "appfs implements a pseudo filesystem interface for storing firmwares and a bootloader modification which allows for starting firmwares from the appfs partition."
+  },
+  {
+    "id": "appfs_generate_command",
+    "category": "software",
+    "canonical_answer": "a partition can be created using python appfs_generate.py 8192000 example.bin."
+  },
+  {
+    "id": "appfs_launcher",
+    "category": "software",
+    "canonical_answer": "appfs allows installing and running apps directly from the tanmatsu launcher."
+  },
+  {
+    "id": "appfs_list_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh appfs list lists all application binaries currently installed into the appfs partition of the flash chip."
+  },
+  {
+    "id": "appfs_maintainer",
+    "category": "open_source",
+    "canonical_answer": "badge.team has deployed, updated and extended appfs to make it the ready to use component it is today."
+  },
+  {
+    "id": "appfs_name_max",
+    "category": "software",
+    "canonical_answer": "the filename (name field) can be a maximum of 48 bytes long."
+  },
+  {
+    "id": "appfs_name_unique",
+    "category": "software",
+    "canonical_answer": "filenames have to be unique and the name field is used in the appfs api to identify files in the filesystem."
+  },
+  {
+    "id": "appfs_origin",
+    "category": "open_source",
+    "canonical_answer": "appfs was originally created by jeroen domburg (sprite_tm) for the pocketsprite keychain gameconsole."
+  },
+  {
+    "id": "appfs_partition_example",
+    "category": "software",
+    "canonical_answer": "example partition entry is appfs, 0x43, 3, 0x330000, 8000k."
+  },
+  {
+    "id": "appfs_partition_size_bytes",
+    "category": "software",
+    "canonical_answer": "8000 kb becomes 8000 x 1024 = 8192000 bytes."
+  },
+  {
+    "id": "appfs_partition_type",
+    "category": "software",
+    "canonical_answer": "appfs partition type is 0x43 and subtype is 0x3."
+  },
+  {
+    "id": "appfs_purpose",
+    "category": "software",
+    "canonical_answer": "appfs is an esp-idf component that implements a method for dynamically installing and loading firmware binaries."
+  },
+  {
+    "id": "appfs_size",
+    "category": "software",
+    "canonical_answer": "size field contains the size of the application binary in kilobyte."
+  },
+  {
+    "id": "appfs_slug",
+    "category": "software",
+    "canonical_answer": "slug is a lowercase ascii string without spaces used as filename, unique for every file in appfs, coupling the binary with related files in /apps/<slug>/."
+  },
+  {
+    "id": "appfs_start_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh start synthwave starts an app on the appfs partition using its slug name."
+  },
+  {
+    "id": "appfs_title",
+    "category": "software",
+    "canonical_answer": "title is a human readable name visible in the menu, uppercase letters and spaces are allowed."
+  },
+  {
+    "id": "appfs_title_max",
+    "category": "software",
+    "canonical_answer": "the title of the file can be 64 bytes long."
+  },
+  {
+    "id": "appfs_title_optional",
+    "category": "software",
+    "canonical_answer": "the title field is optional and if unused can be set to a blank string \"\"."
+  },
+  {
+    "id": "appfs_tools_location",
+    "category": "software",
+    "canonical_answer": "after esp-idf downloads the component a tools folder can be found at managed_components/badgeteam__appfs/tools."
+  },
+  {
+    "id": "appfs_unsupported_variants",
+    "category": "software",
+    "canonical_answer": "other esp32 variants are not supported yet."
+  },
+  {
+    "id": "appfs_upload_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh appfs upload test \"an example app\" 123 firmware.bin transfers a file to appfs using unique slug, title, integer version, and firmware.bin filename."
+  },
+  {
+    "id": "appfs_usage_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh appfs usage gives the size of the appfs partition and the amount of space in use by installed applications."
+  },
+  {
+    "id": "appfs_usage_example",
+    "category": "software",
+    "canonical_answer": "example usage output is 2432k / 8128k (29.9%)."
+  },
+  {
+    "id": "appfs_version",
+    "category": "software",
+    "canonical_answer": "version is an integer number coupling the installed binary in appfs to the version of its related files on the fat partition."
+  },
+  {
+    "id": "appfs_version_optional",
+    "category": "software",
+    "canonical_answer": "the version field is also optional and if unused can be set to 0."
+  },
+  {
+    "id": "appfs_version_range",
+    "category": "software",
+    "canonical_answer": "the version field is an 16 bits unsigned integer with a range of 0 - 65535."
+  },
+  {
+    "id": "application_bin_path",
+    "category": "software",
+    "canonical_answer": "the installable binary is at build/tanmatsu/application.bin and is the only file needed to run the app."
+  },
+  {
+    "id": "application_processor",
+    "category": "hardware",
+    "canonical_answer": "the application processor is the esp32-p4."
+  },
+  {
+    "id": "audio_codec",
+    "category": "hardware",
+    "canonical_answer": "audio codec is everest semiconductor es8156, hardware volume control via i2c, stereo audio dac."
+  },
+  {
+    "id": "audio_connector",
+    "category": "hardware",
+    "canonical_answer": "the audio connector allows connecting headphones and sets volume separately from the digital audio data stream."
+  },
+  {
+    "id": "audio_output",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has audio output via headphone jack and speaker."
+  },
+  {
+    "id": "back_cover_fasteners",
+    "category": "hardware",
+    "canonical_answer": "back cover attached using m2x15m bolts, spacer contains m2 nuts for back cover bolts."
+  },
+  {
+    "id": "back_expansion_port",
+    "category": "expansion",
+    "canonical_answer": "the back facing expansion port allows personality modules."
+  },
+  {
+    "id": "back_led_states",
+    "category": "hardware",
+    "canonical_answer": "back red led controlled by power management chip: off not charging, on charging, slow blink fault, rapid blink charging with no battery."
+  },
+  {
+    "id": "backlight_drivers",
+    "category": "power",
+    "canonical_answer": "two ap3032ktr backlight driver chips, one for display and one for keyboard, brightness controlled by pwm via ch32v203 coprocessor."
+  },
+  {
+    "id": "badge_bsp_dependency",
+    "category": "software",
+    "canonical_answer": "add the badge-bsp component with idf.py add-dependency \"badgeteam/badge-bsp^1.0.0\" for badge.team badges and nicolai electronics tanmatsu."
+  },
+  {
+    "id": "badgelink_appfs_install",
+    "category": "software",
+    "canonical_answer": "use badgelink to install the app to the appfs partition."
+  },
+  {
+    "id": "badgelink_file_management",
+    "category": "software",
+    "canonical_answer": "badgelink manages files on the fat filesystem on internal flash and the sd card and configuration parameters."
+  },
+  {
+    "id": "badgelink_install",
+    "category": "software",
+    "canonical_answer": "badgelink installs firmware binaries to a special partition that shows up in the apps menu."
+  },
+  {
+    "id": "badgelink_install_linux_mac",
+    "category": "software",
+    "canonical_answer": "on linux and mac a bash shell script automatically creates a python virtual environment and installs required libraries."
+  },
+  {
+    "id": "badgelink_install_windows",
+    "category": "software",
+    "canonical_answer": "on windows manually run python -m venv .venv, source .venv/bin/activate, and pip install -r requirements.txt."
+  },
+  {
+    "id": "badgelink_linux_usb_permissions",
+    "category": "software",
+    "canonical_answer": "copy 60-badgelink.rules to /etc/udev/rules.d, then run sudo udevadm control --reload-rules and sudo udevadm trigger."
+  },
+  {
+    "id": "badgelink_mode",
+    "category": "software",
+    "canonical_answer": "pressing the purple diamond key on the home screen switches usb into badgelink mode."
+  },
+  {
+    "id": "badgelink_mode_button",
+    "category": "software",
+    "canonical_answer": "press the purple diamond button on the homescreen to switch the usb mode of the esp32-p4 to badgelink mode."
+  },
+  {
+    "id": "badgelink_mode_icon",
+    "category": "software",
+    "canonical_answer": "in badgelink mode the bug icon in the top right corner is replaced with a usb icon."
+  },
+  {
+    "id": "badgelink_partitions",
+    "category": "software",
+    "canonical_answer": "badgelink allows manipulating the appfs partition, fat partition and settings stored in the nvs partition."
+  },
+  {
+    "id": "badgelink_protocol",
+    "category": "software",
+    "canonical_answer": "badgelink is a protocol for communicating with tanmatsu over usb to manage apps, settings and files via webusb in chromium browsers or a python script."
+  },
+  {
+    "id": "badgelink_python_requirement",
+    "category": "software",
+    "canonical_answer": "python must be installed on your computer to use the badgelink tools."
+  },
+  {
+    "id": "badgelink_run_linux_mac",
+    "category": "software",
+    "canonical_answer": "on linux and mac the badgelink.sh script automatically starts badgelink.py in the virtual environment."
+  },
+  {
+    "id": "badgelink_run_windows",
+    "category": "software",
+    "canonical_answer": "on windows manually run source .venv/bin/activate then python badgelink.py."
+  },
+  {
+    "id": "badgelink_tools_download",
+    "category": "software",
+    "canonical_answer": "the python script is on the releases page of the badgelink repository, download the tools.zip artifact and unzip it into a folder."
+  },
+  {
+    "id": "badgelink_usb",
+    "category": "software",
+    "canonical_answer": "launcher firmware includes badgelink usb interface for managing device with python scripts and webusb in chrome and edge."
+  },
+  {
+    "id": "battery",
+    "category": "power",
+    "canonical_answer": "tanmatsu has a 2500mah li-po battery."
+  },
+  {
+    "id": "battery_capacity",
+    "category": "power",
+    "canonical_answer": "battery capacity is 2500 mah, nominal voltage 3.7 v, lithium polymer, manufacturer tewaycell."
+  },
+  {
+    "id": "battery_charge_control",
+    "category": "power",
+    "canonical_answer": "main board has built-in current control, over voltage protection, and constant voltage/current charge control."
+  },
+  {
+    "id": "battery_charging_warning",
+    "category": "power",
+    "canonical_answer": "do not charge the battery via the internal add-on port."
+  },
+  {
+    "id": "battery_connector",
+    "category": "power",
+    "canonical_answer": "battery connector allows single cell lithium polymer or lithium ion cell, protected cell is mandatory."
+  },
+  {
+    "id": "battery_current_limit",
+    "category": "power",
+    "canonical_answer": "do not exceed a current of 1.5a from the battery when the battery is connected to the internal battery connector."
+  },
+  {
+    "id": "battery_danger_threshold",
+    "category": "power",
+    "canonical_answer": "a lithium polymer battery below 2.5 volt for a prolonged period can become chemically unstable."
+  },
+  {
+    "id": "battery_dimensions_connector",
+    "category": "power",
+    "canonical_answer": "battery dimensions 104050 w 10mm h 40mm l 52mm, connector jst compatible ph 2.0, compatible with adafruit boards."
+  },
+  {
+    "id": "battery_protection_circuit",
+    "category": "power",
+    "canonical_answer": "the supplied battery has a built-in protection circuit preventing draining below its minimum rated voltage."
+  },
+  {
+    "id": "battery_undervoltage_disconnect",
+    "category": "power",
+    "canonical_answer": "if the battery voltage reaches below 3 volt the battery is disconnected to protect it."
+  },
+  {
+    "id": "battery_voltage_limits",
+    "category": "power",
+    "canonical_answer": "battery minimum cell voltage 2.5v, nominal 3.7 v, maximum 4.2 v."
+  },
+  {
+    "id": "bin_files_purpose",
+    "category": "software",
+    "canonical_answer": ".bin files contain only required parts rearranged to allow execution of the application."
+  },
+  {
+    "id": "bmi270_component_status",
+    "category": "software",
+    "canonical_answer": "the bmi270 imu component is in progress as esp32-component-bmi270."
+  },
+  {
+    "id": "bmi270_i2c_address",
+    "category": "hardware",
+    "canonical_answer": "bmi270 orientation sensor is a peripheral at i2c address 0x68 and is an accelerometer and gyroscope."
+  },
+  {
+    "id": "bmi270_imu",
+    "category": "hardware",
+    "canonical_answer": "the bmi270 imu uses the bosch sdk and communicates via i2c for the esp32-p4."
+  },
+  {
+    "id": "bolt_head",
+    "category": "hardware",
+    "canonical_answer": "bolts use a 1.5mm hex style head."
+  },
+  {
+    "id": "bootloader_bin_address",
+    "category": "software",
+    "canonical_answer": "bootloader.bin is second stage bootloader at flash address 0x002000."
+  },
+  {
+    "id": "bootloader_flash",
+    "category": "software",
+    "canonical_answer": "in bootloader mode firmware can be flashed using esptool.py or the web recovery application."
+  },
+  {
+    "id": "bootloader_offset_fixed",
+    "category": "hardware",
+    "canonical_answer": "second stage bootloader offset 0x2000 is fixed because first stage rom bootloader always loads from this address."
+  },
+  {
+    "id": "bootloop_recovery",
+    "category": "hardware",
+    "canonical_answer": "if stuck in a bootloop hold down the third button on the right side while powering on to start the esp32-p4 in bootloader mode."
+  },
+  {
+    "id": "bq25895_i2c_address",
+    "category": "power",
+    "canonical_answer": "bq25895 pmic is a peripheral at i2c address 0x6a for power management."
+  },
+  {
+    "id": "bsp",
+    "category": "software",
+    "canonical_answer": "the bsp wraps driver components to provide board support for tanmatsu into esp-idf projects."
+  },
+  {
+    "id": "bsp_component_status",
+    "category": "software",
+    "canonical_answer": "the bsp component is in progress as esp32-component-badge-bsp."
+  },
+  {
+    "id": "bsp_display_color_format",
+    "category": "hardware",
+    "canonical_answer": "the requested display color format is bsp_display_color_format_24_888rgb with num_fbs set to 1."
+  },
+  {
+    "id": "bsp_header",
+    "category": "software",
+    "canonical_answer": "add the #include \"bsp/device.h\" header to hello_world.c to use the bsp."
+  },
+  {
+    "id": "bsp_initialize_call",
+    "category": "software",
+    "canonical_answer": "run bsp_device_initialize(...) in app_main() to initialize the peripherals of the board."
+  },
+  {
+    "id": "bsp_target_selection",
+    "category": "hardware",
+    "canonical_answer": "badge-bsp defaults to a stub target, select nicolai electronics tanmatsu in menuconfig under component config, badge.team bsp, board."
+  },
+  {
+    "id": "build_command",
+    "category": "software",
+    "canonical_answer": "run idf.py build to build the project."
+  },
+  {
+    "id": "build_device_argument",
+    "category": "software",
+    "canonical_answer": "add device= argument to select another target, for example make build device=mch2022."
+  },
+  {
+    "id": "build_output_folders",
+    "category": "software",
+    "canonical_answer": "build output is in build/tanmatsu or build/mch2022 depending on the selected target."
+  },
+  {
+    "id": "button_count",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has three buttons on the right side."
+  },
+  {
+    "id": "c_led_state",
+    "category": "hardware",
+    "canonical_answer": "c led top right turns red when power button is pressed."
+  },
+  {
+    "id": "camera_connector",
+    "category": "hardware",
+    "canonical_answer": "camera connector is pinout-compatible with raspberry pi zero and 5, with three mipi csi differential pairs, 3.3v power, enable signal, and led control signal."
+  },
+  {
+    "id": "camera_enable_shared",
+    "category": "hardware",
+    "canonical_answer": "camera enable signal is shared with esp32-c6 radio module enable signal, and led control is shared with internal expansion port pin e2."
+  },
+  {
+    "id": "camera_support",
+    "category": "software",
+    "canonical_answer": "software support is limited to subset of raspberry pi compatible sensors such as ov5647."
+  },
+  {
+    "id": "case",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu includes a 3d printed case and is not ip rated, not dust nor waterproof."
+  },
+  {
+    "id": "case_design_files_location",
+    "category": "open_source",
+    "canonical_answer": "the 3d printed case design files are on github at github.com/nicolai-electronics/tanmatsu-mechanical."
+  },
+  {
+    "id": "case_design_format",
+    "category": "software",
+    "canonical_answer": "the case design is available as a freecad project."
+  },
+  {
+    "id": "case_designer",
+    "category": "open_source",
+    "canonical_answer": "ytec 3d developed the tanmatsu case and designs."
+  },
+  {
+    "id": "case_filament",
+    "category": "hardware",
+    "canonical_answer": "the included 3d printed case and spacer were printed using extrudr xpetg filament."
+  },
+  {
+    "id": "case_freecad_recreator",
+    "category": "open_source",
+    "canonical_answer": "jelle haandrikman recreated the case design in freecad."
+  },
+  {
+    "id": "case_license",
+    "category": "open_source",
+    "canonical_answer": "the case design files may be used under the cern-ohl-p license."
+  },
+  {
+    "id": "case_print_files_location",
+    "category": "open_source",
+    "canonical_answer": "files ready to 3d print are in the releases section of the tanmatsu-mechanical repository."
+  },
+  {
+    "id": "case_printer",
+    "category": "hardware",
+    "canonical_answer": "the included 3d printed case and spacer were printed on prusa mini printers."
+  },
+  {
+    "id": "case_rev1_rev2_audio_jack",
+    "category": "hardware",
+    "canonical_answer": "early units with revision 1 and 2 boards have the audio jack in a slightly different location compared to the production mainboard."
+  },
+  {
+    "id": "case_rev1_rev2_variants",
+    "category": "hardware",
+    "canonical_answer": "variants for revision 1 and 2 boards are available as separate models."
+  },
+  {
+    "id": "catt_3v3_current_advice",
+    "category": "power",
+    "canonical_answer": "stay well below 1a for all 3.3v outputs."
+  },
+  {
+    "id": "catt_3v3_current_limit",
+    "category": "power",
+    "canonical_answer": "total for all 3.3v outputs must not exceed 1a of current."
+  },
+  {
+    "id": "catt_compatibility",
+    "category": "expansion",
+    "canonical_answer": "catt is compatible with both pmod and sao add-on boards."
+  },
+  {
+    "id": "catt_connector",
+    "category": "expansion",
+    "canonical_answer": "catt connector is combined pmod and sao compatible 2.54 mm pinsocket, optionally usable as jtag for esp32-p4."
+  },
+  {
+    "id": "catt_eeprom_detection",
+    "category": "expansion",
+    "canonical_answer": "if an eeprom is detected at i2c address 0x50 on catt it will be read to identify the connected add-on board."
+  },
+  {
+    "id": "catt_gpio_count",
+    "category": "expansion",
+    "canonical_answer": "catt exposes 8 gpios and 3.3v power."
+  },
+  {
+    "id": "catt_i2c_startup_activity",
+    "category": "software",
+    "canonical_answer": "pins 3 and 4 i2c show activity during startup of the launcher firmware to detect add-on boards with an identification eeprom."
+  },
+  {
+    "id": "catt_jtag_use",
+    "category": "expansion",
+    "canonical_answer": "catt can be used as jtag interface for the esp32-p4."
+  },
+  {
+    "id": "catt_pin1",
+    "category": "expansion",
+    "canonical_answer": "catt pin 1 is +3.3v out."
+  },
+  {
+    "id": "catt_pin10",
+    "category": "expansion",
+    "canonical_answer": "catt pin 10 is io 6, esp32-p4 gpio 3, jtag mtdi."
+  },
+  {
+    "id": "catt_pin11",
+    "category": "expansion",
+    "canonical_answer": "catt pin 11 is gnd."
+  },
+  {
+    "id": "catt_pin12",
+    "category": "expansion",
+    "canonical_answer": "catt pin 12 is gnd."
+  },
+  {
+    "id": "catt_pin13",
+    "category": "expansion",
+    "canonical_answer": "catt pin 13 is p4 reset."
+  },
+  {
+    "id": "catt_pin14",
+    "category": "expansion",
+    "canonical_answer": "catt pin 14 is +3.3v out."
+  },
+  {
+    "id": "catt_pin2",
+    "category": "expansion",
+    "canonical_answer": "catt pin 2 is gnd."
+  },
+  {
+    "id": "catt_pin3",
+    "category": "expansion",
+    "canonical_answer": "catt pin 3 is i2c sda, esp32-p4 gpio 12."
+  },
+  {
+    "id": "catt_pin4",
+    "category": "expansion",
+    "canonical_answer": "catt pin 4 is i2c scl, esp32-p4 gpio 13."
+  },
+  {
+    "id": "catt_pin5",
+    "category": "expansion",
+    "canonical_answer": "catt pin 5 is io 1, esp32-p4 gpio 15."
+  },
+  {
+    "id": "catt_pin6",
+    "category": "expansion",
+    "canonical_answer": "catt pin 6 is io 2, esp32-p4 gpio 34, jtag detect."
+  },
+  {
+    "id": "catt_pin7",
+    "category": "expansion",
+    "canonical_answer": "catt pin 7 is io 3, esp32-p4 gpio 4, jtag mtms."
+  },
+  {
+    "id": "catt_pin8",
+    "category": "expansion",
+    "canonical_answer": "catt pin 8 is io 4, esp32-p4 gpio 5, jtag mtdo."
+  },
+  {
+    "id": "catt_pin9",
+    "category": "expansion",
+    "canonical_answer": "catt pin 9 is io 5, esp32-p4 gpio 2, jtag mtck."
+  },
+  {
+    "id": "catt_pin_1",
+    "category": "expansion",
+    "canonical_answer": "catt pin 1 is +3.3v, connected to jtag vtref and qwiic +3.3v as reference voltage."
+  },
+  {
+    "id": "catt_pin_10",
+    "category": "expansion",
+    "canonical_answer": "catt pin 10 is user f, connected to jtag mtdi as jtag data input."
+  },
+  {
+    "id": "catt_pin_11",
+    "category": "expansion",
+    "canonical_answer": "catt pin 11 is gnd, connected to jtag gnd and qwiic gnd."
+  },
+  {
+    "id": "catt_pin_12",
+    "category": "expansion",
+    "canonical_answer": "catt pin 12 is gnd, connected to jtag gnd and qwiic gnd."
+  },
+  {
+    "id": "catt_pin_13",
+    "category": "expansion",
+    "canonical_answer": "catt pin 13 is p4 reset, connected to jtag reset as reset input for the esp32-p4."
+  },
+  {
+    "id": "catt_pin_14",
+    "category": "expansion",
+    "canonical_answer": "catt pin 14 is +3.3v, connected to jtag vtref and qwiic 3.3v output as reference voltage."
+  },
+  {
+    "id": "catt_pin_2",
+    "category": "expansion",
+    "canonical_answer": "catt pin 2 is gnd, connected to jtag gnd and qwiic gnd."
+  },
+  {
+    "id": "catt_pin_3",
+    "category": "expansion",
+    "canonical_answer": "catt pin 3 is i2c sda, connected to qwiic sda as i2c data i/o."
+  },
+  {
+    "id": "catt_pin_4",
+    "category": "expansion",
+    "canonical_answer": "catt pin 4 is i2c scl, connected to qwiic scl as i2c clock output."
+  },
+  {
+    "id": "catt_pin_5",
+    "category": "expansion",
+    "canonical_answer": "catt pin 5 is user a, connected to led control, active low."
+  },
+  {
+    "id": "catt_pin_6",
+    "category": "expansion",
+    "canonical_answer": "catt pin 6 is user b, connected to jtag detect, connected to ground by the programmer to enable jtag mode."
+  },
+  {
+    "id": "catt_pin_7",
+    "category": "expansion",
+    "canonical_answer": "catt pin 7 is user c, connected to jtag mtms as jtag test mode select."
+  },
+  {
+    "id": "catt_pin_8",
+    "category": "expansion",
+    "canonical_answer": "catt pin 8 is user d, connected to jtag mtdo as jtag data output."
+  },
+  {
+    "id": "catt_pin_9",
+    "category": "expansion",
+    "canonical_answer": "catt pin 9 is user e, connected to jtag mtck as jtag clock."
+  },
+  {
+    "id": "catt_pins",
+    "category": "expansion",
+    "canonical_answer": "catt connector is connected to eight dedicated gpio pins and each pin can be reconfigured."
+  },
+  {
+    "id": "catt_port",
+    "category": "expansion",
+    "canonical_answer": "the side facing catt port supports sao, pmod and jtag debugging for connect all the things."
+  },
+  {
+    "id": "catt_port_name",
+    "category": "expansion",
+    "canonical_answer": "the external expansion port is catt, for connect all the things."
+  },
+  {
+    "id": "catt_sao_adapter_assembly_order",
+    "category": "expansion",
+    "canonical_answer": "assemble the adapter starting with the male pinheader connecting to tanmatsu because it is lower height than the boxed female header for the sao side."
+  },
+  {
+    "id": "catt_sao_adapter_orientation",
+    "category": "expansion",
+    "canonical_answer": "plug in the connectors on the side of the board with the catt sao text, assembling the board upside down will not work."
+  },
+  {
+    "id": "catt_sao_adapter_purpose",
+    "category": "expansion",
+    "canonical_answer": "the catt to sao adapter converts the external add-on port of tanmatsu into a standard simple add-on port as found on various event badges."
+  },
+  {
+    "id": "catt_startup_i2c_pins",
+    "category": "expansion",
+    "canonical_answer": "on startup catt uses gpio 12 for sda and gpio 13 for scl as i2c bus."
+  },
+  {
+    "id": "ch32v203_i2c_address",
+    "category": "hardware",
+    "canonical_answer": "ch32v203 coprocessor is a peripheral at i2c address 0x5f and controls power management, keyboard and rtc."
+  },
+  {
+    "id": "ch32v203_power_bus_controller",
+    "category": "power",
+    "canonical_answer": "ch32v203 coprocessor is the controller of the power management i2c bus."
+  },
+  {
+    "id": "charging_powered_off",
+    "category": "power",
+    "canonical_answer": "tanmatsu will only charge when on or in sleep mode, not when powered off."
+  },
+  {
+    "id": "charging_usb_c",
+    "category": "power",
+    "canonical_answer": "plugging a power source into the usb-c port powers on tanmatsu and starts charging automatically."
+  },
+  {
+    "id": "clone_repository_url",
+    "category": "software",
+    "canonical_answer": "clone with git clone https://github.com/nicolai-electronics/tanmatsu-template."
+  },
+  {
+    "id": "community_protective_cover",
+    "category": "expansion",
+    "canonical_answer": "a tested community 3d printed protective cover by bulbdk is available on printables."
+  },
+  {
+    "id": "coprocessor_component_status",
+    "category": "software",
+    "canonical_answer": "the coprocessor component is in progress as esp32-component-tanmatsu-coprocessor."
+  },
+  {
+    "id": "coprocessor_driver",
+    "category": "software",
+    "canonical_answer": "the coprocessor driver manages communication with coprocessor firmware via i2c and exposes functions for all coprocessor functionality."
+  },
+  {
+    "id": "coprocessor_firmware_license",
+    "category": "open_source",
+    "canonical_answer": "coprocessor firmware will be made available under mit license after shipping."
+  },
+  {
+    "id": "create_project_command",
+    "category": "software",
+    "canonical_answer": "run idf.py create-project hello_world to create a new project named hello_world."
+  },
+  {
+    "id": "default_device",
+    "category": "hardware",
+    "canonical_answer": "the default device is tanmatsu."
+  },
+  {
+    "id": "default_radio_firmware",
+    "category": "radio",
+    "canonical_answer": "the default radio firmware is esp-hosted."
+  },
+  {
+    "id": "default_target",
+    "category": "hardware",
+    "canonical_answer": "by default the esp-idf sdk targets the original esp32."
+  },
+  {
+    "id": "device_argument_default",
+    "category": "software",
+    "canonical_answer": "make targets accept the device argument, which defaults to tanmatsu."
+  },
+  {
+    "id": "display_16m_colors",
+    "category": "hardware",
+    "canonical_answer": "display supports 16m colors 24-bit rgb888 but current software cannot use this mode."
+  },
+  {
+    "id": "display_backlight_control",
+    "category": "hardware",
+    "canonical_answer": "backlight brightness is controlled by coprocessor pwm via display backlight brightness register on internal i2c bus."
+  },
+  {
+    "id": "display_camera_interfaces",
+    "category": "hardware",
+    "canonical_answer": "mipi dsi connects to the display port and mipi csi connects to the camera port."
+  },
+  {
+    "id": "display_connector",
+    "category": "hardware",
+    "canonical_answer": "display connector is hidden under front panel and pre-installed from factory, with three mipi dsi differential pairs, 3.3v power, and 20ma at around 24v backlight supply."
+  },
+  {
+    "id": "display_controller_interface",
+    "category": "hardware",
+    "canonical_answer": "display controller is st7701s, interface is mipi dsi 2 lanes."
+  },
+  {
+    "id": "display_model",
+    "category": "hardware",
+    "canonical_answer": "display model is swi lh397k-ic01, 3.97 in, 51.84 x 86.40 mm."
+  },
+  {
+    "id": "display_resolution",
+    "category": "hardware",
+    "canonical_answer": "display resolution is 480x800, 65536 colors 16-bit rgb565, brightness 330cd/m2."
+  },
+  {
+    "id": "display_specs",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has an 800x480 mipi dsi display."
+  },
+  {
+    "id": "elf_files_purpose",
+    "category": "software",
+    "canonical_answer": ".elf files are full unstripped loadable application files with debug symbols for debugging and parsing backtraces."
+  },
+  {
+    "id": "env_file_activation",
+    "category": "software",
+    "canonical_answer": "run source env to activate the environment variables, and do this every time a new shell is opened."
+  },
+  {
+    "id": "es8156_audio_dac",
+    "category": "hardware",
+    "canonical_answer": "the es8156 audio dac is configured via i2c."
+  },
+  {
+    "id": "es8156_component_status",
+    "category": "software",
+    "canonical_answer": "the es8156 audio dac component is published as esp32-component-es8156."
+  },
+  {
+    "id": "es8156_i2c_address",
+    "category": "hardware",
+    "canonical_answer": "es8156 audio codec is a peripheral at i2c address 0x08 for stereo audio output."
+  },
+  {
+    "id": "esp32_c6_radio",
+    "category": "radio",
+    "canonical_answer": "wifi ble module is espressif esp32-c6-wroom-1-n8, cpu 32-bit risc-v single core up to 160 mhz, ram 512 kb, flash 8 mb."
+  },
+  {
+    "id": "esp32_c6_wifi_ble_mesh",
+    "category": "radio",
+    "canonical_answer": "esp32-c6 wifi 6 on 2.4ghz, ble 5.3, ieee 802.15.4-2015 supports thread 1.3 and zigbee 3.0."
+  },
+  {
+    "id": "esp32_p4_application_processor",
+    "category": "hardware",
+    "canonical_answer": "application processor is espressif esp32-p4nrw32, cpu 32-bit risc-v dual core up to 400 mhz, ram 32 mb, flash 16 mb."
+  },
+  {
+    "id": "esp_hosted_mcu_firmware",
+    "category": "software",
+    "canonical_answer": "esp32-c6 by default runs esp-hosted-mcu firmware allowing esp32-p4 to use wifi and ble via sdio bus."
+  },
+  {
+    "id": "esp_idf_export_setup",
+    "category": "software",
+    "canonical_answer": "extend the env file with source $idf_path/export.sh, then source env again to finish setup."
+  },
+  {
+    "id": "esp_idf_install_command",
+    "category": "software",
+    "canonical_answer": "run ./esp-idf-v5.5/install.sh from the shell with sourced environment to create the esp-idf-v5.5-tools folder."
+  },
+  {
+    "id": "esp_idf_installation_method",
+    "category": "software",
+    "canonical_answer": "esp-idf should be installed per project, not system wide, to avoid compatibility problems between esp-idf version and projects."
+  },
+  {
+    "id": "esp_idf_option1",
+    "category": "software",
+    "canonical_answer": "option 1 installs esp-idf into a subfolder of the project with no system wide changes, requiring a copy per project."
+  },
+  {
+    "id": "esp_idf_option2",
+    "category": "software",
+    "canonical_answer": "option 2 installs esp-idf system wide using the espressif installation manager."
+  },
+  {
+    "id": "esp_idf_requirements",
+    "category": "software",
+    "canonical_answer": "requirements are a computer with a linux distro or a debian/ubuntu wsl2 environment and git installed with sudo apt-get install git."
+  },
+  {
+    "id": "esp_idf_version_5_5_2_clone",
+    "category": "software",
+    "canonical_answer": "for esp-idf version 5.5.2 the git clone command is git clone -b v5.5.2 --recursive https://github.com/espressif/esp-idf.git esp-idf-v5.5."
+  },
+  {
+    "id": "esptool2_esp32_c6",
+    "category": "software",
+    "canonical_answer": "esptool2 for esp32-c6 is a proof of concept."
+  },
+  {
+    "id": "esptool_erase_radio",
+    "category": "software",
+    "canonical_answer": "erase the radio with esptool.py --chip esp32c6 erase_flash."
+  },
+  {
+    "id": "esptool_firmware_only_command",
+    "category": "software",
+    "canonical_answer": "firmware only flash omits locfd.bin if fat partition in flash is already valid."
+  },
+  {
+    "id": "esptool_full_flash_command",
+    "category": "software",
+    "canonical_answer": "full flash uses python -m esptool --chip esp32p4 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 16mb --flash_freq 80m with addresses 0x2000, 0x8000, 0x1d000, 0x20000, 0xc20000."
+  },
+  {
+    "id": "esptool_write_radio",
+    "category": "software",
+    "canonical_answer": "write radio firmware with esptool.py --chip esp32c6 write_flash 0x0 radio/bootloader.bin 0x10000 radio/firmware.bin 0x8000 radio/partitions.bin."
+  },
+  {
+    "id": "exit_monitor",
+    "category": "software",
+    "canonical_answer": "press ctrl+] to exit out of the monitor."
+  },
+  {
+    "id": "fat_mount_paths",
+    "category": "software",
+    "canonical_answer": "the internal fat partition on the flash chip is mounted at /int and the sd card is mounted at /sd."
+  },
+  {
+    "id": "flash_app_filesystem_region",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x420000 to 0xc1ffff, 8 mb (2048 sectors), is application filesystem."
+  },
+  {
+    "id": "flash_bootloader_region",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x2000 to 0x7fff, 24 kb (6 sectors), is second stage bootloader."
+  },
+  {
+    "id": "flash_chip_size",
+    "category": "hardware",
+    "canonical_answer": "esp32-p4 has a 16mb flash chip for firmware, applications and files."
+  },
+  {
+    "id": "flash_fat_filesystem_region",
+    "category": "hardware",
+    "canonical_answer": "flash region 0xc20000 to 0xffffff, 3.9 mb (992 sectors), is fat filesystem."
+  },
+  {
+    "id": "flash_firmware_partition_a",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x20000 to 0x21ffff, 2 mb (512 sectors), is firmware partition a."
+  },
+  {
+    "id": "flash_firmware_partition_b",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x220000 to 0x41ffff, 2 mb (512 sectors), is firmware partition b."
+  },
+  {
+    "id": "flash_nvs_region",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x19000 to 0x1cfff, 16 kb (4 sectors), is non-volatile storage."
+  },
+  {
+    "id": "flash_ota_data_region",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x1d000 to 0x1ffff, 12 kb (3 sectors), is ota data."
+  },
+  {
+    "id": "flash_partition_table_region",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x8000 to 0x8fff, 4 kb (1 sector), is partition table."
+  },
+  {
+    "id": "flash_storage",
+    "category": "hardware",
+    "canonical_answer": "quad spi interface connects the esp32-p4 to a 16mb flash chip for firmware, apps and data."
+  },
+  {
+    "id": "flash_unused_middle",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x9000 to 0x18fff, 64 kb (16 sectors), is unused."
+  },
+  {
+    "id": "flash_unused_start",
+    "category": "hardware",
+    "canonical_answer": "flash region 0x0 to 0x1fff, 8 kb (2 sectors), is unused."
+  },
+  {
+    "id": "flash_warning",
+    "category": "software",
+    "canonical_answer": "flashing as primary firmware overwrites the launcher and all other settings and apps installed on the device."
+  },
+  {
+    "id": "flashing_two_stages",
+    "category": "software",
+    "canonical_answer": "flashing happens in two stages, first the application processor on the first serial port, then the radio on the second serial port."
+  },
+  {
+    "id": "force_radio_bootloader",
+    "category": "hardware",
+    "canonical_answer": "press fn + orange triangle on the homescreen to force the radio into bootloader mode."
+  },
+  {
+    "id": "front_panel_fasteners",
+    "category": "hardware",
+    "canonical_answer": "front panel attached using m2x5mm bolts."
+  },
+  {
+    "id": "fs_download_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh fs download /int/example.txt downloaded_file.txt retrieves a file from the device to your computer."
+  },
+  {
+    "id": "fs_list_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh fs list /int lists contents of a directory, type can be dir for a directory and file for a file."
+  },
+  {
+    "id": "fs_mkdir_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh fs mkdir /int/example creates a directory called example in the root of the internal flash fat filesystem."
+  },
+  {
+    "id": "fs_rmdir_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh fs rmdir /int/example removes a directory called example from the root of the internal flash fat filesystem."
+  },
+  {
+    "id": "fs_stat_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh fs stat /int/icons/menu/wifi_0.png gives file size and timestamps for creation, modification and last access."
+  },
+  {
+    "id": "fs_stat_timestamp_note",
+    "category": "software",
+    "canonical_answer": "timestamps have a high chance of not being accurate, unavailable timestamps most likely show 1970-01-01."
+  },
+  {
+    "id": "fs_upload_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh fs upload /int/example.txt example.txt sends a file from your computer to the device."
+  },
+  {
+    "id": "full_flash_erases_fat",
+    "category": "software",
+    "canonical_answer": "full flash erases files on the fat partition of tanmatsu."
+  },
+  {
+    "id": "function_key_f1",
+    "category": "hardware",
+    "canonical_answer": "f1 is red and marked with a cross symbol."
+  },
+  {
+    "id": "function_key_f2",
+    "category": "hardware",
+    "canonical_answer": "f2 is orange and marked with a triangle symbol."
+  },
+  {
+    "id": "function_key_f3",
+    "category": "hardware",
+    "canonical_answer": "f3 is yellow and marked with a square symbol."
+  },
+  {
+    "id": "function_key_f4",
+    "category": "hardware",
+    "canonical_answer": "f4 is green and marked with a circle symbol."
+  },
+  {
+    "id": "function_key_f5",
+    "category": "hardware",
+    "canonical_answer": "f5 is blue and marked with a cloud symbol."
+  },
+  {
+    "id": "function_key_f6",
+    "category": "hardware",
+    "canonical_answer": "f6 is magenta and marked with a diamond symbol."
+  },
+  {
+    "id": "function_key_reuse",
+    "category": "software",
+    "canonical_answer": "applications reuse the colored keys for their own actions, for example an emoji picker on green and a special-character picker on blue."
+  },
+  {
+    "id": "function_keys",
+    "category": "hardware",
+    "canonical_answer": "the colored top row keys are navigation function keys bsp_input_navigation_key_f1 to f6, with meaning defined by the running application."
+  },
+  {
+    "id": "hardware_license",
+    "category": "open_source",
+    "canonical_answer": "the hardware design is open source under cern-ohl-p and editable in kicad."
+  },
+  {
+    "id": "headphone_jack",
+    "category": "hardware",
+    "canonical_answer": "device has 3.5 mm headphone jack."
+  },
+  {
+    "id": "hello_world_printf",
+    "category": "software",
+    "canonical_answer": "add printf(\"hello world!\\r\\n\") to app_main() to output hello world! into the monitor."
+  },
+  {
+    "id": "identification_add_on_board",
+    "category": "expansion",
+    "canonical_answer": "identification is an add-on board for tanmatsu."
+  },
+  {
+    "id": "identification_eeprom_address",
+    "category": "expansion",
+    "canonical_answer": "a small eeprom at address 0x50 should be included on boards to allow tanmatsu to identify which add-on board has been connected."
+  },
+  {
+    "id": "identification_eeprom_format",
+    "category": "software",
+    "canonical_answer": "the format for the eeprom content has yet to be determined and the launcher firmware has no support for identifying add-ons, likely based on badge.team sao binary_descriptor format."
+  },
+  {
+    "id": "idf_path_env_var",
+    "category": "software",
+    "canonical_answer": "idf_path sets the path at which the esp-idf sdk is located, set to $pwd/esp-idf-v5.5 in the env file."
+  },
+  {
+    "id": "idf_tools_path_env_var",
+    "category": "software",
+    "canonical_answer": "idf_tools_path sets the path to which esp-idf installs the toolchain files, set to $idf_path-tools in the env file."
+  },
+  {
+    "id": "in_circuit_programming",
+    "category": "software",
+    "canonical_answer": "the esp32-p4 application processor reprograms the coprocessor and the radio for initial hardware bringup and firmware updates."
+  },
+  {
+    "id": "install_as_main_firmware_warning",
+    "category": "software",
+    "canonical_answer": "installing as main firmware overwrites the launcher and all other already installed data on the device."
+  },
+  {
+    "id": "install_option_1",
+    "category": "software",
+    "canonical_answer": "option 1 overwrites the launcher by flashing the app as main firmware, removing the launcher and all other apps, and makes jtag debugging easier."
+  },
+  {
+    "id": "install_option_2",
+    "category": "software",
+    "canonical_answer": "option 2 installs the app binary to the appfs partition using badgelink, and the app appears in the apps menu of the launcher."
+  },
+  {
+    "id": "install_packages_command",
+    "category": "software",
+    "canonical_answer": "run sudo apt-get install git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0."
+  },
+  {
+    "id": "internal_addon_eeprom",
+    "category": "expansion",
+    "canonical_answer": "internal add-on eeprom is a peripheral at i2c address 0x50 and identifies the attached add-on board."
+  },
+  {
+    "id": "internal_addon_eeprom_availability",
+    "category": "expansion",
+    "canonical_answer": "internal add-on eeprom resides on the add-on board and is only available when an add-on is attached."
+  },
+  {
+    "id": "internal_connectors",
+    "category": "expansion",
+    "canonical_answer": "inside: ph-2.0 2-pin battery, picoblade 2-pin speaker for 8 ohm speaker, 22-pin mipi csi camera, ipex-1 lora antenna."
+  },
+  {
+    "id": "internal_expansion_port_access",
+    "category": "expansion",
+    "canonical_answer": "the internal expansion port is not exposed by default and a modified back cover is needed to make it accessible."
+  },
+  {
+    "id": "internal_expansion_port_name",
+    "category": "expansion",
+    "canonical_answer": "the port is also named the internal expansion port."
+  },
+  {
+    "id": "internal_i2c_bus",
+    "category": "hardware",
+    "canonical_answer": "i2c interface connects all peripherals on the main board to each other."
+  },
+  {
+    "id": "internal_i2c_controller",
+    "category": "hardware",
+    "canonical_answer": "esp32-p4 is the controller of the internal i2c bus and runs user application."
+  },
+  {
+    "id": "internal_i2c_esp32_c6",
+    "category": "radio",
+    "canonical_answer": "esp32-c6 radio i2c bus connection is not currently being used."
+  },
+  {
+    "id": "internal_i2c_pins",
+    "category": "hardware",
+    "canonical_answer": "internal i2c bus uses gpio 9 for sda and gpio 10 for scl."
+  },
+  {
+    "id": "jp1_jumper",
+    "category": "hardware",
+    "canonical_answer": "short jumper jp1 to connect pin 13 to the +3.3v rail, disabling the reset signal on the catt port."
+  },
+  {
+    "id": "jtag_adapter_features",
+    "category": "expansion",
+    "canonical_answer": "the sold jtag adapter includes a led and a qwiic port next to the standard 10-pin jtag connector."
+  },
+  {
+    "id": "jtag_adapter_pin5",
+    "category": "expansion",
+    "canonical_answer": "jtag adapter pin 5 is led."
+  },
+  {
+    "id": "jtag_add_on_board",
+    "category": "expansion",
+    "canonical_answer": "jtag is an add-on board for tanmatsu."
+  },
+  {
+    "id": "jtag_addon_board",
+    "category": "expansion",
+    "canonical_answer": "the jtag and qwiic add-on board plugs into the catt connector on the side of the tanmatsu."
+  },
+  {
+    "id": "jtag_addon_purpose",
+    "category": "expansion",
+    "canonical_answer": "the board provides a standard 10-pin jtag interface for debugging the esp32-p4 application processor, a qwiic connector for i2c devices, and a led for quick visual feedback."
+  },
+  {
+    "id": "jtag_addon_repository",
+    "category": "open_source",
+    "canonical_answer": "the repository is https://github.com/nicolai-electronics/tanmatsu-addon-catt-jtag."
+  },
+  {
+    "id": "jtag_detect_pullup",
+    "category": "expansion",
+    "canonical_answer": "detect pin has a pull-up resistor in place."
+  },
+  {
+    "id": "jtag_detect_switch",
+    "category": "expansion",
+    "canonical_answer": "pull detect low to switch jtag from usb serial/debug peripheral to catt port pins."
+  },
+  {
+    "id": "jtag_gpio_override",
+    "category": "software",
+    "canonical_answer": "software can overrule jtag interface pins by configuring them as gpio, this disconnects the debugger."
+  },
+  {
+    "id": "jtag_header_pinout",
+    "category": "expansion",
+    "canonical_answer": "the jtag header uses the standard 10-pin 1.27mm pitch cortex debug style pinout."
+  },
+  {
+    "id": "jtag_pin_1",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 1 is vtref."
+  },
+  {
+    "id": "jtag_pin_10",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 10 is reset."
+  },
+  {
+    "id": "jtag_pin_2",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 2 is mtms."
+  },
+  {
+    "id": "jtag_pin_3",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 3 is gnd."
+  },
+  {
+    "id": "jtag_pin_4",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 4 is mtck."
+  },
+  {
+    "id": "jtag_pin_5",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 5 is gnd."
+  },
+  {
+    "id": "jtag_pin_6",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 6 is mtdo."
+  },
+  {
+    "id": "jtag_pin_7",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 7 is unused."
+  },
+  {
+    "id": "jtag_pin_8",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 8 is mtdi."
+  },
+  {
+    "id": "jtag_pin_9",
+    "category": "expansion",
+    "canonical_answer": "jtag pin 9 is gnd detect."
+  },
+  {
+    "id": "jtag_usb_manual_set",
+    "category": "software",
+    "canonical_answer": "to use jtag via usb-c, set jtag source manually in software if pin 6 gpio34 is pulled low."
+  },
+  {
+    "id": "keyboard",
+    "category": "hardware",
+    "canonical_answer": "keyboard is full 69-key alphanumeric with colored 6 function keys, metal dome sheet, white led backlight."
+  },
+  {
+    "id": "keyboard_display_dependency",
+    "category": "software",
+    "canonical_answer": "whether a given character is displayed depends on the running application's font coverage."
+  },
+  {
+    "id": "keyboard_event_data",
+    "category": "software",
+    "canonical_answer": "each key event provides an ascii byte, a utf-8 string resolved for the active modifier layer, and a modifier bitmask."
+  },
+  {
+    "id": "keyboard_event_details",
+    "category": "software",
+    "canonical_answer": "keyboard event contains character as ascii char and utf-8 string incorporating shift and alt gr modifier state."
+  },
+  {
+    "id": "keyboard_event_path",
+    "category": "software",
+    "canonical_answer": "the esp32-p4 receives decoded key events through the badge bsp, badge_bsp_input.c."
+  },
+  {
+    "id": "keyboard_events",
+    "category": "software",
+    "canonical_answer": "keyboard buttons mapped to input_event_type_scancode, input_event_type_navigation and input_event_type_keyboard events by bsp."
+  },
+  {
+    "id": "keyboard_layout_base",
+    "category": "software",
+    "canonical_answer": "the keyboard layout is based on the us international with alt gr keyboard layout."
+  },
+  {
+    "id": "keyboard_matrix",
+    "category": "hardware",
+    "canonical_answer": "plus button and all keyboard keys are wired as diode matrix connected to coprocessor."
+  },
+  {
+    "id": "keyboard_scanner",
+    "category": "hardware",
+    "canonical_answer": "the keyboard matrix is scanned by the ch32v203 coprocessor."
+  },
+  {
+    "id": "keyboard_type",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has a built-in qwerty keyboard with letter, number and symbol keys, a row of colored function keys, and an altgr layer."
+  },
+  {
+    "id": "launcher_bin_address",
+    "category": "software",
+    "canonical_answer": "tanmatsu-launcher.bin is firmware at flash address 0x020000."
+  },
+  {
+    "id": "launcher_firmware",
+    "category": "software",
+    "canonical_answer": "the launcher firmware allows starting user made applications and downloading apps from a repository."
+  },
+  {
+    "id": "launcher_recovery",
+    "category": "software",
+    "canonical_answer": "the launcher can be restored using the recovery website https://recovery.tanmatsu.cloud."
+  },
+  {
+    "id": "launcher_release_package",
+    "category": "software",
+    "canonical_answer": "tanmatsu launcher release needs the tanmatsu.zip package from github.com/nicolai-electronics/tanmatsu-launcher/releases."
+  },
+  {
+    "id": "ldo4_gpios",
+    "category": "expansion",
+    "canonical_answer": "if built-in ldo number 4 of the esp32-p4 is enabled, gpios e3, e4, e5 and e6 are available at 3.3v via level shifter regardless of sd card 3.3 volt or 1.8 volt mode."
+  },
+  {
+    "id": "led_color_order",
+    "category": "hardware",
+    "canonical_answer": "color order is grb, sequence led0-g, led0-r, led0-b through led5-g, led5-r, led5-b."
+  },
+  {
+    "id": "led_control",
+    "category": "hardware",
+    "canonical_answer": "addressable leds are user controllable by writing coprocessor registers via internal i2c bus, default automatic control by coprocessor."
+  },
+  {
+    "id": "led_count",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has seven leds, six addressable rgb leds on left and right sides of the screen and one on the back next to usb-c."
+  },
+  {
+    "id": "led_order",
+    "category": "hardware",
+    "canonical_answer": "led0 power, led1 radio, led2 messages, led3 power button, led4 a, led5 b."
+  },
+  {
+    "id": "locfd_bin_address",
+    "category": "software",
+    "canonical_answer": "locfd.bin is fat filesystem at flash address 0xc20000."
+  },
+  {
+    "id": "lora_module",
+    "category": "radio",
+    "canonical_answer": "tanmatsu uses an ebyte e22-900m22s lora radio module for lora and g-fsk modulation in the 850~930 mhz band."
+  },
+  {
+    "id": "lora_modules",
+    "category": "radio",
+    "canonical_answer": "lora module is e22-900m22s for 868/915mhz band or e22-400m22s for 433mhz band, with ipex-1 antenna connector."
+  },
+  {
+    "id": "lora_preorder_variant",
+    "category": "radio",
+    "canonical_answer": "currently only e22-900m22s 868/915mhz with external antenna variant is available for pre-order."
+  },
+  {
+    "id": "lvgl_bsp_interface",
+    "category": "software",
+    "canonical_answer": "the lvgl bsp interface maps keyboard buttons and configures display and display rotation for the lvgl graphics stack."
+  },
+  {
+    "id": "lvgl_bsp_status",
+    "category": "software",
+    "canonical_answer": "the lvgl bsp interface component is in progress."
+  },
+  {
+    "id": "main_processor",
+    "category": "hardware",
+    "canonical_answer": "the esp32-p4 application processor runs applications on tanmatsu."
+  },
+  {
+    "id": "make_auto_build",
+    "category": "software",
+    "canonical_answer": "the flash and flashmonitor targets automatically call the build target."
+  },
+  {
+    "id": "make_build",
+    "category": "software",
+    "canonical_answer": "run make build to compile the app."
+  },
+  {
+    "id": "make_eim_sdk",
+    "category": "software",
+    "canonical_answer": "run make eim-sdk in tanmatsu-template to install esp-idf and toolchain using eim."
+  },
+  {
+    "id": "make_flash_command",
+    "category": "software",
+    "canonical_answer": "the flash make command flashes the build output to the device using esptool."
+  },
+  {
+    "id": "make_flashmonitor_command",
+    "category": "software",
+    "canonical_answer": "the flashmonitor make command does flash and monitor at once."
+  },
+  {
+    "id": "make_monitor_command",
+    "category": "software",
+    "canonical_answer": "the monitor make command opens the serial port monitoring tool included with esp-idf for viewing log output."
+  },
+  {
+    "id": "make_prepare",
+    "category": "software",
+    "canonical_answer": "run make prepare in tanmatsu-template to install esp-idf and toolchain into subfolders."
+  },
+  {
+    "id": "makefile_idf_search",
+    "category": "software",
+    "canonical_answer": "the makefile first looks for .idf_path and .idf_tools_path, then project subfolders esp-idf and esp-idf-tools, then ~/.espressif/<version>/esp-idf and ~/.espressif/tools."
+  },
+  {
+    "id": "management_coprocessor",
+    "category": "hardware",
+    "canonical_answer": "management coprocessor is wch ch32v203c8t6, cpu 32-bit risc-v single core up to 144 mhz, ram 20kb, flash 64 kb."
+  },
+  {
+    "id": "menuconfig_save",
+    "category": "software",
+    "canonical_answer": "press q to quit menuconfig, then press y to save."
+  },
+  {
+    "id": "meshtastic_ble_bug",
+    "category": "radio",
+    "canonical_answer": "ble does not work properly due to a bug in the meshtastic radio firmware on all esp32-c6 targets."
+  },
+  {
+    "id": "meshtastic_connection",
+    "category": "radio",
+    "canonical_answer": "you can connect to the radio using the official meshtastic frontend apps in the webbrowser and on your phone over usb and wifi without issues."
+  },
+  {
+    "id": "meshtastic_gui_install",
+    "category": "software",
+    "canonical_answer": "install the meshtastic gui with ./badgelink.sh appfs upload meshtastic \"meshtastic\" 0 meshtastic-gui.bin."
+  },
+  {
+    "id": "meshtastic_initial_setup",
+    "category": "software",
+    "canonical_answer": "after flashing the radio and restarting, the meshtastic initial setup menu appears."
+  },
+  {
+    "id": "meshtastic_stability",
+    "category": "software",
+    "canonical_answer": "meshtastic firmware for tanmatsu is in active development and not yet fully stable, with crashes mostly in the gui software."
+  },
+  {
+    "id": "message_led",
+    "category": "hardware",
+    "canonical_answer": "message led bottom left indicates unread message available, for example via wifi, ble, 802.15.4 mesh or lora."
+  },
+  {
+    "id": "micro_sd_slot",
+    "category": "expansion",
+    "canonical_answer": "micro sd card slot compatible with sdio 2 and sdio 3 cards at 3.3v and 1.8v."
+  },
+  {
+    "id": "minus_button",
+    "category": "hardware",
+    "canonical_answer": "minus button functions as bootloader trigger for esp32-p4 when pressed while powering on, otherwise unused, mapped to bsp_input_navigation_key_volume_down."
+  },
+  {
+    "id": "minus_button_gpio",
+    "category": "hardware",
+    "canonical_answer": "minus button is directly connected to gpio35 of the esp32-p4."
+  },
+  {
+    "id": "minus_button_recovery",
+    "category": "software",
+    "canonical_answer": "pressing the - button while powering on forces the esp32-p4 into bootloader mode."
+  },
+  {
+    "id": "mipi_dsi_component",
+    "category": "open_source",
+    "canonical_answer": "nicolai electronics developed esp-idf component mipi_dsi_abstraction for configuring mipi dsi peripheral in esp32-p4."
+  },
+  {
+    "id": "mipi_dsi_component_status",
+    "category": "software",
+    "canonical_answer": "the mipi dsi display component is published as esp32-component-mipi-dsi-abstraction."
+  },
+  {
+    "id": "mipi_dsi_devkit_support",
+    "category": "software",
+    "canonical_answer": "the mipi dsi component also supports the display included with the espressif esp32-p4 devkit."
+  },
+  {
+    "id": "mipi_dsi_display_controller",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has a mipi dsi display with a st7701 controller."
+  },
+  {
+    "id": "mmc_card_slot",
+    "category": "hardware",
+    "canonical_answer": "mmc card slot accepts micro sd cards including modern high speed sdio 3.0 cards."
+  },
+  {
+    "id": "nvs_delete_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh nvs delete test example deletes the entry example in namespace test."
+  },
+  {
+    "id": "nvs_list_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh nvs list lists all keys in use, optionally limited to a specific namespace."
+  },
+  {
+    "id": "nvs_partition",
+    "category": "software",
+    "canonical_answer": "nvs is a partition on the flash containing a key-value store for settings."
+  },
+  {
+    "id": "nvs_read_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh nvs read system timezone string reads an entry by specifying namespace, key and type."
+  },
+  {
+    "id": "nvs_write_command",
+    "category": "software",
+    "canonical_answer": "./badgelink.sh nvs write test example string \"hello world\" creates or overwrites an entry in namespace test with key example and type string."
+  },
+  {
+    "id": "ota_data_initial_bin_address",
+    "category": "software",
+    "canonical_answer": "ota_data_initial.bin is a/b firmware selection reset at flash address 0x01d000."
+  },
+  {
+    "id": "p4_reset_ignore",
+    "category": "expansion",
+    "canonical_answer": "p4 reset input can safely be ignored or connected to the 3.3v rail if not in use."
+  },
+  {
+    "id": "partition_table_bin_address",
+    "category": "software",
+    "canonical_answer": "partition-table.bin is partition table at flash address 0x008000."
+  },
+  {
+    "id": "personality_module_connector",
+    "category": "expansion",
+    "canonical_answer": "personality module connector is 36-pin 2.54 mm pinsocket with power rails 5v, vbatt, vsys, 3.3v, usb hub downstream, internal i2c, 14 gpio pins."
+  },
+  {
+    "id": "personality_module_optional_interfaces",
+    "category": "expansion",
+    "canonical_answer": "personality module has esp32-p4 usb phy 2 or 2 gpio, uart or 2 gpio, i2s or 4 gpio, i3c or 2 gpio."
+  },
+  {
+    "id": "physical_dimensions",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu size is 12 cm width, 13.5 cm length, 1.8 cm height including case."
+  },
+  {
+    "id": "pin_10_int_sda",
+    "category": "expansion",
+    "canonical_answer": "pin 10 is int_sda, gpio 9, internal i2c bus sda shared with other i2c devices, used for i2c devices and an eeprom for add-on identification."
+  },
+  {
+    "id": "pin_11_e0",
+    "category": "expansion",
+    "canonical_answer": "pin 11 is e0, gpio 36, gpio."
+  },
+  {
+    "id": "pin_12_e1",
+    "category": "expansion",
+    "canonical_answer": "pin 12 is e1, gpio 0, gpio."
+  },
+  {
+    "id": "pin_13_e2",
+    "category": "expansion",
+    "canonical_answer": "pin 13 is e2, gpio 6, gpio also connected to camera gpio 1 and shared with camera connector."
+  },
+  {
+    "id": "pin_14_e3",
+    "category": "expansion",
+    "canonical_answer": "pin 14 is e3, gpio 46, gpio, vsdc card ldo must be enabled to use this pin, connected via level shifter at 3.3v powered by vsdc card power domain."
+  },
+  {
+    "id": "pin_15_e4",
+    "category": "expansion",
+    "canonical_answer": "pin 15 is e4, gpio 47, gpio, vsdc card ldo must be enabled to use this pin, connected via level shifter at 3.3v powered by vsdc card power domain."
+  },
+  {
+    "id": "pin_16_e5",
+    "category": "expansion",
+    "canonical_answer": "pin 16 is e5, gpio 48, gpio, vsdc card ldo must be enabled to use this pin, connected via level shifter at 3.3v powered by vsdc card power domain."
+  },
+  {
+    "id": "pin_17_e6",
+    "category": "expansion",
+    "canonical_answer": "pin 17 is e6, gpio 45, gpio, vsdc card ldo must be enabled to use this pin, connected via level shifter at 3.3v powered by vsdc card power domain."
+  },
+  {
+    "id": "pin_18_e7",
+    "category": "expansion",
+    "canonical_answer": "pin 18 is e7, gpio 7, gpio in low power domain of p4 with 51k pull-up resistor, can be used as wakeup pin to wake up the esp32-p4 from deep sleep."
+  },
+  {
+    "id": "pin_19_e8",
+    "category": "expansion",
+    "canonical_answer": "pin 19 is e8, gpio 54, gpio."
+  },
+  {
+    "id": "pin_1_votg",
+    "category": "power",
+    "canonical_answer": "pin 1 is votg, output from booster dc/dc converter in the pmic, 5 volt when booster is enabled and +/- vsys when booster is disabled."
+  },
+  {
+    "id": "pin_20_e9",
+    "category": "expansion",
+    "canonical_answer": "pin 20 is e9, gpio 49, gpio."
+  },
+  {
+    "id": "pin_21_e10",
+    "category": "expansion",
+    "canonical_answer": "pin 21 is e10, gpio 53, gpio."
+  },
+  {
+    "id": "pin_22_ext_usb_p",
+    "category": "expansion",
+    "canonical_answer": "pin 22 is ext_usb_p, gpio 26, can be used as gpio or as usb fs phy dp, p4 usb phys can be swapped between usb serial/jtag and user controlled usb peripheral."
+  },
+  {
+    "id": "pin_23_e11",
+    "category": "expansion",
+    "canonical_answer": "pin 23 is e11, gpio 52, gpio."
+  },
+  {
+    "id": "pin_24_ext_usb_n",
+    "category": "expansion",
+    "canonical_answer": "pin 24 is ext_usb_n, gpio 27, can be used as gpio or as usb fs phy dn, p4 usb phys can be swapped between usb serial/jtag and user controlled usb peripheral."
+  },
+  {
+    "id": "pin_25_e12",
+    "category": "expansion",
+    "canonical_answer": "pin 25 is e12, gpio 51, gpio."
+  },
+  {
+    "id": "pin_26_p4_tx",
+    "category": "expansion",
+    "canonical_answer": "pin 26 is p4_tx, gpio 37, exposes boot console of p4 and can be used as gpio, must be low during boot."
+  },
+  {
+    "id": "pin_27_e13",
+    "category": "expansion",
+    "canonical_answer": "pin 27 is e13, gpio 50, gpio."
+  },
+  {
+    "id": "pin_28_p4_rx",
+    "category": "expansion",
+    "canonical_answer": "pin 28 is p4_rx, gpio 38, exposes boot console of p4 and can be used as gpio, must be high during boot."
+  },
+  {
+    "id": "pin_29_i2s_mclk",
+    "category": "hardware",
+    "canonical_answer": "pin 29 is i2s_mclk, gpio 30, digital audio bus master clock, reference clock for connected i2s devices."
+  },
+  {
+    "id": "pin_2_hub_usb1_p",
+    "category": "expansion",
+    "canonical_answer": "pin 2 is hub_usb1_p, port on usb hub for usb-c port dp, can expose an usb device on the add-on to the pc plugged into the usb-c port."
+  },
+  {
+    "id": "pin_30_i2s_lrck",
+    "category": "hardware",
+    "canonical_answer": "pin 30 is i2s_lrck, gpio 31, digital audio bus word clock, word clock left-right selection for connected i2s devices."
+  },
+  {
+    "id": "pin_31_i2s_data",
+    "category": "hardware",
+    "canonical_answer": "pin 31 is i2s_data, gpio 28, digital audio bus data output from mainboard for connected i2s dacs."
+  },
+  {
+    "id": "pin_32_i2s_sclk",
+    "category": "hardware",
+    "canonical_answer": "pin 32 is i2s_sclk, gpio 29, digital audio bus sample clock for connected i2s devices."
+  },
+  {
+    "id": "pin_33_3_3v",
+    "category": "power",
+    "canonical_answer": "pin 33 is +3.3v, main logic supply rail 3.3v."
+  },
+  {
+    "id": "pin_34_i3c_sda",
+    "category": "expansion",
+    "canonical_answer": "pin 34 is i3c_sda, gpio 33, i3c bus sda shared with qwiic connector, can also be used as i2c bus."
+  },
+  {
+    "id": "pin_35_gnd",
+    "category": "power",
+    "canonical_answer": "pin 35 is gnd, voltage reference ground."
+  },
+  {
+    "id": "pin_36_i3c_scl",
+    "category": "expansion",
+    "canonical_answer": "pin 36 is i3c_scl, gpio 32, i3c bus scl shared with qwiic connector, can also be used as i2c bus."
+  },
+  {
+    "id": "pin_3_vbatt",
+    "category": "power",
+    "canonical_answer": "pin 3 is vbatt, battery voltage 3.0 - 4.2v, directly connected to battery connector and always on even when the device is turned off."
+  },
+  {
+    "id": "pin_4_hub_usb1_n",
+    "category": "expansion",
+    "canonical_answer": "pin 4 is hub_usb1_n, port on usb hub for usb-c port dn, can expose an usb device on the add-on to the pc plugged into the usb-c port."
+  },
+  {
+    "id": "pin_5_vsys",
+    "category": "power",
+    "canonical_answer": "pin 5 is vsys, system voltage 3.0 - 5.0v, switched power rail powered by battery or usb-c port, off when device is turned off."
+  },
+  {
+    "id": "pin_6_gnd",
+    "category": "power",
+    "canonical_answer": "pin 6 is gnd, voltage reference ground."
+  },
+  {
+    "id": "pin_7_gnd",
+    "category": "power",
+    "canonical_answer": "pin 7 is gnd, voltage reference ground."
+  },
+  {
+    "id": "pin_8_3_3v",
+    "category": "power",
+    "canonical_answer": "pin 8 is +3.3v, main logic supply rail 3.3v."
+  },
+  {
+    "id": "pin_9_int_scl",
+    "category": "expansion",
+    "canonical_answer": "pin 9 is int_scl, gpio 10, internal i2c bus scl shared with other i2c devices, used for i2c devices and an eeprom for add-on identification."
+  },
+  {
+    "id": "plus_button",
+    "category": "hardware",
+    "canonical_answer": "plus button currently unused, mapped to bsp_input_navigation_key_volume_up navigation event."
+  },
+  {
+    "id": "plus_minus_buttons",
+    "category": "hardware",
+    "canonical_answer": "the + and - buttons have software defined functions, for example changing audio volume."
+  },
+  {
+    "id": "pmic",
+    "category": "power",
+    "canonical_answer": "pmic is texas instruments bq25895rtw for battery charging, monitoring, and dc/dc boost converter for 5 volt rail."
+  },
+  {
+    "id": "pmic_led_off",
+    "category": "power",
+    "canonical_answer": "the pmic led is off when the battery is not being charged."
+  },
+  {
+    "id": "pmic_led_rapid_blinking",
+    "category": "power",
+    "canonical_answer": "the pmic led blinks rapidly when trying to charge but no battery is connected."
+  },
+  {
+    "id": "pmic_led_slow_blinking",
+    "category": "power",
+    "canonical_answer": "the pmic led blinks slowly when a pmic fault has occurred."
+  },
+  {
+    "id": "pmic_model",
+    "category": "power",
+    "canonical_answer": "tanmatsu uses a bq25895 pmic from texas instruments to manage battery charging."
+  },
+  {
+    "id": "pmod_pin10",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 10 is \"4\": d3."
+  },
+  {
+    "id": "pmod_pin13",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 13 is +3.3v."
+  },
+  {
+    "id": "pmod_pin3",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 3 is \"7\": d4."
+  },
+  {
+    "id": "pmod_pin4",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 4 is \"1\": d0."
+  },
+  {
+    "id": "pmod_pin5",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 5 is \"8\": d5."
+  },
+  {
+    "id": "pmod_pin6",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 6 is \"2\": d1."
+  },
+  {
+    "id": "pmod_pin7",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 7 is \"9\": d6."
+  },
+  {
+    "id": "pmod_pin8",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 8 is \"3\": d5."
+  },
+  {
+    "id": "pmod_pin9",
+    "category": "expansion",
+    "canonical_answer": "pmod pin 9 is \"10\": d7."
+  },
+  {
+    "id": "power_button",
+    "category": "hardware",
+    "canonical_answer": "power button top: hold for two seconds to power on or off, connected directly to pmic power management chip."
+  },
+  {
+    "id": "power_button_event",
+    "category": "software",
+    "canonical_answer": "bsp presents power button state as bsp_input_action_type_power_button action event."
+  },
+  {
+    "id": "power_button_off",
+    "category": "hardware",
+    "canonical_answer": "holding the power button for half a second turns off the device."
+  },
+  {
+    "id": "power_button_on",
+    "category": "hardware",
+    "canonical_answer": "pressing the power button for 2.5 seconds powers on the device."
+  },
+  {
+    "id": "power_button_sleep",
+    "category": "power",
+    "canonical_answer": "pressing the power button for less than half a second enters deep sleep mode."
+  },
+  {
+    "id": "power_led_green",
+    "category": "power",
+    "canonical_answer": "the power led is green when the device is running on battery."
+  },
+  {
+    "id": "power_led_magenta",
+    "category": "power",
+    "canonical_answer": "the power led is magenta when the battery has not been detected."
+  },
+  {
+    "id": "power_led_red_blinking",
+    "category": "power",
+    "canonical_answer": "the power led blinks red if a fault has occurred and charging is stopped."
+  },
+  {
+    "id": "power_led_states",
+    "category": "hardware",
+    "canonical_answer": "power led top left: blue battery power, orange charging via usb-c, green fully charged, red powered via usb no battery."
+  },
+  {
+    "id": "power_led_yellow",
+    "category": "power",
+    "canonical_answer": "the power led is yellow when charging."
+  },
+  {
+    "id": "power_management_i2c_bus",
+    "category": "power",
+    "canonical_answer": "power management i2c bus allows the ch32v203 coprocessor to configure the bq25895."
+  },
+  {
+    "id": "project_folder_path",
+    "category": "software",
+    "canonical_answer": "create a new project folder with no spaces in any part of the path."
+  },
+  {
+    "id": "psram_clock_speed",
+    "category": "hardware",
+    "canonical_answer": "set psram clock speed to the 200mhz clock speed option."
+  },
+  {
+    "id": "psram_enable_steps",
+    "category": "hardware",
+    "canonical_answer": "select make experimental features visible, then component config, esp psram, support for external psram, then psram config."
+  },
+  {
+    "id": "psram_experimental_required",
+    "category": "hardware",
+    "canonical_answer": "for esp32-p4 projects enabling the experimental high speed psram feature is a must, otherwise the app will not have enough memory for the framebuffer."
+  },
+  {
+    "id": "psram_framebuffer_error",
+    "category": "hardware",
+    "canonical_answer": "without psram the app crashes with esp_lcd_new_panel_dpi: no memory for frame buffer and st7701_mipi: create mipi dpi panel failed."
+  },
+  {
+    "id": "push_buttons",
+    "category": "hardware",
+    "canonical_answer": "three push buttons power, up and down. holding down when applying power puts esp32-p4 into usb download mode."
+  },
+  {
+    "id": "qwiic_connector",
+    "category": "expansion",
+    "canonical_answer": "tanmatsu has a qwiic style jst sh connector connected to the i3c peripheral of the esp32-p4 for i2c and i3c."
+  },
+  {
+    "id": "qwiic_gpio",
+    "category": "expansion",
+    "canonical_answer": "the qwiic port uses two separate gpio pins for the two data lines."
+  },
+  {
+    "id": "qwiic_interface",
+    "category": "hardware",
+    "canonical_answer": "i2c/i3c interface connects to the qwiic port."
+  },
+  {
+    "id": "qwiic_modes",
+    "category": "expansion",
+    "canonical_answer": "qwiic allows i2c controller and peripheral modes and i3c controller mode."
+  },
+  {
+    "id": "qwiic_no_other_devices",
+    "category": "expansion",
+    "canonical_answer": "no other devices are attached to qwiic pins, allowing the pins to be used for any purpose."
+  },
+  {
+    "id": "qwiic_peripherals",
+    "category": "expansion",
+    "canonical_answer": "the esp32-p4 can expose i2c, i3c controller only, and uart on the qwiic pins."
+  },
+  {
+    "id": "qwiic_pins",
+    "category": "expansion",
+    "canonical_answer": "qwiic connector is connected to gpio 33 for sda and gpio 32 for scl."
+  },
+  {
+    "id": "qwiic_stemma_connector",
+    "category": "expansion",
+    "canonical_answer": "qwiic and stemma qt compatible connector connects external i2c or i3c accessories from adafruit and sparkfun."
+  },
+  {
+    "id": "radio_auto_power_off",
+    "category": "radio",
+    "canonical_answer": "if the launcher is unable to communicate with the radio via esp-hosted it automatically powers off the radio."
+  },
+  {
+    "id": "radio_bootloader_key",
+    "category": "hardware",
+    "canonical_answer": "fn + orange triangle puts the radio in bootloader, led blue."
+  },
+  {
+    "id": "radio_chip",
+    "category": "hardware",
+    "canonical_answer": "the radio is the esp32-c6."
+  },
+  {
+    "id": "radio_led_blue",
+    "category": "hardware",
+    "canonical_answer": "if the radio led is blue the radio is in bootloader mode."
+  },
+  {
+    "id": "radio_led_green",
+    "category": "hardware",
+    "canonical_answer": "if the radio led is green the radio is powered on and working."
+  },
+  {
+    "id": "radio_led_location",
+    "category": "hardware",
+    "canonical_answer": "the radio led is the middle led on the left side of the front of tanmatsu."
+  },
+  {
+    "id": "radio_led_off",
+    "category": "hardware",
+    "canonical_answer": "if the radio led is off then the radio is powered off."
+  },
+  {
+    "id": "radio_led_states",
+    "category": "hardware",
+    "canonical_answer": "radio led middle left: off disabled, green enabled running normally, blue bootloader mode for flashing firmware."
+  },
+  {
+    "id": "radio_module",
+    "category": "radio",
+    "canonical_answer": "esp32-c6 module provides wifi, ble, and ieee802.15.4 mesh connectivity and controls lora radio via spi."
+  },
+  {
+    "id": "radio_off_key",
+    "category": "hardware",
+    "canonical_answer": "fn + red x turns the radio off, led off."
+  },
+  {
+    "id": "radio_on_key",
+    "category": "hardware",
+    "canonical_answer": "fn + yellow square turns the radio on, led green."
+  },
+  {
+    "id": "radio_planned_support",
+    "category": "software",
+    "canonical_answer": "adding 802.15.4 mesh and lora support to sdio interface exposed by esp-hosted-mcu firmware is planned."
+  },
+  {
+    "id": "recovery_website",
+    "category": "software",
+    "canonical_answer": "restore the launcher firmware using the recovery website at https://recovery.tanmatsu.cloud."
+  },
+  {
+    "id": "remapped_gpios",
+    "category": "expansion",
+    "canonical_answer": "pins ext_usb_p, ext_usb_n, p4_tx and p4_rx can be used if remapped to gpio, with possible activity during startup or while the launcher is running."
+  },
+  {
+    "id": "rtc_fast_memory_reserve",
+    "category": "hardware",
+    "canonical_answer": "select reserve rtc fast memory for custom purposes under bootloader config and set size in bytes for custom purposes to 0x100."
+  },
+  {
+    "id": "rtc_retained_memory_requirement",
+    "category": "hardware",
+    "canonical_answer": "badge-bsp requires that the rtc retained memory has a user section, which is not enabled by default."
+  },
+  {
+    "id": "rvswd_ch32v203",
+    "category": "software",
+    "canonical_answer": "rvswd for ch32v203 is published as esp32-component-rvswd."
+  },
+  {
+    "id": "rvswd_component",
+    "category": "open_source",
+    "canonical_answer": "nicolai electronics developed esp-idf component rvswd capable of reprogramming ch32v20x and ch32v30x from esp32-p4."
+  },
+  {
+    "id": "sao_pinout",
+    "category": "expansion",
+    "canonical_answer": "sao pins 1 to 6 match catt: +3.3v out, gnd, i2c sda, i2c scl, io 1, io 2."
+  },
+  {
+    "id": "scd4x_i2c_address",
+    "category": "hardware",
+    "canonical_answer": "scd4x co2 sensor is a peripheral at i2c address 0x62 and is an optional carbon dioxide sensor on the sensor header."
+  },
+  {
+    "id": "scd4x_sensor_header",
+    "category": "expansion",
+    "canonical_answer": "scd4x co2 sensor can be attached to the sensor header which can be soldered in by the user."
+  },
+  {
+    "id": "sd_card_slot",
+    "category": "expansion",
+    "canonical_answer": "the sd card slot expands storage using a fat32 formatted micro sd card."
+  },
+  {
+    "id": "sd_card_socket",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu has a micro sd card socket supporting sd cards at 3.3v and 1.8v voltage levels."
+  },
+  {
+    "id": "sdio_interfaces",
+    "category": "hardware",
+    "canonical_answer": "sdio interfaces connect to the mmc card reader and the esp32-c6 radio module."
+  },
+  {
+    "id": "secure_boot_disabled",
+    "category": "hardware",
+    "canonical_answer": "secure boot is permanently disabled on tanmatsu to prevent accidental bricking."
+  },
+  {
+    "id": "secure_boot_unused_section",
+    "category": "hardware",
+    "canonical_answer": "unused section at start of flash is used when secure boot is enabled."
+  },
+  {
+    "id": "sensor_connector",
+    "category": "hardware",
+    "canonical_answer": "sensor connector can connect an optional sensor module."
+  },
+  {
+    "id": "sensors",
+    "category": "hardware",
+    "canonical_answer": "bosch bmi270 imu accelerometer and gyroscope, header for optional scd40 or scd41 co2 temperature humidity sensor not populated."
+  },
+  {
+    "id": "serial_port_order",
+    "category": "hardware",
+    "canonical_answer": "the first serial port is the esp32-p4 application processor and the second serial port is the esp32-c6 radio."
+  },
+  {
+    "id": "set_target_esp32p4",
+    "category": "hardware",
+    "canonical_answer": "run idf.py set-target esp32p4 to target the esp32-p4."
+  },
+  {
+    "id": "shared_function_pins",
+    "category": "expansion",
+    "canonical_answer": "pins e2, i2s_mclk, i2s_lrck, i2s_data, i2s_sclk, i3c_sda and i3c_scl share functions with other peripherals and should be used with caution."
+  },
+  {
+    "id": "shared_pins_warning",
+    "category": "expansion",
+    "canonical_answer": "using shared pins for other purposes will render on-board audio, the qwiic port or the camera port unusable when the add-on board is plugged in."
+  },
+  {
+    "id": "sleep_mode_shutdown",
+    "category": "power",
+    "canonical_answer": "the sleep mode turns off the radio, display and keyboard backlight before deep sleep."
+  },
+  {
+    "id": "sma_antenna_connector",
+    "category": "radio",
+    "canonical_answer": "optional sma antenna connector for lora antenna."
+  },
+  {
+    "id": "soc_specs",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu uses an esp32-p4 dual-core 360mhz risc-v microcontroller with 32mb of built-in psram."
+  },
+  {
+    "id": "software_license",
+    "category": "open_source",
+    "canonical_answer": "the board support package and launcher firmware are open source under mit license."
+  },
+  {
+    "id": "speaker_amplifier",
+    "category": "hardware",
+    "canonical_answer": "speaker amplifier is fm8002a mono, switched by coprocessor, connected to built-in 8 ohm speaker."
+  },
+  {
+    "id": "standby_power_rail",
+    "category": "power",
+    "canonical_answer": "small ldo provides 2.5v to vbatt rail of ch32v203 even when off, allows rtc to keep time, battery theoretically over 10 years if never turned on ignoring self-discharge."
+  },
+  {
+    "id": "supported_device_targets",
+    "category": "software",
+    "canonical_answer": "supported device targets include mch2022, kami, esp32-p4-function-ev-board and hackaday2025."
+  },
+  {
+    "id": "supported_devices",
+    "category": "hardware",
+    "canonical_answer": "currently only tanmatsu and the mch2022 badge by badge.team are supported."
+  },
+  {
+    "id": "tanmatsu_chips",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu uses two esp32 chips, one as application processor and one as radio."
+  },
+  {
+    "id": "tanmatsu_color_formats",
+    "category": "hardware",
+    "canonical_answer": "for tanmatsu 888rgb and 565rgb are both valid options which will be honoured, but for other targets this does not have to be the case."
+  },
+  {
+    "id": "template_app_firmware",
+    "category": "software",
+    "canonical_answer": "template app is a full esp32 firmware binary and can run without tanmatsu infrastructure such as the launcher."
+  },
+  {
+    "id": "top_side_connectors",
+    "category": "hardware",
+    "canonical_answer": "the top side features the usb-c port and the lora antenna sma connector."
+  },
+  {
+    "id": "ubuntu_version",
+    "category": "software",
+    "canonical_answer": "download ubuntu 24.04.1 lts from the microsoft store."
+  },
+  {
+    "id": "unlimited_gpios",
+    "category": "expansion",
+    "canonical_answer": "gpios e0, e1, e7, e8, e9, e10, e11, e12 and e13 can be used without limitations."
+  },
+  {
+    "id": "usb_a_enable",
+    "category": "hardware",
+    "canonical_answer": "usb-a port can be enabled/disabled via coprocessor register on internal i2c bus, enable signal shared with esp32-c6 boot mode control pin."
+  },
+  {
+    "id": "usb_a_host_port",
+    "category": "hardware",
+    "canonical_answer": "usb-a host port connects usb device, 5 volt power output limited to 1a and protected against short circuits."
+  },
+  {
+    "id": "usb_a_port",
+    "category": "expansion",
+    "canonical_answer": "usb-a host port is 480 mbit superspeed usb 2.0, provides 1a current with automatic current limiting."
+  },
+  {
+    "id": "usb_bootloader_mode",
+    "category": "software",
+    "canonical_answer": "hold third (-) button while powering on to force esp32-p4 into bootloader mode, screen stays black."
+  },
+  {
+    "id": "usb_c_device_port",
+    "category": "hardware",
+    "canonical_answer": "usb-c device port charges battery, programs and debugs esp32-p4 and esp32-c6, and installs apps and browses files."
+  },
+  {
+    "id": "usb_c_port",
+    "category": "expansion",
+    "canonical_answer": "usb-c device port connects to usb hub, gives esp32-p4 usb phy 1, esp32-c6 usb-serial/jtag, and personality module usb device access."
+  },
+  {
+    "id": "usb_debug_output",
+    "category": "software",
+    "canonical_answer": "connecting to the serial interface shows the debug output of the currently running firmware."
+  },
+  {
+    "id": "usb_device_mode_default",
+    "category": "hardware",
+    "canonical_answer": "by default the usb interface is set to debugging mode, not usb device mode."
+  },
+  {
+    "id": "usb_device_mode_icon",
+    "category": "hardware",
+    "canonical_answer": "the top right icon changes from the bug to an usb icon when usb device mode is switched."
+  },
+  {
+    "id": "usb_device_mode_switch_key",
+    "category": "hardware",
+    "canonical_answer": "press the purple diamond key, second button from the top right of the keyboard, to switch to usb device mode."
+  },
+  {
+    "id": "usb_hub_interfaces",
+    "category": "hardware",
+    "canonical_answer": "usb hub splits port into esp32-p4 fs 12mbit usb port 1, esp32-c6 usb serial/jtag port, and internal expansion header."
+  },
+  {
+    "id": "usb_interfaces",
+    "category": "hardware",
+    "canonical_answer": "usb device via hub to usb-c port, usb host to usb-a port and internal expansion header."
+  },
+  {
+    "id": "usb_p4_default",
+    "category": "software",
+    "canonical_answer": "by default esp32-p4 exposes usb serial/jtag debugging peripheral via usb-c, allowing flashing even with no valid firmware."
+  },
+  {
+    "id": "usb_serial_jtag",
+    "category": "software",
+    "canonical_answer": "a tanmatsu connected via usb-c shows up as one or two usb-serial/jtag peripherals."
+  },
+  {
+    "id": "web_recovery_site",
+    "category": "software",
+    "canonical_answer": "the web recovery website is recovery.tanmatsu.cloud/ and requires a chromium based browser such as chrome, edge, opera."
+  },
+  {
+    "id": "weight",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu weight is 215 g including case and battery."
+  },
+  {
+    "id": "wifi_radio_module",
+    "category": "hardware",
+    "canonical_answer": "tanmatsu includes an esp32-c6 radio module for wifi, bluetooth low energy, and ieee 802.15.4 mesh networking."
+  },
+  {
+    "id": "windows_serial_port",
+    "category": "software",
+    "canonical_answer": "on windows the serial port is a com port such as com5, found using the windows device manager."
+  },
+  {
+    "id": "windows_wsl_recommendation",
+    "category": "software",
+    "canonical_answer": "on windows use wsl windows subsystem for linux to create a virtual linux environment."
+  }
+]

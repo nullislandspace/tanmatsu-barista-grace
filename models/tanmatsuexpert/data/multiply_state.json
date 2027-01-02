@@ -1,0 +1,3418 @@
+{
+  "a_led_state": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "add_on_boards": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "addon_detection_eeprom": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "addon_eeprom_address_lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "addon_eeprom_i2c_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "addon_eeprom_storage": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "addon_types": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "addressable_leds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "altgr_authoritative_layout": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "altgr_combining_diacritics": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "altgr_layer": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "app_entry_point": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_add_file_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_app_changes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_bootloader_support": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_bootloader_symlinks": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_component_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_delete_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_dependency_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_download_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_esp_idf_version": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_filesystem": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_generate_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_launcher": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_list_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_maintainer": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_name_max": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_name_unique": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_origin": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_partition_example": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_partition_size_bytes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_partition_type": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_purpose": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_size": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_slug": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_start_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_title": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_title_max": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_title_optional": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_tools_location": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_unsupported_variants": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_upload_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_usage_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_usage_example": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_version": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_version_optional": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "appfs_version_range": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "application_bin_path": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "application_processor": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "audio_codec": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "audio_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "audio_output": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "back_cover_fasteners": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "back_expansion_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "back_led_states": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "backlight_drivers": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badge_bsp_dependency": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_appfs_install": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_file_management": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_install": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_install_linux_mac": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_install_windows": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_linux_usb_permissions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_mode": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_mode_button": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_mode_icon": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_partitions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_protocol": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_python_requirement": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_run_linux_mac": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_run_windows": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_tools_download": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "badgelink_usb": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_capacity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_charge_control": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_charging_warning": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_current_limit": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_danger_threshold": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_dimensions_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_protection_circuit": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_undervoltage_disconnect": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "battery_voltage_limits": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bin_files_purpose": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bmi270_component_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bmi270_i2c_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bmi270_imu": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bolt_head": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bootloader_bin_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bootloader_flash": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bootloader_offset_fixed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bootloop_recovery": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bq25895_i2c_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bsp": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bsp_component_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bsp_display_color_format": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bsp_header": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bsp_initialize_call": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bsp_target_selection": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "build_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "build_device_argument": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "build_output_folders": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "button_count": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "c_led_state": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "camera_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "camera_enable_shared": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "camera_support": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_design_files_location": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_design_format": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_designer": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_filament": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_freecad_recreator": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_license": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_print_files_location": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_printer": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_rev1_rev2_audio_jack": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "case_rev1_rev2_variants": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_3v3_current_advice": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_3v3_current_limit": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_compatibility": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_eeprom_detection": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_gpio_count": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_i2c_startup_activity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_jtag_use": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin10": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin11": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin12": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin13": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin14": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin3": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin7": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin9": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_10": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_11": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_12": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_13": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_14": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_3": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_7": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pin_9": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_pins": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_port_name": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_sao_adapter_assembly_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_sao_adapter_orientation": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_sao_adapter_purpose": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "catt_startup_i2c_pins": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ch32v203_i2c_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ch32v203_power_bus_controller": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "charging_powered_off": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "charging_usb_c": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "clone_repository_url": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "community_protective_cover": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "coprocessor_component_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "coprocessor_driver": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "coprocessor_firmware_license": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "create_project_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "default_device": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "default_radio_firmware": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "default_target": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "device_argument_default": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_16m_colors": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_backlight_control": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_camera_interfaces": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_controller_interface": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_model": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_resolution": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "display_specs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "elf_files_purpose": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "env_file_activation": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "es8156_audio_dac": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "es8156_component_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "es8156_i2c_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp32_c6_radio": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp32_c6_wifi_ble_mesh": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp32_p4_application_processor": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_hosted_mcu_firmware": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_export_setup": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_install_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_installation_method": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_option1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_option2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_requirements": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esp_idf_version_5_5_2_clone": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esptool2_esp32_c6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esptool_erase_radio": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esptool_firmware_only_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esptool_full_flash_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "esptool_write_radio": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_monitor": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fat_mount_paths": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_app_filesystem_region": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_bootloader_region": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_chip_size": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_fat_filesystem_region": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_firmware_partition_a": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_firmware_partition_b": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_nvs_region": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_ota_data_region": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_partition_table_region": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_storage": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_unused_middle": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_unused_start": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flash_warning": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "flashing_two_stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "force_radio_bootloader": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "front_panel_fasteners": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_download_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_list_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_mkdir_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_rmdir_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_stat_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_stat_timestamp_note": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fs_upload_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "full_flash_erases_fat": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_f1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_f2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_f3": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_f4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_f5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_f6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_key_reuse": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "function_keys": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "hardware_license": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "headphone_jack": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "hello_world_printf": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "identification_add_on_board": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "identification_eeprom_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "identification_eeprom_format": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "idf_path_env_var": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "idf_tools_path_env_var": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "in_circuit_programming": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "install_as_main_firmware_warning": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "install_option_1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "install_option_2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "install_packages_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_addon_eeprom": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_addon_eeprom_availability": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_connectors": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_expansion_port_access": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_expansion_port_name": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_i2c_bus": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_i2c_controller": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_i2c_esp32_c6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "internal_i2c_pins": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jp1_jumper": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_adapter_features": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_adapter_pin5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_add_on_board": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_addon_board": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_addon_purpose": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_addon_repository": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_detect_pullup": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_detect_switch": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_gpio_override": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_header_pinout": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_10": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_3": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_7": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_pin_9": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "jtag_usb_manual_set": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_display_dependency": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_event_data": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_event_details": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_event_path": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_events": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_layout_base": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_matrix": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_scanner": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "keyboard_type": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "launcher_bin_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "launcher_firmware": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "launcher_recovery": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "launcher_release_package": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ldo4_gpios": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "led_color_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "led_control": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "led_count": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "led_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "locfd_bin_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lora_module": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lora_modules": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lora_preorder_variant": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lvgl_bsp_interface": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "lvgl_bsp_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "main_processor": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_auto_build": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_build": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_eim_sdk": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_flash_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_flashmonitor_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_monitor_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "make_prepare": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "makefile_idf_search": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "management_coprocessor": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "menuconfig_save": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "meshtastic_ble_bug": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "meshtastic_connection": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "meshtastic_gui_install": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "meshtastic_initial_setup": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "meshtastic_stability": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "message_led": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "micro_sd_slot": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minus_button": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minus_button_gpio": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "minus_button_recovery": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mipi_dsi_component": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mipi_dsi_component_status": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mipi_dsi_devkit_support": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mipi_dsi_display_controller": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mmc_card_slot": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "nvs_delete_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "nvs_list_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "nvs_partition": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "nvs_read_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "nvs_write_command": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ota_data_initial_bin_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "p4_reset_ignore": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "partition_table_bin_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "personality_module_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "personality_module_optional_interfaces": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "physical_dimensions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_10_int_sda": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_11_e0": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_12_e1": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_13_e2": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_14_e3": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_15_e4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_16_e5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_17_e6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_18_e7": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_19_e8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_1_votg": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_20_e9": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_21_e10": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_22_ext_usb_p": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_23_e11": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_24_ext_usb_n": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_25_e12": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_26_p4_tx": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_27_e13": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_28_p4_rx": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_29_i2s_mclk": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_2_hub_usb1_p": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_30_i2s_lrck": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_31_i2s_data": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_32_i2s_sclk": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_33_3_3v": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_34_i3c_sda": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_35_gnd": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_36_i3c_scl": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_3_vbatt": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_4_hub_usb1_n": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_5_vsys": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_6_gnd": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_7_gnd": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_8_3_3v": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pin_9_int_scl": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "plus_button": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "plus_minus_buttons": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmic": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmic_led_off": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmic_led_rapid_blinking": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmic_led_slow_blinking": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmic_model": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin10": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin13": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin3": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin5": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin6": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin7": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pmod_pin9": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_button": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_button_event": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_button_off": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_button_on": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_button_sleep": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_led_green": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_led_magenta": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_led_red_blinking": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_led_states": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_led_yellow": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "power_management_i2c_bus": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "project_folder_path": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "psram_clock_speed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "psram_enable_steps": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "psram_experimental_required": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "psram_framebuffer_error": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "push_buttons": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_gpio": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_interface": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_modes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_no_other_devices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_peripherals": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_pins": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwiic_stemma_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_auto_power_off": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_bootloader_key": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_chip": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_led_blue": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_led_green": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_led_location": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_led_off": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_led_states": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_module": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_off_key": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_on_key": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "radio_planned_support": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "recovery_website": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "remapped_gpios": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rtc_fast_memory_reserve": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rtc_retained_memory_requirement": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rvswd_ch32v203": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rvswd_component": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sao_pinout": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scd4x_i2c_address": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scd4x_sensor_header": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sd_card_slot": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sd_card_socket": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sdio_interfaces": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "secure_boot_disabled": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "secure_boot_unused_section": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sensor_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sensors": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "serial_port_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "set_target_esp32p4": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "shared_function_pins": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "shared_pins_warning": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sleep_mode_shutdown": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sma_antenna_connector": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "soc_specs": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "software_license": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "speaker_amplifier": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "standby_power_rail": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "supported_device_targets": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "supported_devices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tanmatsu_chips": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tanmatsu_color_formats": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "template_app_firmware": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "top_side_connectors": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ubuntu_version": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "unlimited_gpios": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_a_enable": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_a_host_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_a_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_bootloader_mode": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_c_device_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_c_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_debug_output": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_device_mode_default": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_device_mode_icon": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_device_mode_switch_key": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_hub_interfaces": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_interfaces": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_p4_default": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "usb_serial_jtag": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "web_recovery_site": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "weight": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "wifi_radio_module": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "windows_serial_port": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "windows_wsl_recommendation": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

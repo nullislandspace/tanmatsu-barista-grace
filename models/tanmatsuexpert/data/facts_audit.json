@@ -1,0 +1,12 @@
+{
+  "facts": 488,
+  "by_category": {
+    "hardware": 132,
+    "radio": 12,
+    "expansion": 127,
+    "power": 39,
+    "software": 164,
+    "open_source": 14
+  },
+  "warnings": []
+}

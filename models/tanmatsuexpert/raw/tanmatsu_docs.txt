@@ -1,0 +1,1856 @@
+===== FILE: add-on/identification/index.md =====
+# Add-on identification
+
+Tanmatsu supports two types of add-on boards: boards connected to the [external 'CATT' add-on port](hardware/connectors/external-add-on-port/) and boards connected to the [internal add-on port](/hardware/connectors/internal-add-on-port/).
+
+Both types of add-on boards can be automatically detected through the inclusion of a small `24C02` EEPROM.
+
+Such an EEPROM stores 256 bytes of information, which Tanmatsu can use to identify the type of add-on board installed.
+
+The three address lines (`A0`, `A1` and `A2`) of the EEPROM chip are pulled down to ground. This sets the address of the EEPROM chip on the I2C bus to `0x50`.
+
+## Reference schematic for CATT add-on boards
+
+![Schematic for CATT add-on board](catt_schematic.png)
+
+## Reference schematic for internal add-on boards
+
+![Schematic for internal add-on board](internal_schematic.png)
+
+===== FILE: add-on/index.md =====
+# Add-on boards
+
+```{toctree}
+:maxdepth: 2
+identification/index
+jtag/index
+```
+
+===== FILE: add-on/jtag/index.md =====
+# JTAG and QWIIC add-on board
+
+This add-on board plugs into the CATT connector on the side of your Tanmatsu and provides a standard 10-pin JTAG interface for debugging the ESP32-P4 application processor as well as a QWIIC connector for connecting I2C devices and a LED for quick visual feedback.
+
+![photo of JTAG addon 1](jtag-1.jpg)
+
+![photo of JTAG addon 2](jtag-2.jpg)
+
+## Connectors
+
+This section describes how the pins of the connectors on the board are connected to each other.
+
+| Pin      | CATT pin | CATT name  | JTAG        | QWIIC       | LED | Description                                               |
+|----------|----------|------------|-------------|-------------|-----|-----------------------------------------------------------|
+| 1        | 14       | +3.3v      | VTref       | 3.3v output | -   | 3.3v output from Tanmatsu, used as reference voltage      |
+| 2        | 13       | P4 reset   | RESET       | -           | -   | Reset input for the ESP32-P4                              |
+| 3        | 12       | GND        | GND         | GND         | -   | Ground                                                    |
+| 4        | 11       | GND        | GND         | GND         | -   | Ground                                                    |
+| 5        | 10       | USER F     | MTDI        | -           | -   | JTAG data input                                           |
+| 6        | 9        | USER E     | MTCK        | -           | -   | JTAG clock                                                |
+| 7        | 8        | USER D     | MTDO        | -           | -   | JTAG data output                                          |
+| 8        | 7        | USER C     | MTMS        | -           | -   | JTAG test mode select                                     |
+| 9        | 6        | USER B     | DETECT      | -           | -   | Connected to ground by the programmer to enable JTAG mode |
+| 10       | 5        | USER A     | -           | -           | LED | LED control, active low                                   |
+| 11       | 4        | I2C SCL    | -           | SCL         | -   | I2C clock output                                          |
+| 12       | 3        | I2C SDA    | -           | SDA         | -   | I2C data I/O                                              |
+| 13       | 2        | GND        | GND         | GND         | -   | Ground                                                    |
+| 14       | 1        | +3.3v      | VTref       | +3.3v       | -   | 3.3v output from Tanmatsu, used as reference voltage      |
+
+The JTAG header uses the standard 10-pin 1.27mm pitch "Cortex debug" style pinout.
+
+| Pin      | Description |
+|----------|-------------|
+| 1        | VTref       |
+| 2        | MTMS        |
+| 3        | GND         |
+| 4        | MTCK        |
+| 5        | GND         |
+| 6        | MTDO        |
+| 7        | -           |
+| 8        | MTDI        |
+| 9        | GND detect  |
+| 10       | RESET       |
+  
+## Links
+
+ - [Schematic](schematic.pdf)
+ - [Repository](https://github.com/Nicolai-Electronics/tanmatsu-addon-catt-jtag)
+
+===== FILE: hardware/case/index.md =====
+# 3D printed case
+
+The design files for the 3D printed case of Tanmatsu can be found on [Github](https://github.com/Nicolai-Electronics/tanmatsu-mechanical/) and may be used under terms of the CERN-OHL-P license.
+
+## Filament
+
+The 3D printed case and spacer included with Tanmatsu was printed using Extrudr XPETG filament on Prusa Mini printers.
+
+## Design files
+
+The design is available as a FreeCAD project. If you are looking for files ready to 3D print you can find those in the [releases section of the repository](https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases). Please note that early units (revision 1 and 2 boards) have the audio jack located in a slightly different location compared to the production version of the mainboard. Variants for the revision 1 and 2 boards are available as separate models.
+
+## Special thanks
+
+We want to thank [Jelle Haandrikman](https://github.com/jhaand) for recreating fhe design in FreeCAD, allowing everyone to edit the design with ease using a FOSS toolchain as well as our friends over at [YTec 3D](https://ytec3d.com/) for developing the Tanmatsu case and designs. Check out their amazing projects.
+
+## Community additions
+
+This section lists tested community designs for modifications and accessories.
+
+- [3D printed protective cover](https://www.printables.com/model/1392674-tanmatsu-cover) by [Bulbdk](https://www.printables.com/@Bulbdk_35045)
+
+===== FILE: hardware/connectors/external-add-on-port/index.md =====
+# External add-on port
+
+```{toctree}
+:hidden:
+
+sao-adapter/index
+```
+
+The external expansion port (CATT, for "Connect All The Things") on Tanmatsu has been designed to be compatible with both PMOD and SAO add-on boards, in addition to it being a port that exposes 8 GPIOs and 3.3v power it can also be used as JTAG interface for the ESP32-P4.
+
+## Pinout
+
+|               | Pin 1     | Pin 2 | Pin 3   | Pin 4   | Pin 5   | Pin 6   | Pin 7   |
+|---------------|-----------|-------|---------|---------|---------|---------|---------|
+| CATT          | +3.3v out | GND   | I2C SDA | I2C SCL | IO 1    | IO 2    | IO 3    |
+| PMOD          | -         | -     | "7": D4 | "1": D0 | "8": D5 | "2": D1 | "9": D6 |
+| SAO           | +3.3v out | GND   | I2C SDA | I2C SCL | IO 1    | IO 2    | -       |
+| JTAG          | +3.3v out | GND   | -       | -       | -       | DETECT  | MTMS    |
+| JTAG adapter  | +3.3v out | GND   | I2C SDA | I2C SCL | LED     | DETECT  | MTMS    |
+| ESP32-P4 GPIO | -         | -     | 12      | 13      | 15      | 34      | 4       |
+
+|               | Pin 8   | Pin 9    | Pin 10  | Pin 11 | Pin 12 | Pin 13   | Pin 14    |
+|---------------|---------|----------|---------|--------|--------|----------|-----------|
+| CATT          | IO 4    | IO 5     | IO 6    | GND    | GND    | P4 reset | +3.3v out |
+| PMOD          | "3": D5 | "10": D7 | "4": D3 | GND    | GND    | "+3.3v"  | +3.3v out |
+| SAO           | -       | -        | -       | -      | -      | -        | -         |
+| JTAG          | MTDO    | MTCK     | MTDI    | GND    | GND    | P4 reset | +3.3v out |
+| JTAG adapter  | MTDO    | MTCK     | MTDI    | GND    | GND    | P4 reset | +3.3v out |
+| ESP32-P4 GPIO | 5       | 2        | 3       | -      | -      | -        | -         |
+
+
+<br />
+
+![connector](tanmatsu-left.svg)
+
+[Download this pinout sheet as a PDF](catt.pdf)
+
+## Limitations, warnings and hints
+
+- Total for all 3.3v outputs **must not exceed 1A** of current. It is generally adviced to stay well below this figure.
+- To switch the JTAG interface from the USB serial/debug peripheral over to the CATT port pins pull "DETECT" low. This pin has a pull-up resistor in place.
+- Software can overrule the JTAG interface pins by configuring them as GPIO, this will cause the debugger to disconnect.
+- If you want to use JTAG via the USB-C port you will need to set the JTAG source manually in software if pin 6 (GPIO34) is being pulled low by an add-on board
+- The JTAG adapter we sell includes a LED and a QWIIC port next to the standard 10-pin JTAG connector.
+- The "P4 reset" input can safely be ignored or connected to the 3.3v rail if not in use.
+- You can short jumper JP1 to connect pin 13 to the +3.3v rail, disabling the reset signal on the CATT port.
+- Pins 3 and 4 (I2C) will show some activity during startup of the launcher firmware, to detect add-on boards with an identification EEPROM.
+
+===== FILE: hardware/connectors/external-add-on-port/sao-adapter/index.md =====
+# SAO adapter
+
+```{toctree}
+:hidden:
+
+self
+```
+
+The CATT to SAO adapter is a small adapter board that converts the external add-on port of Tanmatsu into a standard "Simple Add-On" port as found on various event badges.
+
+![adapter](combined.jpg)
+
+## Assembling the adapter
+
+The recommended method for assembling the adapter board is to start with the male pinheader connecting to Tanmatsu as this component is of lower height than the boxed female header for the SAO side. Make sure that the side of the board with the "CATT SAO" text is the side on which you plug in the connectors, assembling the board upside down will not work.
+
+## Pin mapping
+
+## Pinout
+
+| CATT | SAO | Description |
+|------|-----|-------------|
+| 1    |     |             |
+| 2    |     |             |
+| 3    |     |             |
+| 4    |     |             |
+| 5    |     |             |
+| 6    |     |             |
+| 7    |     |             |
+| 8    |     |             |
+| 9    |     |             |
+| 10   |     |             |
+| 11   |     |             |
+| 12   |     |             |
+| 13   |     |             |
+| 14   |     |             |
+
+## Photos
+
+![adapter](1.jpg)
+
+![adapter](2.jpg)
+
+===== FILE: hardware/connectors/index.md =====
+# Connectors
+
+```{toctree}
+:hidden:
+
+internal-add-on-port/index
+external-add-on-port/index
+```
+
+![Annotated photo of back of PCB](../back-annotated.png)
+
+## Display connector
+
+Hidden under the front panel a board to board connector connects the display to the main board. The display is pre-installed from the factory so normally you should not need to do anything with this connector.
+
+The connector has the following signals: 
+ - Three MIPI DSI differential pairs (two for data and one for clock)
+ - 3.3v power for the digital logic in the display
+ - a 20mA at around 24v supply rail for the backlight LEDs
+ 
+ The output current of the power regulator for the display backlight is controlled by the coprocessor with a PWM signal. You can set the backlight brightness by writing the display backlight brightness register exposed by the coprocessor on the internal I2C bus.
+
+## Camera connector
+
+The camera connector is used to connect a CSI camera module. It is pinout-compatible with the camera connector on the Raspberry Pi Zero and 5. Note that software support is limited to a subset of Raspberry Pi compatible camera module sensor chips such as OV5647.
+
+The connector has the following signals:
+ - Three MIPI CSI differential pairs (two for data and one for clock)
+ - 3.3v power for the camera module
+ - Enable signal (shared with the enable signal for the ESP32-C6 radio module)
+ - LED control signal (shared with internal expansion port pin `E2`)
+
+## USB-C device port
+
+This port is used to charge the battery, to program and debug the ESP32-P4 and ESP32-C6 microcontrollers and to install apps and browse files from your computer.
+
+It is connected to a USB hub chip which splits the USB port into three interfaces:
+
+ - ESP32-P4 FS (12Mbit) USB port 1 (by default USB serial / JTAG)
+ - ESP32-C6 USB serial / JTAG port
+ - The internal expansion header
+
+By default the ESP32-P4 exposes a USB serial/JTAG debugging peripheral via the USB-C port. This allows for flashing the ESP32-P4 even if no valid firmware is installed.
+
+The firmware on the ESP32-P4 can swap this USB interface with a customizable USB interface, allowing for exposing other interfaces to the host PC. The launcher firmware includes a USB interface called `BadgeLink` which allows you to manage the device using a set of Python scripts and using WebUSB in the Chrome and Edge browsers.
+
+To force the ESP32-P4 into a bootloader mode simply hold down the third (`-`) button on the right side of Tanmatsu down while powering on the device. An easy way to do this is to turn off Tanmatsu by pressing the power button until the device turns off, then press and hold the `-` while plugging in an USB cable into a PC. After plugging in the USB cable the device powers on, the screen will stay black.
+
+## USB-A host port
+
+This port can be used to connect a USB device. The 5 volt power output is is limited to 1A of current and protected against short circuits.
+
+The USB-A port can be disabled and enabled by writing the relevant register of the coprocessor via the internal I2C bus. Note that the enable signal for the USB-A port is shared with the boot mode control pin of the ESP32-C6 radio module. When the ESP32-C6 radio gets enabled the USB-A port is forced to power on for a short time and when the ESP32-C6 radio gets put into bootloader mode the USB-A port is forced to power off for a short time.
+
+## QWIIC & Stemma QT compatible I2C & I3C connector
+
+This connector can be used to connect external I2C or I3C based accessories. Both Adafruit and Sparkfun make a variety of modules and cables which could be connected to this port.
+
+## MMC card slot
+
+Accepts micro SD memory cards including modern high speed SDIO 3.0 cards.
+
+## Battery connector
+
+Allows for connecting a single cell Lithium Polymer or Lithium Ion battery cell. Using a protected cell is mandatory. Unprotected cells could potentially be drained below their lowest allowable voltage, which causes damage to the battery. Current control, over voltage protection and proper constant voltage/current charge control are is built-in into the Tanmatsu main board.
+
+## Sensor connector
+Can be used to connect an optional sensor module.
+
+
+## WiFi, BLE and IEEE802.15.4 radio module
+
+The ESP32-C6 based module provides the board with access to WiFi, BLE and IEEE802.15.4 (mesh network) connectivity while also controlling the LoRa radio module via SPI.
+
+By default the ESP32-C6 module runs a firmware called `ESP-Hosted-MCU`. This firmware allows the ESP32-P4 to make use of the WiFi and BLE functionality of the radio via the SDIO bus.
+
+Adding support for the 802.15.4 mesh functionality of the ESP32-C6 module and the LoRa radio to the SDIO interface exposed by the `ESP-Hosted-MCU` firmware is planned.
+
+===== FILE: hardware/connectors/internal-add-on-port/index.md =====
+# Internal add-on port
+
+```{toctree}
+:hidden:
+```
+
+This port is not exposed by default, and a modified back cover needs to be used to make it accessible. For this reason the port is also named the "internal expansion port".
+
+## Pinout
+
+| Pin | Function     | Name       | GPIO | Description                                               | Notes                                                                                                                                                                        |
+|-----|--------------|------------|------|-----------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|   1 | Power output | VOTG       | -    | Output from booster DC/DC converter in the PMIC           | 5 volt when booster is enabled, +/- VSYS when booster is disabled                                                                                                            |
+|   2 | USB          | HUB_USB1_P | -    | Port on USB hub for USB-C port (DP)                       | Can be used to expose an USB device on the add-on to the PC plugged into the USB-C port                                                                                      |
+|   3 | Power output | VBATT      | -    | Battery voltage (3.0 – 4.2v)                              | Directly connected to battery connector, always on even when the device is turned off                                                                                        |
+|   4 | USB          | HUB_USB1_N | -    | Port on USB hub for USB-C port (DN)                       | Can be used to expose an USB device on the add-on to the PC plugged into the USB-C port                                                                                      |
+|   5 | Power output | VSYS       | -    | System voltage (3.0 – 5.0v)                               | Switched power rail for powering the system, can be powered by battery or USB-C port, off when device is turned off                                                          |
+|   6 | Power ref.   | GND        | -    | Voltage reference (ground)                                |                                                                                                                                                                              |
+|   7 | Power ref.   | GND        | -    | Voltage reference (ground)                                |                                                                                                                                                                              |
+|   8 | Power output | +3.3v      | -    | Main logic supply rail (3.3v)                             |                                                                                                                                                                              |
+|   9 | I2C          | INT_SCL    | 10   | Internal I2C bus, shared with other I2C devices (SCL)     | Used to connect I2C devices and an EEPROM for add-on identification                                                                                                          |
+|  10 | I2C          | INT_SDA    | 9    | Internal I2C bus, shared with other I2C devices (SDA)     | Used to connect I2C devices and an EEPROM for add-on identification                                                                                                          |
+|  11 | GPIO         | E0         | 36   | GPIO                                                      |                                                                                                                                                                              |
+|  12 | GPIO         | E1         | 0    | GPIO                                                      |                                                                                                                                                                              |
+|  13 | GPIO         | E2         | 6    | GPIO, also connected to camera GPIO 1                     | Shared with camera connector                                                                                                                                                 |
+|  14 | GPIO         | E3         | 46   | GPIO, VSDCARD LDO must be enabled to use this pin         | Connected via level shifter, externally these GPIOs operate at 3.3v but the GPIOs are powered by the VSDCARD power domain                                                    |
+|  15 | GPIO         | E4         | 47   | GPIO, VSDCARD LDO must be enabled to use this pin         | Connected via level shifter, externally these GPIOs operate at 3.3v but the GPIOs are powered by the VSDCARD power domain                                                    |
+|  16 | GPIO         | E5         | 48   | GPIO, VSDCARD LDO must be enabled to use this pin         | Connected via level shifter, externally these GPIOs operate at 3.3v but the GPIOs are powered by the VSDCARD power domain                                                    |
+|  17 | GPIO         | E6         | 45   | GPIO, VSDCARD LDO must be enabled to use this pin         | Connected via level shifter, externally these GPIOs operate at 3.3v but the GPIOs are powered by the VSDCARD power domain                                                    |
+|  18 | GPIO         | E7         | 7    | GPIO, in low power domain of P4, has 51k pull-up resistor | Can be used as wakeup pin to wake up the ESP32-P4 from deep sleep                                                                                                            |
+|  19 | GPIO         | E8         | 54   | GPIO                                                      |                                                                                                                                                                              |
+|  20 | GPIO         | E9         | 49   | GPIO                                                      |                                                                                                                                                                              |
+|  21 | GPIO         | E10        | 53   | GPIO                                                      |                                                                                                                                                                              |
+|  22 | GPIO         | EXT_USB_P  | 26   | Can be used as GPIO or as USB FS PHY (DP)                 | The USB PHYs of the P4 can be swapped between the  USB serial/jtag and user controlled USB peripheral. If badgelink is used then this PHY exposes the serial/jtag peripheral |
+|  23 | GPIO         | E11        | 52   | GPIO                                                      |                                                                                                                                                                              |
+|  24 | GPIO         | EXT_USB_N  | 27   | Can be used as GPIO or as USB FS PHY (DN)                 | The USB PHYs of the P4 can be swapped between the  USB serial/jtag and user controlled USB peripheral. If badgelink is used then this PHY exposes the serial/jtag peripheral |
+|  25 | GPIO         | E12        | 51   | GPIO                                                      |                                                                                                                                                                              |
+|  26 | GPIO         | P4_TX      | 37   | Exposes boot console of P4, can be used as GPIO           | Must be low during boot                                                                                                                                                      |
+|  27 | GPIO         | E13        | 50   | GPIO                                                      |                                                                                                                                                                              |
+|  28 | GPIO         | P4_RX      | 38   | Exposes boot console of P4, can be used as GPIO           | Must be high during boot                                                                                                                                                     |
+|  29 | I2S          | I2S_MCLK   | 30   | Digital audio bus master clock                            | Reference clock for connected I2S devices                                                                                                                                    |
+|  30 | I2S          | I2S_LRCK   | 31   | Digital audio bus word clock                              | Word clock (left-right selection) for connected I2S devices                                                                                                                  |
+|  31 | I2S          | I2S_DATA   | 28   | Digital audio bus data output                             | Data output from mainboard for connected I2S DACs                                                                                                                            |
+|  32 | I2S          | I2S_SCLK   | 29   | Digital audio bus sample clock                            | Sample clock for connected I2S devices                                                                                                                                       |
+|  33 | Power output | +3.3v      | -    | Main logic supply rail (3.3v)                             |                                                                                                                                                                              |
+|  34 | I3C          | I3C_SDA    | 33   | I3C bus, shared with QWIIC connector (SDA)                | Can also be used as I2C bus                                                                                                                                                  |
+|  35 | Power ref.   | GND        | -    | Voltage reference (ground)                                |                                                                                                                                                                              |
+|  36 | I3C          | I3C_SCL    | 32   | I3C bus, shared with QWIIC connector (SCL)                | Can also be used as I2C bus                                                                                                                                                  |
+
+## Identification EEPROM
+
+Please include a small EEPROM at address 0x50 on your boards, this will allow Tanmatsu to identify which add-on board has been connected.
+
+The format for the content of this EEPROM has yet to be determined, currently the launcher firmware has no support for identifying add-ons.
+The format will most likely be based on the format described [here](https://badge.team/docs/standards/sao/binary_descriptor/).
+
+## Usage
+
+We recommend to start with the GPIOs that do not have shared functions. The following GPIOs on the add-on header can be used without limitations:
+
+```E0, E1, E7, E8, E9, E10, E11, E12 and E13```
+
+If the built-in LDO number 4 of the ESP32-P4 is enabled (this powers up the SD card slot) then the following GPIOs will be available,
+a level shifter is included on the main board so these GPIOs are always using 3.3v voltage level regardless of the SD card operating in 3.3 volt or 1.8 volt mode.
+
+```E3, E4, E5 and E6```
+
+The following pins can also be used if remapped to GPIO, there might be some activity on these pins during startup or while the launcher is running:
+
+```EXT_USB_P, EXT_USB_N, P4_TX and P4_RX```
+
+The following pins share functions with other peripherals on the main board. Use these with caution:
+
+```E2, I2S_MCLK, I2S_LRCK, I2S_DATA, I2S_SCLK, I3C_SDA and I3C_SCL```
+
+Using these pins for other purposes than their intended purpose will render either on-board audio, the QWIIC port or the camera port unusable when the add-on board is plugged in.
+
+## Limitations & warnings
+
+- Total for all 3.3v outputs **must not exceed 1A** of current. It is generally adviced to stay well below this figure.
+- Do **not** exceed a current of 1.5A from the battery when the battery is connected to the internal battery connector
+- Do **not** charge the battery via the internal add-on port
+
+===== FILE: hardware/i2c/index.md =====
+# I2C busses on the Tanmatsu mainboard
+
+## Internal bus
+
+The internal I2C bus facillitates communication between the ESP32-P4 application processor and the on-board peripherals of Tanmatsu.
+
+The pins of the internal I2C bus are GPIO 9 (SDA) and GPIO 10 (SCL).
+
+| Device                    | Role       | Address | Description                                                              |
+|---------------------------|------------|---------|--------------------------------------------------------------------------|
+| ESP32-P4                  | Controller | -       | Runs user application                                                    |
+| ESP32-C6 radio            | -          | -       | I2C bus connection is not currently being used                           |
+| CH32V203 coprocessor      | Peripheral | 0x5F    | Controls power management, keyboard and RTC                              |
+| ES8156 audio codec        | Peripheral | 0x08    | Audio codec for the stereo audio output                                  |
+| BMI270 orientation sensor | Peripheral | 0x68    | Accelerometer and gyroscope orientation sensor                           |
+| Internal Add-On EEPROM    | Peripheral | 0x50    | Optional: a small EEPROM chip used to identify the attached add-on board |
+| SCD4x CO2 sensor          | Peripheral | 0x62    | Optional: a carbon dioxide sensor attached to the sensor header          |
+
+The internal add-on EEPROM resides on the add-on board and is thus only available when an add-on is attached.
+
+The SCD4x CO2 sensor is an optional module which can be attached to the sensor header which can be soldered in by the user.
+
+## Power management bus
+
+The power management I2C bus allows the CH32V203 coprocessor to configure the BQ25895.
+
+| Device                    | Role       | Address | Description                                                              |
+|---------------------------|------------|---------|--------------------------------------------------------------------------|
+| CH32V203 coprocessor      | Controller | -       |                                                                          |
+| BQ25895 PMIC              | Peripheral | 0x6A    | Power management                                                         |
+
+## QWIIC bus
+
+The QWIIC connector on the Tanmatsu mainboad is connected to GPIO 33 (SDA) and GPIO 32 (SCL), allowing the user to choose between I2C (both controller and peripheral) and I3C controller modes.
+There are no other devices attached to these pins, allowing the pins to be used for any purpose.
+
+## CATT bus
+
+The CATT connector on the Tanmatsu mainboard is connected to eight dedicated GPIO pins. Users can reconfigure each of these GPIO pins. On startup pins GPIO 12 (SDA) and GPIO 13 (SCL) are used as I2C bus.
+If an EEPROM is detected at I2C address 0x50 it will be read to identify the connected add-on board.
+
+===== FILE: hardware/index.md =====
+# Hardware
+
+```{toctree}
+:maxdepth: 2
+specifications/index
+connectors/index
+i2c/index
+case/index
+keyboard/index
+```
+
+## Overview
+
+This page describes all the hardware on the Tanmatsu main board, explaining how everything is connected.
+
+![Block diagram](blockdiagram.png)
+
+The ESP32-P4 application processor is the star of the show, this is the processor that will run your applications.
+
+It is directly connected to a lot of peripherals:
+
+ - Quad SPI interface to a 16MB flash chip for storing firmware, apps and data
+ - MIPI DSI and CSI interfaces to the display and camera ports
+ - Multiple USB interfaces: as device to the USB-C port via the hub and as host to the USB-A port and the internal expansion header
+ - Multiple SDIO interfaces: to the MMC card reader and the ESP32-C6 radio module
+ - I2C/I3C interface: to the QWIIC port
+ - I2C interface: to an I2C bus connecting all the peripherals on the main board to each other
+
+### LEDs
+
+Tanmatu has seven LEDs, six of which are addressable RGB LEDs located on the left and right sides of the screen. The seventh LED is located on the back of the board next to the USB-C connector.
+
+The addressable LEDs are fully user controllable by writing the relevant registers of the coprocessor via the internal I2C bus. By default the coprocessor controls the LEDs automatically, this can of course be disabled.
+
+When in automatic control mode the LEDs have the following meaning:
+
+ - the "power" LED (top left) indicates the state of the power management subsystem. Blue indicates the device is running on battery power, orange means the battery is being charged via the USB-C connector, green means the battery is fully charged and red means the device is powered via USB but no battery is detected.
+ - The "radio" LED (middle left) indicates the state of the ESP32-C6 radio module. When the radio module is disabled the LED is off, when the radio module is enabled and running normally the led is green and when the radio module is started in bootloader mode for flashing its firmware the led turns blue.
+ - The "A" LED (middle right) indicates the state of the USB-A port power output. It is blue when the USB-A port is enabled and off when disabled.
+ - The "C" LED (top right) turns red when the power button is pressed.
+
+All other LEDs are currently not automatically controlled.
+
+The "message" LED (bottom left) is meant to allow for indicating that an unread message is available to be read, for example after the radio module receives a message via WiFi, BLE, 802.15.4 mesh or LoRa while the ESP32-P4 application processor is running an app.
+
+The "A", "B" and "C" LEDs are, aside from the above mentioned automatic control states for the "A" and "C" LEDs meant to show custom states defined by the running application.
+
+The seventh LED is a single color red LED located on the back of the device. This LED is controlled by the power management chip and indicates the state of the power circuit.
+
+It is:
+
+ - Off when the battery is not charging
+ - On when the battery is being charged
+ - Blinks slowly when a fault has occurred (battery charging is automatically stopped)
+ - Blinks rapidly when it attempts to charge the battery while no battery is attached
+
+Expected behavior is that the LED blinks rapidly for a second when powering the board using the USB-C connector while there is no battery connected before turning off once the coprocessor starts up and instructs the power management chip to stop charging. If the LED continues to blink rapidly this could indicate that the coprocessor is not functioning.
+
+#### LED orders and colors
+
+The LED order is as follows:
+* LED0: Power LED
+* LED1: Radio
+* LED2: Messages
+* LED3: Power button LED
+* LED4: A
+* LED5: B
+
+The color order is GRB. This means the following code will set the first LED to green:
+
+```C
+uint8_t led_data[] = {
+    0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+bsp_led_write(led_data, sizeof(led_data));
+```
+
+The LED order is:
+```
+LED0-G, LED0-R, LED0-B, ..... , LED5-G, LED5-R, LED5-B,
+```
+For the array the prevouis example.
+
+### Buttons
+
+Tanmatsu has three buttons on the right side of the device. From top to bottom these buttons have the following functions:
+
+ - Power button: hold for two seconds to power on or off the device
+ - `+` button: currently unused, mapped to the `BSP_INPUT_NAVIGATION_KEY_VOLUME_UP` navigation event in the board support package (BSP) software component
+ - `-` button: functions as bootloader trigger for the ESP32-P4 when pressed while powering on the device. Otherwise currently unused, mapped to the `BSP_INPUT_NAVIGATION_KEY_VOLUME_DOWN` navigation event in the board support package (BSP) software component
+
+The `+` button as well as all the keys of the keyboard on the front of the device are wired up as a diode matrix and connected to the coprocessor. The `power` button is connected directly to the `PMIC` power management chip and the state of the power button can be read by the coprocessor. The state of the `power` button is presented to the application by the board support (BSP) component as the `BSP_INPUT_ACTION_TYPE_POWER_BUTTON` action event.
+
+The `-` button is directly connected to `GPIO35` of the ESP32-P4 and is mapped to the `BSP_INPUT_NAVIGATION_KEY_VOLUME_DOWN` navigation event in the board support package (BSP) software component.
+
+All the keyboard buttons are mapped to `INPUT_EVENT_TYPE_SCANCODE` events by the board support component (BSP), presenting a PC keyboard compatible scancode. In addition the BSP presents the keyboard buttons as `INPUT_EVENT_TYPE_NAVIGATION` and `INPUT_EVENT_TYPE_KEYBOARD` events too. Navigation keys trigger the navigation event while the letters and numbers trigger the keyboard event. The keyboard event contains the character on the keyboard button both as ASCII char and UTF-8 string, automatically incorporating the state of the modifier keys (`SHIFT` and `ALT GR`).
+
+![Block diagram (2)](blockdiagram2.png)
+
+### Fasteners
+
+Tanmatsu uses the following fasteners:
+
+ - The front panel is attached using M2x5mm bolts
+ - The back cover is attached using M2x15m bolts
+ - The spacer contains M2 nuts for the bolts holding on the back cover to screw into
+
+ The bolts that come with Tanmatsu use a 1.5mm hex style head.
+
+===== FILE: hardware/keyboard/index.md =====
+# Keyboard
+
+Tanmatsu has a built-in QWERTY keyboard. Besides the letter, number and symbol
+keys it carries a row of colored function keys and an **AltGr** layer that
+gives direct access to accented letters and common symbols.
+
+The keyboard matrix is scanned by the CH32V203 coprocessor; the ESP32-P4
+receives decoded key events through the
+[badge BSP](https://github.com/badgeteam/esp32-component-badge-bsp/blob/main/targets/tanmatsu/badge_bsp_input.c).
+Each key event provides an ASCII byte, a UTF-8 string (already resolved for the
+active modifier layer) and a modifier bitmask.
+
+## Function keys
+
+The colored keys along the top row are the navigation / function keys
+(`BSP_INPUT_NAVIGATION_KEY_F1`…`F6`). Their meaning is defined by the running
+application.
+
+| Symbol | Color   | Event |
+|--------|---------|-------|
+| ✕      | red     | `F1`  |
+| △     | orange  | `F2`  |
+| ☐      | yellow  | `F3`  |
+| ◯     | green   | `F4`  |
+| ☁      | blue    | `F5`  |
+| ◇     | magenta | `F6`  |
+
+Applications reuse the same colored keys for their own actions — a chat app
+might put an emoji picker on the green ◯ and a special-character picker on the
+blue ☁, for instance.
+
+## AltGr layer
+
+Hold **AltGr** and press a key to enter an accented letter or symbol directly.
+The default layout maps as follows (AltGr / AltGr+Shift):
+
+### Letters
+
+| Key | AltGr | +Shift | | Key | AltGr | +Shift |
+|---|---|---|---|---|---|---|
+| Q | ä | Ä | | A | á | Á |
+| W | å | Å | | S | ß | § |
+| E | é | É | | D | ð | Ð |
+| R | ® | ™ | | F | ë | Ë |
+| T | þ | Þ | | J | ï | Ï |
+| Y | ü | Ü | | K | œ | Œ |
+| U | ú | Ú | | L | ø | |
+| I | í | Í | | Z | æ | Æ |
+| O | ó | Ó | | X | · | |
+| P | ö | Ö | | C | © | ¢ |
+| | | | | N | ñ | Ñ |
+| | | | | M | µ | ± |
+
+### Numbers and symbols
+
+| Key | AltGr | | Key | AltGr |
+|---|---|---|---|---|
+| 1 | ¡ | | 8 | ¾ |
+| 2 | ² | | 9 | ‘ |
+| 3 | ³ | | 0 | ’ |
+| 4 | ¤ | | - | ¥ |
+| 5 | € | | [ | « |
+| 6 | ¼ | | ] | » |
+| 7 | ½ | | / | ¿ |
+|   |   | | \ | ¬ |
+
+Several keys (`= ; ' , .` and the shifted number row) carry **combining
+diacritical marks** on the AltGr layer, which combine with the next character
+rather than printing standalone.
+
+The authoritative layout is the keymap table in
+[`badge_bsp_input.c`](https://github.com/badgeteam/esp32-component-badge-bsp/blob/main/targets/tanmatsu/badge_bsp_input.c#L352).
+Whether a given character is displayed depends on the running application's font
+coverage.
+
+The keyboard layout is based on the `US international with Alt Gr` keyboard layout.
+
+===== FILE: hardware/specifications/index.md =====
+# Specifications
+
+This section lists the technical specifications of the Tanmatsu hardware.
+
+_Note: information on this page is actively being worked on and might contain accidental errors and inaccuracies._
+
+## Physical dimensions
+
+Size of the device including the 3D printed case:
+
+ - Width: 12 cm (4.72 in)
+ - Length: 13.5 cm (5.31 in)
+ - Height: 1.8 cm (0.71 in)
+
+Weight: 215 g (0.47 pounds) including case and battery
+
+## Peripherals
+
+### Display
+
+ - Model: [SWI](http://www.swicn.com/) LH397K-IC01
+ - Size: 3.97 in diagonally, 51.84 x 86.40 mm
+ - Resolution: 480x800
+ - Colors: 65536 colors (16-bit / RGB565)
+ - Controller: ST7701S
+ - Interface: MIPI DSI (2 lanes)
+ - Brightness: 330cd/m2
+
+Note: display supports 16M colors (24-bit / RGB888) but current software can not make use of this mode.
+
+Nicolai Electronics developed an [ESP-IDF component](https://components.espressif.com/components/nicolaielectronics/mipi_dsi_abstraction) for configuring the MIPI DSI peripheral in the ESP32-P4 for use with this display.
+The component also allows for easy switching between the display on the Tanmatsu and the display included with the official ESP32-P4 development kit.
+
+The display will be available as a spare part from our webshop once Tanmatsu is shipped.
+
+### Keyboard
+
+ - Full 69-key alphanumeric keyboard with colored 6 function keys
+ - Metal dome sheet for tactile feeling
+ - LED backlight (white)
+
+The keyboard has been developed by our awesome friends at [Solder Party](https://www.solder.party/).
+
+The keyboard and corresponding metal dome sheet will be available as a spare part in our webshop once Tanmatsu starts shipping.
+
+### Battery
+
+Single cell protected Lithium Polymer battery with PH-2.0 style connector.
+The connector and pinout are compatible with the battery connector on Adafruit boards.
+
+| Parameter                | Value                                  |
+|--------------------------|----------------------------------------|
+| Capacity                 | 2500 mAh                               |
+| Nominal voltage          | 3.7 V                                  |
+| Chemistry                | Lithium Polymer                        |
+| Dimensions               | "104050" (w: 10mm, h: 40mm, l: *52mm*) |
+| Connector                | JST compatible PH 2.0                  |
+| Manufacturer             | Tewaycell                              |
+| Minimum cell voltage [V] | 2.5v (3.0v recommended)                |
+| Nominal cell voltage [V] | 3.7 V                                  |
+| Maximum cell voltage [V] | 4.2 V                                  |
+
+The battery will be available as a spare part in our webshop once Tanmatsu starts shipping.
+
+## Connectors and interfaces
+
+On the outside of the case:
+ - USB-C device port connected to an USB hub. Allows access to:
+   * The ESP32-P4 USB interface (PHY 1, defaults to USB-serial/JTAG debug interface but can be remapped to custom USB functions by software)
+   * ESP32-C6 USB-serial/JTAG debug interface
+   * Personality module expansion port (provides access to an optionally connected USB device on a personality module)
+ - USB-A host port (480 Mbit superspeed USB 2.0), provides 1A of current with automatic current limiting
+ - Qwiic and Stemma-QT compatible 4-pin SH connector for connecting I2C and I3C accessories
+ - 3.5 mm headphone jack
+ - CATT (Connect All The Things) connector: combined PMOD and SAO compatible 2.54 mm pinsocket optionally also usable as JTAG interface for debugging the ESP32-P4 application processor
+ - Three push buttons (Power, up and down). Holding down the down button when applying power puts the ESP32-P4 into USB download mode for easy firmware recovery
+ - Micro SD card slot compatible with SDIO 2 and SDIO 3 cards at 3.3v and 1.8v voltage levels
+ - (optional) SMA antenna connector for LoRa antenna
+
+On the inside of the case:
+ - PH-2.0 2-pin battery connector
+ - PicoBlade 2-pin speaker connector for 8 Ohm speaker
+ - Raspberry Pi camera compatible 22-pin MIPI CSI camera interface
+ - IPEX-1 antenna connector for LoRa antenna
+ - Personality module connector: 36-pin 2.54 mm pinsocket with:
+   * Access to power rails (5V, Vbatt, Vsys and 3.3v)
+   * USB hub downstream port connected to the USB-C port via an USB hub
+   * Internal I2C bus (can be used for sensors and for an identification EEPROM)
+   * 14 GPIO pins
+   * ESP32-P4 USB interface (PHY 2) or 2 extra GPIO pins
+   * UART interface or 2 extra GPIO pins
+   * I2S interface or 4 extra GPIO pins (shared with audio codec, when used as GPIO audio functionality is unavailable)
+   * I3C bus (shared with 4-pin SH connector) or 2 extra GPIO pins
+
+## Chips and modules
+
+### WiFi, BLE and IEEE 802.15.4 radio
+
+Module: Espressif Systems ESP32-C6-WROOM-1-N8
+
+ - CPU: 32-bit RISC-V single core microprocessor, up to 160 MHz
+ - RAM: 512 KB
+ - WiFi: WiFi 6 on 2.4GHz
+ - BLE: 5.3
+ - Mesh networking: IEEE 802.15.4-2015 protocol, supports Thread 1.3 and Zigbee 3.0
+ - Flash: 8 MB
+
+More information can be found in the [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf).
+
+### Application processor
+
+Chip: Espressif Systems ESP32-P4NRW32
+
+ - CPU: 32-bit RISC-V dual core microprocessor, up to 400 MHz
+ - RAM: 32 MB
+ - Flash: 16 MB
+
+The datasheet for this chip is not yet publicly available
+
+### Management coprocessor
+
+Chip: WCH CH32V203C8T6
+
+ - CPU: 32-bit RISC-V single core microprocessor, up to 144 MHz
+ - RAM: 20KB
+ - Flash: 64 KB
+
+More information can be found in the [Datasheet](https://www.wch-ic.com/downloads/CH32V203DS0_PDF.html).
+
+The management coprocessor is responsible for reading the keyboard matrix and power management. It presents itself as an I2C peripheral on the internal I2C bus of the Tanmatsu and provides the following services:
+
+ - Keyboard events
+ - PWM control for the display backlight
+ - PWM control for the keyboard backlight
+ - Real Time Clock (RTC) backed by watch crystal
+ - Alarm wakeup
+ - PMIC control
+ - Power switching for USB-A port
+ - Power and boot-mode control for the ESP32-C6 radio module
+ - Power switching for audio amplifier
+ - Headphone detection
+ - Addressable LED control for the 6 built-in addressable LEDs
+
+The firmware for this chip will be made available under terms of the MIT license after the product starts shipping to customers. Modifying the firmware is of course possible but is not recommended.
+
+The firmware of the coprocessor can be updated from the ESP32-P4 application processor, for this Nicolai Electronics developed an [ESP-IDF component](https://components.espressif.com/components/nicolaielectronics/rvswd) capable of reprogramming CH32V20x and CH32V30x microcontrollers from the ESP32-P4 application processor.
+
+### LoRa radio
+
+Tanmatsu comes with either an E22-900M22S (for 868/915MHz band) or an E22-400M22S (for 433MHz band) LoRa module preinstalled. The module has an IPEX-1 antenna connector, which is connected to an IPEX-1 to SMA adapter coax cable on Tanmatsus with an external LoRa antenna and directly via a coax cable to a flexible PCB antenna on Tanmatsus with an internal LoRa antenna.
+
+Currently only the E22-900M22S (868/915MHz band) with external antenna variant is available for pre-order.
+
+### Audio
+
+Everest Semiconductor ES8156 audio codec:
+ - Hardware volume control via I2C interface
+ - Stereo audio DAC
+
+FM8002A mono speaker amplifier:
+ - Can be switched on and off using the coprocessor
+ - Connected to built-in 8 Ohm speaker
+
+### Power management
+
+#### PMIC
+
+Texas Instruments BQ25895RTW PMIC for battery charging and monitoring as well as DC/DC boost converter for 5 volt rail (to power USB-A port, addressable LEDs and 5 volt pin on the personality module expansion header).
+
+Provides soft power on/off functionality when the device is battery powered and allows seamless transition between battery and USB-C power source.
+
+#### 3.3v rail DC/DC converter
+
+Texas Instruments TPS63020DSJR DC/DC buck and boost converter providing a stable 3.3v rail even when the battery voltage drops below 3.3 volt.
+
+#### Backlight drivers
+
+Two AP3032KTR backlight driver chips, one for the display and one for the keyboard backlight LEDs.
+Brightness controlled using PWM via the CH32V203 coprocessor.
+
+#### Standby power rail
+
+A small LDO provides 2.5v to the Vbatt rail of the CH32V203 coprocessor even when the device is off. This uses almost no power (theoretically the battery would last over 10 years on a single charge if the device is never turned on, ignoring LiPo battery self-discharge) and allows the Real Time Clock in the CH32V203 coprocessor to keep track of time even when the device is off. A special latch circuit circuit allows the CH32V203 to power on the Tanmatsu using its alarm pulse output by emulating a press of the power button.
+
+### Addressable LEDs
+
+Six SK6805-EC20 addressable LEDs controlled by the coprocessor.
+
+### Sensors
+
+ - Bosch BMI270 IMU combined accelerometer and gyroscope
+ - Header for optional SCD40 or SCD41 CO2, temperature and humidity sensor (not populated, modules are available on AliExpress) or other I2C controlled sensor
+
+## Questions?
+
+If you have questions please contact us by joining one of our community chatgroups ([Telegram](https://t.me/+SueEz5IWYR05NzU8) and [Discord](https://discord.gg/KkY6JqNCqT)) or by [emailing](mailto:contact@nicolaielectronics.nl) us.
+
+===== FILE: index.md =====
+# Introduction
+
+Tanmatsu is the dream terminal device for hackers, makers, and tech enthousiasts. Based around the powerful ESP32-P4 microcontroller, this device provides an accessible way to make, hack, and tinker on the go.
+
+Tanmatsu lets you program on the go and communicate over long distances using LoRa whilst also providing advanced connectivity and extendability options for hardware hacking and development.
+
+![tanmatsu](tanmatsu.png)
+
+## Project
+
+We have published an issue tracker on Github, where you can follow our project progress.
+
+You can find out what we are currently working on in the [Github project](https://github.com/orgs/Nicolai-Electronics/projects/2/views/2).
+
+If you have a suggestion or bug report you can create an issue on the [issue tracker](https://github.com/Nicolai-Electronics/tanmatsu-issue-tracker/issues).
+
+And if you have questions or just want to ask something, feel free to ask anything you want over at our [Discord community](https://discord.gg/KkY6JqNCqT).
+
+## Features
+
+Tanmatsu is based around the upcoming ESP32-P4 SoC by Espressif: their most powerful RISC-V microcontroller yet. With its 360MHz dual-core processor and 32MB of built-in PSRAM it makes the ideal platform for powerful processing on the go whilst still maintaining the ease of use one expects form a microcontroller platform.
+
+In addition to the powerhouse ESP32-P4 application processor we have included an ESP32-C6 WiFi, Bluetooth Low Energy, and IEEE802.15.4 wireless radio module. This module enables wireless internet access, as well as access to local mesh networking like Thread and ZigBee in a hacker friendly way.
+
+An Ebyte [E22-900M22S](https://www.cdebyte.com/products/E22-900M22S) LoRa radio module provides access to LoRa networks such as long distance mesh network services and (G)FSK modulated classic communication in the `850~930 MHz` band.
+
+The device has 16MB of built-in flash storage for firmware, files and applications, expandable using a micro SD card. The micro SD card socket supports SD cards at 3.3v and 1.8v voltage levels for extra fast transfer speeds.
+
+A big MIPI DSI display and the QWERTY keyboard make for great ease of use both in the workshop and on the go.
+
+In addition to all the built-in functionality the device allows for expansion modules using its two expansion ports. The back facing expansion port allows for expanding functionality using personality modules, while the side facing expansion port (`CATT`) allows for easily connecting a wide variety of PMOD and SAO compatible accessories.
+
+A QWIIC style expansion connector allows connecting the device to a wide range of sensors available from manufacturers such as Sparkfun and Adafruit, it is connected to the `I3C` peripheral of the ESP32-P4, allowing use of both the I2C and the new I3C communication bus standards.
+
+A 3D printed case is included with every Tanmatsu, this sturdy case will allow the device to be used anywhere whilst keeping the electronics safe and protected (the device is not IP rated, not dust nor waterproof).
+
+## Software
+
+The launcher firmware allows starting user made applications and in addition it provides access to a repository for applications where developers can publish their creations. Apps can be downloaded and installed directly on the device.
+
+## Summary of hardware features
+
+ - ESP32-P4 dual-core 360MHz RISC-V microcontroller with 32MB of built-in PSRAM
+ - ESP32-C6 radio module for WiFi, BLE and IEEE 802.15.4 mesh networking connectivity
+ - Ebyte [E22-900M22S](https://www.cdebyte.com/products/E22-900M22S) module for long range communication using LoRa modulation and generic (G)FSK modulation for short range classic wireless radio applications in the `850~930 MHz` band.
+ - 16MB of built-in flash storage for firmware and applications
+ - Fast and big 800x480 MIPI DSI display
+ - QWERTY keyboard
+ - 2500mAh Li-Po battery
+ - Audio output via headphone jack and speaker
+ - I2C and I3C connectivity via Qwiic compatible JST SH style connector
+ - SD card socket
+ - Side facing expansion port with SAO, PMOD and JTAG debugging capabilities, we call this the `CATT` port, for Connect All The Things
+ - Back facing expansion port for expanding functionality using personality modules
+
+## Summary of software features
+
+ - Launcher menu for easy access to multiple applications and firmwares
+ - Access to user generated content and applications repository
+
+## Open source
+
+The hardware design has been made fully open source and available under a permissive license (CERN-OHL-P). The design can be edited using the open source PCB CAD application KiCAD, allowing everyone to edit the design without any roadblocks.
+
+The board support package and launcher firmware are also open source under a permissive license (MIT), enabling modifications and improvements by the community and granting users and developers complete freedom and control.
+
+You can find the hardware design [here](https://github.com/Nicolai-Electronics/tanmatsu-hardware), the board support package [here](https://github.com/badgeteam/esp32-component-badge-bsp) and the launcher firmware [here](https://github.com/Nicolai-Electronics/tanmatsu-launcher/).
+
+```{toctree}
+:hidden:
+
+self
+user_manual/index
+hardware/index
+software/index
+add-on/index
+```
+
+===== FILE: software/appfs/index.md =====
+# AppFS
+
+AppFS is an [ESP-IDF component](https://components.espressif.com/components/badgeteam/appfs/versions/1.0.0) that implements a method for dynamically installing and loading firmware binaries. It implements a pseudo filesystem interface for storing firmwares and a bootloader modification which allows for starting firmwares from the AppFS partition.
+
+Originally AppFS was created by [Jeroen Domburg (sprite_tm)](https://spritesmods.com/) for the [PocketSprite](https://pocketsprite-sdk.readthedocs.io/en/latest/api/appfs.html) keychain gameconsole. Since it's creation [Badge.Team](https://badge.team) has succesfully deployed, updated and extended AppFS to make it the ready to use component it is today.
+
+The current version of AppFS supports ESP-IDF 5.3 and later and has bootloader modifications for the ESP32, ESP32-C6 and ESP32-P4 included. Other ESP32 variants are not supported yet.
+
+## Using the AppFS component in your projects
+
+Apps do *not* require any changes to be started using AppFS, you only need the AppFS component to build a launcher menu.
+
+To include the AppFS component in your launcher menu project first add the component as a requirement using idf.py:
+
+```
+idf.py add-dependency "badgeteam/appfs^1.0.0"
+```
+
+This makes the AppFS APIs available, but does not apply the required bootloader changes.
+
+To apply the bootloader changes either create two symlinks or copy the contents of the folders.
+
+```
+mkdir bootloader_components
+ln -s managed_components/badgeteam__appfs bootloader_components/appfs
+ln -s managed_components/badgeteam__appfs/bootloader_main bootloader_components/main
+```
+
+The component is now ready for use.
+
+```
+#include "esp_err.h"
+#include "esp_log.h"
+#include "appfs.h"
+
+void initialize_appfs(void) {
+    esp_err_t res = appfsInit(APPFS_PART_TYPE, APPFS_PART_SUBTYPE);
+    if (res != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize AppFS: %s", esp_err_to_name(res));
+        return;
+    }
+}
+```
+
+See the functions defined in [appfs.h](https://github.com/badgeteam/esp32-component-appfs/blob/main/include/appfs.h) for more information on how to use the library.
+
+## Partition table
+
+The `appfs.h` header defines a type and subtype for the AppFS partition:
+
+```
+#define APPFS_PART_TYPE    0x43 /*<! Default partition type of an appfs partition */
+#define APPFS_PART_SUBTYPE 0x3  /*<! Default partition subtype of an appfs partition */
+```
+
+To create an AppFS partition add an entry to the partitions CSV file for your project:
+
+```
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset,   Size,
+appfs,  0x43, 3,       0x330000, 8000K,
+```
+
+## AppFS partition tools
+
+After ESP-IDF has downloaded the component a `tools` folder can be found at `managed_components/badgeteam__appfs/tools`. In this folder a set of Python scripts can be found for creating and managing AppFS partition data.
+
+### Creating an AppFS partition image
+
+In the partition table above the partition is 8000 KB in size. Converted to bytes 8000 KB becomes `8000 x 1024 = 8192000` bytes.
+
+A partition can be created using the following command:
+
+```
+python appfs_generate.py 8192000 example.bin
+```
+
+To add firmware binaries to the AppFS partition file the `appfs_add_file.py` tool can be used:
+
+```
+python appfs_add_file.py example.bin myapp.bin "myapp" "My app" 1
+```
+
+The name and title fields are strings. The filename (`name` field) of the file can be a maximum of 48 bytes long and the `title` of the file can be 64 bytes long. The `version` field is an 16 bits unsigned integer with a range of 0 - 65535.
+
+The filename (`name` field) of the file is used in the AppFS API to identify files in the filesystem, filenames have to be unique. The `title` field is optional and may be used to include a human readable alternative to the filename. If unused the `title` field can be set to a blank string `""`. The `version` field is also optional and may be used to identify the installed version of an application, allowing for easier implementation of update mechanisms. If unused the `version` field can be set to `0`.
+
+===== FILE: software/badgelink/index.md =====
+# BadgeLink
+
+BadgeLink is a protocol for communicating with Tanmatsu over USB. It allows you to manage apps, settings and files on the device via WebUSB applications in Chromium based browsers or a Python script.
+
+## Downloading the tools
+
+You can find the Python script on the [releases](https://github.com/badgeteam/esp32-component-badgelink/releases) page of the BadgeLink repository. Download the `tools.zip` artifact and unzip it into a folder.
+
+Make sure Python is installed on your computer.
+
+## Installing the tools
+
+A bash shell script has been provided to automatically create a Python virtual environment and install the required libraries into the environment. On Linux and Mac machines you can run this script to automate the process.
+
+On Windows you can manually create the virtual environment by running the following commands in a command window:
+
+```
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Permissions for accessing the USB device on Linux
+
+Copy the `60-badgelink.rules` file to `/etc/udev/rules.d` on your system. Then reload the udev rules and trigger re-detection of hardware.
+
+```
+sudo cp 60-badgelink.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+## Running the BadgeLink tool
+
+On Linux and Mac the `badgelink.sh` script automatically starts the `badgelink.py` script in the virtual environment. On Windows you have to manually enable the virtual environment as follows:
+
+```
+source .venv/bin/activate
+python badgelink.py
+```
+
+## Using the BadgeLink tool
+
+Make sure your Tanmatsu is set to `USB device mode`, by default the USB interface is set to debugging mode and you can change the mode easily by pressing the purple diamond key (second button from the top right of the keyboard). It might take a second before the icon changes but the icon on the top right of the screen will change from the bug to an USB icon to indicate that the USB port mode has been switched.
+
+In the next sections we assume you are using the `badgelink.sh` script. If you are using Windows replace `badgelink.sh` in the commands below with `python badgelink.py` and make sure the virtual envirotnment is active in the command window you are using.
+
+### AppFS
+
+#### Listing installed applications
+
+```
+./badgelink.sh appfs list
+```
+
+This command will list all the application binaries currently installed into the AppFS partition of the flash chip.
+
+Example output:
+
+```
+slug        | title       | version | size 
+------------+-------------+---------+------
+konsool64   | Konsool 64  | 1       | 833K 
+synthwave   | Synthwave   | 1       | 438K 
+coprocessor | Coprocessor | 1       | 1063K
+```
+
+In this context `slug` is a lowercase ascii string without spaces, formatted in such a way to ensure the name can be used as filename. The `slug` is used for coupling the binary in AppFS with its related files on the FAT partition of flash or the SD card in the `/apps/<slug>/` folder. The `slug` filename needs to be unique for every file in the AppFS.
+
+The `title` field is a human readable name for the application, this string is visible in the menu and you can safely use uppercase letters and spaces in this string.
+
+The `version` field contains an integer number used to couple the version of the installed binary in AppFS to the version of its related files on the FAT partition.
+
+The `size` field contains the size of the application binary in kilobyte.
+
+#### View partition size and usage
+
+```
+./badgelink.sh appfs usage
+```
+
+This command gives you information on the size of the AppFS partition and the amount of space in use by the installed applications.
+
+Example output:
+
+```
+Usage: 2432K / 8128K (29.9%)
+```
+
+#### Deleting an application
+
+```
+./badgelink.sh appfs delete synthwave
+```
+
+The last argument in this command is the `slug` filename of the app you want to remove from AppFS, you can find the `slug` filename using the list command.
+
+#### Copying an app from the device to your computer
+
+```
+./badgelink.sh appfs download konsool64 konsool64.bin
+```
+
+This command transfers a file on the AppFS partition to your computer. The last two arguments are the `slug` filename of the app and the filename of the output file on your computer.
+
+#### Copying an app from your computer to the device
+
+```
+./badgelink.sh appfs upload test "An example app" 123 firmware.bin
+```
+
+This command transfers a file on your computer to the AppFS partition. The argumens are the `slug` filename you want the application to have, this name has to be unique, followed by the `title` of the app, in the example above quotes were added around the string to allow the use of spaces. After that comes the `version` argument, an integer number, when testing you can use any number you want, for example `0`. And the last argument is the filename of the firmware binary you want to upload to the device.
+
+If you have just compiled the example app, take a look in the build folder to find the `firmware.bin` file. This file is the only file you need for installing your app.
+
+#### Starting an app
+
+To start an app on the AppFS partition you can use the `start` command:
+
+```
+./badgelink.sh start synthwave
+```
+
+In which the `synthwave` argument is the slug name of the app to start.
+
+### NVS (Non-volitile storage)
+
+NVS is a partition on the flash which contains a key-value store for settings. Using BadgeLink you can list which keys are in use and read, write and delete the entries.
+
+#### Listing keys in use
+
+```
+./badgelink.sh nvs list
+```
+
+This command lists all the keys in use. To limit the results to a specific namespace the name of the namespace can be added as an extra argument.
+
+Example output:
+
+```
+namespace | key          | type  
+----------+--------------+-------
+wifi      | s00.ssid     | string
+wifi      | s00.password | string
+wifi      | s00.identity | string
+wifi      | s00.username | string
+wifi      | s00.authmode | u32   
+wifi      | s00.phase2   | u32   
+system    | ntp          | u8    
+system    | timezone     | string
+system    | tz           | string
+wifi      | s01.ssid     | string
+wifi      | s01.password | string
+wifi      | s01.identity | string
+wifi      | s01.username | string
+wifi      | s01.authmode | u32   
+wifi      | s01.phase2   | u32
+```
+
+#### Reading an entry
+
+```
+./badgelink.sh nvs read system timezone string
+```
+
+To read an entry you specify the namespace, key and type of the entry you want to read. The tool then returns you the value.
+
+```
+type: NvsValueString
+stringval: "Europe/Amsterdam"
+
+'Europe/Amsterdam'
+```
+
+#### Writing an entry
+
+```
+./badgelink.sh nvs write test example string "Hello world"
+```
+
+The example command above creates or overwrites an entry in the namespace `test`, with key `example` and type `string`. The value `Hello world` gets written into the entry.
+
+
+#### Deleting an entry
+
+```
+./badgelink.sh nvs delete test example
+```
+
+The example command above deletes the entry `example` in the namespace `test`.
+
+### FAT filesystem
+
+The internal FAT filesystem partition and the SD card contents can also be manipulated using the BadgeLink tool.
+
+The internal FAT partition on the flash chip is mounted at `/int` and the SD card is mounted at the path `/sd`.
+
+#### Listing the contents of a directory
+
+To list the contents of the root of the internal flash chip filesystem you can run
+
+```
+./badgelink.sh fs list /int
+```
+
+This results in for example the following output:
+
+```
+type | path 
+-----+------
+dir  | icons
+```
+
+Type can be `dir` for a directory and `file` for a file.
+
+#### File statistics
+
+To query statistics for a specific file you can use the `stat` command:
+
+```
+./badgelink.sh fs stat /int/icons/menu/wifi_0.png
+```
+
+This gives you information about the size of the file and the timestamps for creation, modification and last access. Note that the timestamps have a high chance of not being accurate. If the timestamp is unavailable you will most likely see 1970-01-01 as the date.
+
+```
+Type:     file
+Size:     539
+Created:  1970-01-01 01:00:00
+Modified: 1980-01-01 00:00:00
+Accessed: 1970-01-01 01:00:00
+```
+
+#### Creating a directory
+
+```
+./badgelink.sh fs mkdir /int/example
+```
+
+Creates a directory called `example` in the root of the internal flash FAT filesystem.
+
+#### Removing a directory
+
+```
+./badgelink.sh fs rmdir /int/example
+```
+
+Removes a directory called `example` from the root of the internal flash FAT filesystem.
+
+#### Uploading a file from your computer to the device
+
+To send a file to the device you can use the `upload` command.
+
+```
+echo "Hello world" > example.txt
+./badgelink.sh fs upload /int/example.txt example.txt
+```
+
+#### Downloading a file from the device to your computer
+
+To retrieve a file from the device you can use the `download` command.
+
+```
+./badgelink.sh fs download /int/example.txt downloaded_file.txt
+```
+
+===== FILE: software/compiling_the_template_app/index.md =====
+# Compiling the template app
+
+## Setting up the environment on Windows
+
+On Windows we recommend using WSL (Windows Subsystem for Linux) to create a virtual Linux environment to work in.
+
+### Step 1: download `Ubuntu 24.04.1 LTS` from the Microsoft store.
+
+![Microsoft store](microsoft_store.png)
+
+Click the `Get` button. After the Linux environment is installed you can find it in the start menu.
+
+![Start menu](start_menu.png)
+
+After starting the Ubuntu environment you should be presented by the following prompt:
+
+![Bash shell](bash_shell.png)
+
+### Step 2: install required packages
+
+Run the following command to install the dependencies:
+
+```
+sudo apt-get install git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
+```
+
+Press `Y` when asked if you want to continue.
+
+![apt-get](packages.png)
+
+### Step 3: clone the repository
+
+Either clone the template repository or first use the template on Github to set up your own Git repository to work with.
+
+Then clone your repository into the Ubuntu environment:
+
+```
+git clone https://github.com/Nicolai-Electronics/tanmatsu-template
+```
+
+Replace the URL in the command above with the URL of your repository.
+
+![clone](clone.png)
+
+### Step 4: install the ESP-IDF SDK
+
+There are two options for installing ESP-IDF, the SDK and toolchain for compiling ESP32 firmware, made by Espressif.
+
+*Option 1* is installing ESP-IDF into a subfolder of your project. This will make no system wide changes to your system but does require a copy of ESP-IDF per project folder. This can quickly fill up your hard-disk if you have many projects.
+
+*Option 2* is installing ESP-IDF system wide. For this you need the [Espressif Installation Manager](https://docs.espressif.com/projects/idf-im-ui/en/latest/). We recommend this option for developers working on multiple projects at once.
+
+The `Makefile` included with the template project automatically finds ESP-IDF. It does so by first looking for two files (`.IDF_PATH` and `.IDF_TOOLS_PATH`), which you could create to point to a specific copy of ESP-IDF and its toolchain. If those files do not exist then it will try to find subfolders in the project folder (`esp-idf` and `esp-idf-tools`). If those folders are also not found then it will look for `~/.espressif/<version>/esp-idf` and `~/.espressif/tools`, which is where the Espressif Installation Manager installs ESP-IDF to.
+
+#### Option 1: installing ESP-IDF into a subfolder
+
+First enter the folder into which you have cloned the repository.
+
+```
+cd tanmatsu-template
+```
+
+Then run the following command to install ESP-IDF and the toolchain into subfolders of the working folder. The SDK and toolchain folders have been added to the `.gitignore` file so that they won't be committed into the repository when you commit your work.
+
+```
+make prepare
+```
+
+![esp-idf-prepare](esp_idf.png)
+
+![esp-idf-installed](esp_idf2.png)
+
+#### Option 2: installing ESP-IDF using EIM
+
+First install [Espressif Installation Manager](https://docs.espressif.com/projects/idf-im-ui/en/latest/) following the official guide. There is no need to install any version of ESP-IDF using the tool.
+
+After installing EIM, make sure to first enter the folder into which you have cloned the repository.
+
+```
+cd tanmatsu-template
+```
+
+Then run the following command to install ESP-IDF and the toolchain using EIM.
+
+```
+make eim-sdk
+```
+
+#### Step 5: compile the app
+
+Run the following command to compile the app:
+
+```
+make build
+```
+
+Optionally you can add a `DEVICE=` argument to select another target device. The default device is Tanmatsu. Currently only Tanmatsu and the MCH2022 badge by Badge.Team are supported.
+
+```
+make build DEVICE=mch2022
+```
+
+Build output can be found in the `build/tanmatsu` or `build/mch2022` folders depending on the selected target.
+
+The binary which can be installed on the target device can be found at `build/tanmatsu/application.bin`. This is the only file you need to run your app.
+
+You can choose to install your app as the main firmware for the target device, however do note that this will overwrite the launcher and all other already installed data on your device.
+
+For debugging this is the easiest way of working, however if you want to use your Tanmatsu for more applications you can use [BadgeLink](/software/badgelink) to install the app to the AppFS partition.
+
+If you have installed your firmware in place of the launcher firmware you can easily restore the launcher firmware using the [recovery website](https://recovery.tanmatsu.cloud).
+
+===== FILE: software/esp_idf_from_scratch/index.md =====
+# ESP-IDF from scratch
+
+ESP-IDF is can be a bit of a moving target at times, because of this we recommend not using one system wide installation but one per project. By doing this you can avoid compatibility problems between the ESP-IDF version and your projects.
+
+This document describes how to start a new ESP-IDF project with ESP-IDF installed on a per-project basis.
+
+## Requirements
+
+ - A computer with a Linux distro or a Debian/Ubuntu WSL2 environment installed
+ - Git should be installed (`sudo apt-get install git`)
+
+## Create a project folder
+
+Create a new folder in a place you can access, make sure there are no spaces in any part of the path.
+
+## Download ESP-IDF
+
+Find the [release of ESP-IDF](https://github.com/espressif/esp-idf/releases/) you want to use and inside of your new project folder execute the `git clone` command detailed in the release notes.
+
+For ESP-IDF version 5.5.2 the `git clone` command is:
+
+```
+git clone -b v5.5.2 --recursive https://github.com/espressif/esp-idf.git esp-idf-v5.5
+```
+
+## Installing ESP-IDF
+
+First you want to set two environment variables, `IDF_PATH` to set the path at which the ESP-IDF SDK is located and `IDF_TOOLS_PATH` to set the path to which ESP-IDF installs the toolchain files.
+
+You can do this by creating a new text file, name it for example `env`. Open it with your text editor and store the following commands into the file:
+
+```
+#!/usr/bin/env bash
+export IDF_PATH="$PWD/esp-idf-v5.5"
+export IDF_TOOLS_PATH="$IDF_PATH-tools"
+```
+
+After storing this file run `source env` to activate the environment variables in your current shell. You have to do this every time you open a new shell and want to start working on the project.
+
+In the shell in which you have sourced the environment file run the install command from the ESP-IDF folder:
+
+```
+./esp-idf-v5.5/install.sh
+```
+
+This should automatically create the `esp-idf-v5.5-tools` folder in your project directory. The installation process will end with a message reading
+
+```
+All done! You can now run:
+
+  . ./esp-idf-v5.5/export.sh
+```
+
+Ignore those instructions, instead you will need to extend the `env` file with the environment included with ESP-IDF. For that extend the `env` file as follows:
+
+```
+#!/usr/bin/env bash
+export IDF_PATH="$PWD/esp-idf-v5.5"
+export IDF_TOOLS_PATH="$IDF_PATH-tools"
+source "$IDF_PATH/export.sh"
+```
+
+Now source your environment again by running `source env` once more.
+
+The command output should end with:
+
+```
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+```
+
+This means ESP-IDF is now ready for use.
+
+## Creating a project
+
+Run `idf.py create-project hello_world` in which `hello_world` is the name of your new project.
+
+## Switching to a different ESP32 variant
+
+By default the ESP-IDF SDK targets the original `ESP32`. If you for example want to target the `ESP32-P4` you can do so by running:
+
+```
+idf.py set-target esp32p4
+```
+
+## Building your project
+
+To build the project simply run:
+
+```
+idf.py build
+```
+
+## Flashing your project
+
+To overwrite the firmware of an ESP32 board with your new project you can either run the `esptool.py` command presented by ESP-IDF in the build output or you can run:
+
+```
+idf.py flash --port /dev/ttyACM0
+```
+
+In which `/dev/ttyACM0` is the target serial port. On Windows this would be a `COM` port such as `COM5`, you can find out using the Windows `Device Manager`.
+
+
+## Viewing debug output
+
+ESP-IDF includes a monitor tool which automatically converts printed addresses into filename and line information.
+
+You can start the monitor using:
+
+```
+idf.py monitor --port /dev/ttyACM0
+```
+
+You can also build, flash and start the monitor in one command:
+
+```
+idf.py build flash monitor --port /dev/ttyACM0
+```
+
+To exit out of the monitor press `CTRL+]`.
+
+## Making your app print hello world
+
+The entry point of your app is the `app_main()` function in `main/hello_world.c`.
+
+Open that file and as `#include <stdio.h>` is already present you can simply add `printf("Hello world!\r\n");` to the main function to output `Hello world!` into the monitor.
+
+Simply run the flash and monitor command (`idf.py build flash monitor --port /dev/ttyACM0`) again to rebuild and flash your app. The monitor should start automatically after your app is compiled and flashed successfully and it should print `Hello world!` (after some logging of the boot process).
+
+## Installing the board support package for Badge.Team badges and Nicolai Electronics Tanmatsu
+
+Exit out of the monitor (`CTRL+]`). Then add the `badge-bsp` component using the command:
+
+```
+idf.py add-dependency "badgeteam/badge-bsp^1.0.0" 
+```
+
+Also take a look at [components.espressif.com](https://components.espressif.com/) for more fun libraries you can use in your projects.
+
+After adding the `badge-bsp` component to your project you can use the BSP to initialize the peripherals of the board. To do that add the `#include "bsp/device.h"` header to your `hello_world.c` file and run `bsp_device_initialize(...);` in your `app_main()` function.
+
+Your `hello_world.c` will look like this:
+
+```
+#include <stdio.h>
+#include "bsp/device.h"
+
+void app_main(void)
+{
+    const bsp_configuration_t bsp_configuration = {
+        .display =
+            {
+                .requested_color_format = BSP_DISPLAY_COLOR_FORMAT_24_888RGB,
+                .num_fbs                = 1,
+            },
+    };
+
+    esp_err_t res = bsp_device_initialize(&bsp_configuration);
+    if (res != ESP_OK) {
+      printf("Failed to initialize BSP\r\n");
+      return;
+    }
+
+    printf("Hello world!\r\n");
+}
+
+```
+
+Note: the color format provided can differ from the requested color format depending on the target hardware, for Tanmatsu 888RGB and 565RGB are both valid options which will be honoured, but for other targets this does not have to be the case.
+
+The `badge-bsp` component needs to be configured to target the Tanmatsu, by default it will target a stub target. You can select Tanmatsu as target using menuconfig:
+
+```
+idf.py menuconfig
+```
+
+Using the menuconfig screen go to `Component config -->`, `Badge.Team BSP -->`, `Board (...) -->` and select `Nicolai Electronics Tanmatsu` from the list.
+
+In addition to the target selection there are other options that need to be configured. Currently the `badge-bsp` component requires that the `RTC retained memory` has a user section. This is not enabled by default.
+
+To change this setting go back to the main menu of the menuconfig screen (`ESC`), then navigate to `Bootloader config --->` and select the `Reserve RTC FAST memory for custom purposes` option. Then set the `Size in bytes for custom purposes` option to `0x100`.
+
+Third, for ESP32-P4 projects (Tanmatsu projects) enabling the `experimental` high speed PSRAM feature is a must. On Tanmatsu your app will not have enough memory for the framebuffer otherwise. If you were to run your app as-is it would crash with the following error:
+
+```
+E (230) lcd.dsi.dpi: esp_lcd_new_panel_dpi(226): no memory for frame buffer
+E (230) st7701_mipi: esp_lcd_new_panel_st7701_mipi(103): create MIPI DPI panel failed
+```
+
+To enable PSRAM go back to the main menu of the menuconfig screen (`ESC`) and select the `Make experimental features visible` option. Then go to `Component config --->`, followed by `ESP PSRAM --->`. Select the `Support for external PSRAM` option and enter the new `PSRAM config --->` menu that appears. Enter the `Set PSRAM clock speed (20MHz clock speed)  --->` menu and select the `200MHz clock speed` option.
+
+Press `q` to quit, then press `y` to save.
+
+Now run `idf.py build flash monitor --port /dev/ttyACM0` again to build, flash and monitor the app.
+
+You are now ready to start using the project you created to do awesome things!
+
+===== FILE: software/flash_layout/index.md =====
+# ESP32-P4 flash layout
+
+The ESP32-P4 application processor has a 16MB flash chip attached to it for storing firmware, applications and files.
+
+## Manually flashing the launcher firmware using esptool
+
+Download the latest [release](https://github.com/Nicolai-Electronics/tanmatsu-launcher/releases) from the launcher firmware repository. For Tanmatsu you need the `tanmatsu.zip` package attached to the release.
+
+This zip archive contains `.bin` and `.elf` files.
+
+The `.elf` files are the full unstripped loadable application files with debug symbols. You only need those for debugging, for example to parse backtraces into human readable data.
+
+The `.bin` files only contain the required parts and have been rearranged to allow execution of the application. You can flash these files to the flash chip of the ESP32-P4 using `esptool`.
+
+| Filename              | Description                  | Flash address |
+|-----------------------|------------------------------|---------------|
+| bootloader.bin        | Second stage bootloader      | 0x002000      |
+| partition-table.bin   | Partition table              | 0x008000      |
+| ota_data_initial.bin  | A/B firmware selection reset | 0x01d000      |
+| tanmatsu-launcher.bin | Firmware                     | 0x020000      |
+| locfd.bin             | FAT filesystem               | 0xc20000      |
+
+To flash these files using `esptool.py` you can use the following command:
+
+```
+python -m esptool --chip esp32p4 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m 0x2000 bootloader.bin 0x8000 partition-table.bin 0x1d000 ota_data_initial.bin 0x20000 tanmatsu-launcher.bin 0xc20000 locfd.bin
+```
+
+Note that this will erase the files on the FAT partition of your Tanmatsu. If you only wish to reinstall the firmware you can run the following command, provided that the FAT partition in flash is already valid:
+
+```
+python -m esptool --chip esp32p4 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 16MB --flash_freq 80m 0x2000 bootloader.bin 0x8000 partition-table.bin 0x1d000 ota_data_initial.bin 0x20000 tanmatsu-launcher.bin
+```
+
+## Detailed flash layout
+
+The stock configuration of partitions on Tanmatsu is as follows:
+
+| Region start | Region end | Size                 | Description                    |
+|--------------|------------|----------------------|--------------------------------|
+| 0x0          | 0x1FFF     | 8 KB (2 sectors)     | *Unused*                       |
+| 0x2000       | 0x7FFF     | 24 KB (6 sectors)    | Second stage bootloader        |
+| 0x8000       | 0x8FFF     | 4 KB (1 sector)      | Partition table                |
+| 0x9000       | 0x18FFF    | 64 KB (16 sectors)   | *Unused*                       |
+| 0x19000      | 0x1CFFF    | 16 KB (4 sectors)    | Non-volatile storage           |
+| 0x1d000      | 0x1FFFF    | 12 KB (3 sectors)    | OTA data                       |
+| 0x20000      | 0x21FFFF   | 2 MB (512 sectors)   | Firmware partition A           |
+| 0x220000     | 0x41FFFF   | 2 MB (512 sectors)   | Firmware partition B           |
+| 0x420000     | 0xC1FFFF   | 8 MB (2048 sectors)  | Application filesystem         |
+| 0xc20000     | 0xFFFFFF   | 3.9 MB (992 sectors) | FAT filesystem                 |
+
+Notes:
+
+ - The unused section at the start of flash is used when secure boot is enabled, secure boot is permanently disabled on Tanmatsu to prevent accidental bricking
+ - Second stage bootloader offset (0x2000) is fixed because the first stage (ROM) bootloader always loads from this address
+
+===== FILE: software/index.md =====
+# Software
+
+```{toctree}
+:maxdepth: 2
+compiling_the_template_app/index
+appfs/index
+badgelink/index
+meshtastic/index
+esp_idf_from_scratch/index
+flash_layout/index
+```
+
+## Device drivers
+
+The invisible though crucial part of all software running on Tanmatsu. These ESP-IDF components provide  the building blocks for interfacing with the hardware on the Tanmatsu mainboard.
+
+| Component                     | Status                 | Repository                                                                                                              |
+|-------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| MIPI DSI display              | Published              | [esp32-component-mipi-dsi-abstraction](https://github.com/Nicolai-Electronics/esp32-component-mipi-dsi-abstraction)     |
+| Coprocessor                   | In progress            | [esp32-component-tanmatsu-coprocessor](https://github.com/Nicolai-Electronics/esp32-component-tanmatsu-coprocessor)     |
+| ES8156 audio DAC              | Published              | [esp32-component-es8156](https://github.com/Nicolai-Electronics/esp32-component-es8156)                                 |
+| BMI270 IMU                    | In progress            | [esp32-component-bmi270](https://github.com/Nicolai-Electronics/esp32-component-bmi270)                                 |
+
+### MIPI DSI display
+
+The Tanmatsu has a MIPI DSI display with a ST7701 controller. Espressif provides a driver for this controller, we added the correct initialization commands and configuration for the display on the Tanmatsu and packaged these in a component. In addition to the configuration of the Tanmatsu display the display included with the Espressif ESP32-P4 devkit is also supported by this component, allowing for easy switching between Tanmatsu hardware and the ESP32-P4 devkit.
+
+### Coprocessor
+
+This driver component manages communication with the coprocessor firmware via I2C and exposes functions for accessing all coprocessor functionality.
+
+### ES8156 audio DAC
+
+This driver component allows for configuring the ES8156 audio DAC via I2C.
+
+### BMI270 IMU
+
+This driver component wraps the Bosch SDK for the BMI270 IMU, implementing communication via I2C for the ESP32-P4.
+
+### In circuit programming
+
+These components are as invisible during normal use as they are useful when you need them. To do initial hardware bringup and to update the firmware of the coprocessor and the radio Tanmatsu needs a way to reprogram these chips from the ESP32-P4 application processor.
+
+| Component                     | Status                 | Repository                                                                                                              |
+|-------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| RVSWD for CH32V203            | Published              | [esp32-component-rvswd](https://github.com/Nicolai-Electronics/esp32-component-rvswd)                                   |
+| ESPTOOL² for ESP32-C6         | Proof of concept       |                                                                                                                         |
+
+### Tools
+
+The BSP (Board Support Package) wraps the driver components to provide an easy way to integrate board support for Tanmatsu (and other devices) into ESP-IDF projects.
+
+AppFS allows for dynamically installing and running ESP32 firmware from a special flash partition. This mechanism allows for installing and running apps directly from the Tanmatsu launcher.
+
+The LVGL BSP interface is a component providing the glue needed to use the LVGL graphics stack component provided by Espressif with the BSP component, mapping the keyboard buttons and correctly configuring the display and display rotation.
+
+| Component                     | Status                 | Repository                                                                                                              |
+|-------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| BSP                           | In progress            | [esp32-component-badge-bsp](https://github.com/badgeteam/esp32-component-badge-bsp)                                     |
+| {doc}`/software/appfs/index`  | Published              | [esp32-component-appfs](https://github.com/badgeteam/esp32-component-appfs)                                             |
+| LVGL BSP interface            | In progress            |                                                                                                                         |
+
+===== FILE: software/installing_the_template_app/index.md =====
+# Installing the template app
+
+After you have finished compiling the Template app the next step is installing the app onto your Tanmatsu.
+
+Your app is a full ESP32 firmware binary, meaning it can run without any of the Tanmatsu infrastructure such as the launcher. Because of this there are two directions you can take when debugging and testing your application.
+
+Option 1 is to overwrite the launcher by flashing your app as the main firmware of the device. This of course removes the launcher and all other apps from your device, but makes debugging using JTAG easier.
+
+Option 2 is to install your application binary to the AppFS partition using BadgeLink. By doing this your app will appear in the "Apps" menu of the launcher.
+
+If you're used to building projects with ESP32 microcontrollers installing your firmware directly (option 1) will feel like the familiar option, as it is the same for all ESP32 based devices. However instead of directly flashing we recommend using BadgeLink instead for most situations.
+
+## Flashing your app as primary firmware (option 1)
+
+{{% alert title="Warning" color="warning" %}}
+Following the procedure described in this section will overwrite the launcher and all other settings and apps installed on your device. You can restore the launcher using [the recovery website](https://recovery.tanmatsu.cloud).
+{{% /alert %}}
+
+For flashing your firmware three commands are available in the `Makefile` included with the template app:
+
+- flash
+- monitor
+- flashmonitor
+
+The `flash` command will flash the build output to the device using `esptool`. The `monitor` command opens the serial port monitoring tool included with ESP-IDF for viewing the log output of your application. The `flashmonitor` command does both at once, saving a couple of seconds of your time.
+
+The `flash` and `flashmonitor` targets will automatically call the `build` target so there is no need to manually run the build target before flashing.
+
+Just like the `build` target these make targets accept the `DEVICE` argument to set the targetted device, this defaults to `tanmatsu` but other targets like `mch2022`, `kami`, `esp32-p4-function-ev-board` and `hackaday2025` are also supported. Have a look in the Makefile to see the list of supported targets.
+
+## Installing your app using BadgeLink (option 2)
+
+BadgeLink is our custom USB protocol for interacting with Tanmatsu, it allows manipulating the AppFS partition, FAT partition and settings stored in the NVS partition.
+
+===== FILE: software/meshtastic/index.md =====
+# Meshtastic
+
+This document describes how to install Meshtastic compatible firmware onto your Tanmatsu. The Meshtastic firmware for Tanmatsu is in active development and not yet fully stable. You might experience crashes and bugs.
+
+Tanmatsu uses two ESP32 chips, one as application processor and one as radio. The GUI app for Meshtastic, running on the application processor can be installed as an app using BadgeLink. Support for installing applications in a similar fashion on the radio is still being worked on. Because of this it is currently required to replace the radio firmware which provides the launcher and apps on the application processor with WiFi and BLE access when installing Meshtastic onto the radio.
+
+A tool for flashing Meshtastic or the default "ESP-HOSTED" firmware to the radio will soon be provided as a web application making use of Webserial to connect to your Tanmatsu. It is also possible to flash firmware to the radio using esptool.py, the flashing script provided by Espressif. This guide explains how to flash Meshtastic using esptool.py, which is assumed to be installed and available on your system.
+
+ - This software is not stable yet, you will experience crashes, mostly of the GUI software. We hope to resolve these issues soon but keep this in mind when you install the app.
+ - BLE does not work properly due to a bug in the Meshtastic radio firmware. You can connect to the radio using the official Meshtastic frontend apps in the webbrowser and on your phone over USB and WiFi without issues. This is a software bug in the Meshtastic firmware on all ESP32-C6 targets which we hope gets resolved soon.
+
+## Using the web recovery site
+
+Using the web recovery to replace the launcher with the Meshtastic frontend and the ESP-HOSTED radio firmware with Meshtastic is currently the most stable and preferred way of installing Meshtastic on Tanmatsu. You can find the recovery website at [recovery.tanmatsu.cloud/](https://recovery.tanmatsu.cloud/). A Chromium based browser (Chrome, Edge, Opera etc...) is required as this website uses webserial to communicate with the chips in Tanmatsu.
+
+If your Tanmatsu is stuck in a bootloop simply hold down the third button on the right side of the device while powering on the device to start the ESP32-P4 in bootloader mode.
+
+Flashing Meshtastic or the launcher firmware happens in two stages: first flash the application processor by connecting to the first serial port exposed by the device. After flashing turn the device off and on again to start the ESP32-P4 application processor. When the frontend is running the ESP32-C6 radio will be enabled which should expose a second serial port, connect to that port then flash the radio firmware. If the second serial port does not show up press Fn + orange triangle on the homescreen of the launcher firmware to force the radio into bootloader mode.
+
+After flashing the radio again turn your Tanmatsu off and on again, you should now be greeted by the Meshtastic initial setup menu.
+
+
+## Requirements
+
+ - [Package containing builds of the Meshtastic radio firmware and GUI application](tanmatsu-meshtastic-preview.zip) **OUTDATED, will be updated to match the recovery website soon**
+ - [BadgeLink tools](https://github.com/badgeteam/esp32-component-badgelink/releases/download/v0.0.2/tools.zip)
+ - [Esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
+ 
+Download the two archives linked to above and extract them to a folder. Then open a command prompt in that same folder.
+
+## Installing the radio firmware
+
+The first step is to replace the ESP-HOSTED radio firmware normally running on the ESP32-C6 with the Meshtastic firmware.
+
+### Controlling the state of the radio using the launcher firmware
+
+If the launcher is unable to communicate with the radio via the protocol implemented by ESP-HOSTED the launcher will automatically power off the radio. You can see the state of the radio by looking at the color of the radio LED, which is the middle LED on the left side of the front of Tanmatsu. If the LED is green the radio is powered on and working, if the LED is blue the radio is in bootloader mode and if the LED is off then the radio is powered off.
+
+While on the homescreen of the launcher firmware you can press a key combination to force the radio into either of the three states (off, bootloader and on).
+
+| Key combination      | Radio state | LED color |
+|----------------------|-------------|-----------|
+| Fn + red X           | Off         | Off       |
+| Fn + orange triangle | Bootloader  | Blue      |
+| Fn + yellow square   | On          | Green     |
+
+The radio can be flashed using the online recovery tool or using esptool.py via the USB interface exposed by the radio when the radio is in either bootloader or on state. Sometimes the firmware on the radio can cause issues when trying to flash, in such a situation it is useful to try flashing while in bootloader mode. The bootloader is located in read-only memory and will always work, regardless of the state of the installed firmware.
+
+### Flashing firmware to the radio using esptool.py
+
+Both the application processor and the radio expose a serial port for debugging and flashing when enabled. The first serial port to appear is the ESP32-P4 application processor and the second serial port is the ESP32-C6 radio.
+
+You can install the Meshtastic firmware by first erasing and then overwriting the firmware on the ESP32-C6 radio using the following commands:
+
+```
+esptool.py --chip esp32c6 erase_flash
+esptool.py --chip esp32c6 write_flash 0x0 radio/bootloader.bin 0x10000 radio/firmware.bin 0x8000 radio/partitions.bin
+```
+
+## Installing the GUI app
+
+Now that the radio is running Meshtastic the GUI app can be used to interact with the Meshtastic firmware running on the radio.
+
+### Switching the USB mode of the ESP32-P4 to BadgeLink mode
+
+Press the purple diamond button while on the homescreen of the launcher firmware. The bug icon in the top right corner of the screen should now be replaced with an USB icon. In BadgeLink mode the application processor exposes an interface which allows for installing applications. You can use this interface using the BadgeLink tools.
+
+### Installing the Meshtastic app
+
+Installing the Meshtastic GUI is done using BadgeLink.
+
+Run the following command to install the Meshtastic GUI application:
+
+```
+./badgelink.sh appfs upload meshtastic "Meshtastic" 0 meshtastic-gui.bin
+```
+
+===== FILE: user_manual/index.md =====
+# User manual
+
+```{toctree}
+:hidden:
+self
+```
+
+## Introduction
+
+Congratulations! You just got your hands on your Tanmatsu, we bet you're excited to get started so let's not delay and get right to it!
+
+This section of the documentation website explains how to use your Tanmatsu. Information for developers can be found in the other sections.
+
+## Connectors and buttons
+
+There are a lot of connectors and buttons on Tanmatsu, let's start with the basics: how do you turn the device on and off?
+
+### Right side
+
+On the right side of the device you will find three buttons and a couple of connectors.
+
+![Right side of Tanmatsu](right_side.png)
+
+From the top the first button is the power button. Pressing this button for `2.5 seconds` will power on the device. If you want to turn off the device simply hold it for `half a second`.
+
+The `+` and `-` buttons normally have software defined functions, for example changing audio volume. Since the function depends on the software the function of these buttons will differ between applications. In the launcher the buttons are currently unused.
+
+The `-` button also allows for device recovery in case the installed firmware somehow makes it impossible to connect to the device via USB. Simply press the `-` button while powering on the device to force the ESP32-P4 application processor into `bootloader` mode. In this mode you can flash firmware using `esptool.py` or using the [web recovery](https://recovery.tanmatsu.cloud) application.
+
+The `QWIIC` connector allows for connecting accessories. [QWIIC](https://www.sparkfun.com/qwiic), otherwise called [STEMMA QT](https://learn.adafruit.com/introducing-adafruit-stemma-qt/what-is-stemma) is a standard developed by Sparkfun and Adafruit that makes use of a JST style SH 1.0mm pitch connector to connect accessories via `I2C` communication. The port on Tanmatsu makes use of two separate GPIO pins, allowing you to use the two data lines for any application. The `ESP32-P4` application processor can expose multiple peripherals on these pins, for example `I2C` (controller and peripheral), `I3C` (controller only) and `UART`.
+
+The `audio` connector allows for connecting headphones. The audio codec on Tanmatsu allows setting the audio volume level separately from the digital audio data stream coming from the application processor.
+
+### Left side
+
+On the left side of the device you will find a USB-A host port, the SD card reader and the CATT connector.
+
+![Left side of Tanmatsu](left_side.png)
+
+The USB-A port is connected directly to the ESP32-P4 application processor and is capable of 480mbit USB 2.0 speeds. The launcher software currently does not implement any functionality that utilizes this port but apps can of course make use of it.
+
+The SD card slot allows expanding the storage of your Tanmatsu using a FAT32 formatted micro SD card.
+
+The CATT port exposes 8 GPIOs and 3.3v in a layout that is compatible with both PMOD and SAO type expansion boards. Or you can connect breadboard wires for experimenting.
+
+### Top side
+
+The top side of the device features the USB-C port and the LoRa antenna SMA connector.
+
+## Charging your Tanmatsu
+
+You can charge your Tanmatsu by plugging in a power source (phone charger or computer) into the USB-C port. Tanmatsu will automatically power on when a power source is detected and battery charging will start automatically.
+
+Tanmatsu will only charge when on or in sleep mode. *If Tanmatsu is powered off the battery will not be charged even with a power source connected to the USB-C port.* The launcher firmware for Tanmatsu includes a mode which turns off the radio, display and keyboard backlight before putting the ESP32-P4 application processor into deep sleep mode. You can enter this mode by pressing the power button for less than half a second. You can check if your Tanmatsu is charging by looking at the color of the power LED.
+
+## The power LED
+
+Tanmatsu has multiple LEDs on its frontpanel. The LED at the top-left corner serves as power LED. The color of this the power LED usually indicates the state of the power management system.
+
+The power LED is `GREEN` when the device is running on battery, `YELLOW` when charging, `MAGENTA` when the battery has not been detected and blinking `RED` if a fault has occurred. When a fault occurs charging is automatically stopped. 
+
+## PMIC status LED
+
+There is a small red LED on the back of the main board. This LED provides additional status information about the state of the power management system of Tanmatsu.
+
+ - Off: the battery is not being charged
+ - Slow blinking: a PMIC fault has occurred
+ - Rapid blinking: Tanmatsu is trying to charge the battery but no battery is connected
+ 
+PMIC stands for "Power Management Integrated Circuit". Tanmatsu uses a BQ25895 PMIC from Texas Instruments to manage battery charging.
+
+## Power fault conditions
+
+A fault should not be an immediate cause of concern, but if a fault condition occurs repeatedly or the battery of your Tanmatsu no longer retains charge properly please consider replacing it. Tanmatsu contains a multiple layers of protection to prevent any damage to your device, the battery and it's surroundings. If charging is stopped due to a fault then most likely there is something wrong with your battery.
+
+The protection functions built into the Tanmatsu mainboard will, in addition to the battery protection circuit built into the battery itself, stop charging if it detects that the battery voltage is below the minimum safe threshold for a Lithium Polymer battery or above the maximum voltage threshold of a Lithium Polymer battery. In both cases the power LED will rapidly blink in red and the small red LED on the back of the mainboard will turn off or start blinking slowly.
+
+A situation that can trigger the under-voltage protection is a situation where the battery has drained below it's rated minimum voltage due to degradation when left completely empty for a long period of time. In this situation is is also possible that the battery simply is not detected, in which case the power LED will turn red when an external power source is connected. If the battery has accidentally reached a voltage below 3 volt then the battery will be disconnected to protect it. Normally the battery voltage recovers a bit automatically after leaving the battery alone for a few minutes. In this situation you can safely restart start charging the battery again after the voltage has reached it's normal level.
+
+The battery supplied with your Tanmatsu has a built-in protection circuit preventing the battery from draining below it's minimum rated voltage during normal use.
+
+As a general warning, keep in mind the following: a Lithium Polymer battery that has reached a voltage below 2.5 volt for a prolonged period of time can become chemically unstable, we recommend replacing the battery if your battery has drained below 2.5 volt. Recharging a Lithium Polymer battery that has been subjected to a situation where it reached a voltage of less than 2.5 volt can be dangerous, the battery may for example swell up and could potentially damage the device or it's surroundings.
+
+## Connecting via USB
+
+By default a Tanmatsu connected to a PC using its USB-C port will show up as one or two (if the radio is enabled) USB-serial/JTAG peripherals. Connecting to the serial interface using a terminal emulator program allows you to see the debug output of the currently running firmware. In this mode you can install new firmware (which will replace the launcher firmware completely) if you wish to do so. It is also possible to use the [recovery website](https://recovery.tanmatsu.cloud) to reinstall the launcher firmware.
+
+Pressing the purple diamond key while on the home screen of the launcher firmware will switch the USB connection into BadgeLink mode. Using BadgeLink you can install firmware binaries to a special partition which allows starting firmware as an app. Firmware installed to this partition shows up in the apps menu of the launcher firmware. It also allows for managing files on the FAT filesystem on the internal flash and the SD card, as well as management of configuration parameters.
+

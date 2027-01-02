@@ -1,0 +1,6150 @@
+{
+  "version": "v1-tanmatsuexpert",
+  "total": 1535,
+  "tokens": [
+    {
+      "token": "<pad>",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "<bos>",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "<eos>",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "<unk>",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "!",
+      "tier": "punctuation"
+    },
+    {
+      "token": "\"",
+      "tier": "punctuation"
+    },
+    {
+      "token": "#",
+      "tier": "punctuation"
+    },
+    {
+      "token": "$",
+      "tier": "punctuation"
+    },
+    {
+      "token": "%",
+      "tier": "punctuation"
+    },
+    {
+      "token": "'",
+      "tier": "punctuation"
+    },
+    {
+      "token": "(",
+      "tier": "punctuation"
+    },
+    {
+      "token": ")",
+      "tier": "punctuation"
+    },
+    {
+      "token": "+",
+      "tier": "punctuation"
+    },
+    {
+      "token": ",",
+      "tier": "punctuation"
+    },
+    {
+      "token": "-",
+      "tier": "punctuation"
+    },
+    {
+      "token": ".",
+      "tier": "punctuation"
+    },
+    {
+      "token": "/",
+      "tier": "punctuation"
+    },
+    {
+      "token": ":",
+      "tier": "punctuation"
+    },
+    {
+      "token": ";",
+      "tier": "punctuation"
+    },
+    {
+      "token": "<",
+      "tier": "punctuation"
+    },
+    {
+      "token": "=",
+      "tier": "punctuation"
+    },
+    {
+      "token": ">",
+      "tier": "punctuation"
+    },
+    {
+      "token": "?",
+      "tier": "punctuation"
+    },
+    {
+      "token": "\\",
+      "tier": "punctuation"
+    },
+    {
+      "token": "]",
+      "tier": "punctuation"
+    },
+    {
+      "token": "^",
+      "tier": "punctuation"
+    },
+    {
+      "token": "_",
+      "tier": "punctuation"
+    },
+    {
+      "token": "~",
+      "tier": "punctuation"
+    },
+    {
+      "token": "--after",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "--before",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "--chip",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "--flash",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "--recursive",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "--reload-rules",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "-b",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "-m",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "-r",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0-0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "04",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x002000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x008000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x01d000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x020000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x08",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x100",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x10000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x18fff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x19000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x1cfff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x1d000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x1fff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x1ffff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x2000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x20000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x21ffff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x220000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x330000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x41ffff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x420000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x43",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x50",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x5f",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x62",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x68",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x6a",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x7fff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x8000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x8fff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0x9000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0xc1ffff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0xc20000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "0xffffff",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "10",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "10-pin",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "1024",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "104050",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "10mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "11",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "12",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "123",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "12mbit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "13",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "14",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "144",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "15",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "16",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "16-bit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "160",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "16m",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "16mb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "17",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "18",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "19",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "1970-01-01",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "1a",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2-pin",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "20",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "200mhz",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2048",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "20kb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "20ma",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "21",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "215",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "22",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "22-pin",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "23",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "24",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "24-bit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2432k",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "24c02",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "24v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "25",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2500",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2500mah",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "256",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "26",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "27",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "27mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "28",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "29",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "2v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "30",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "31",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "32",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "32-bit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "32mb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "33",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "330cd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "34",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "35",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "352",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "36",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "36-pin",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "360mhz",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "37",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "38",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "3d",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "3v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "4-2015",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "40",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "400",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "40mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "433mhz",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "45",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "46",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "460800",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "47",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "48",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "480",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "480x800",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "49",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "4ghz",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "5-tools",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "50",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "51",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "512",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "51k",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "52",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "52mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "53",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "54",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "565rgb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "5a",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "5mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "5v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "60-badgelink",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "64",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "65535",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "65536",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "69-key",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "7",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "8",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "8000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "8000k",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "800x480",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "802",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "80m",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "8128k",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "8192000",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "84",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "850",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "86",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "868",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "888rgb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "8v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "9",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "915mhz",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "930",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "97",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "992",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "a",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "a0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "a1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "a2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "about",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "abstraction",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accelerometer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accented",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accept",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accepts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "access",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accessible",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accessories",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accidental",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "accurate",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "action",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "actions",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "activate",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "active",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "activity",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "adafruit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "adapter",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "add",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "add-dependency",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "add-on",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "add-ons",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "adding",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "address",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "addressable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "addresses",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "after",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "again",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "against",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "all",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "allow",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "allowed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "allowing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "allows",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "alphanumeric",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "already",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "also",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "alt",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "altgr",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "always",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "amount",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "amplifier",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "an",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "and",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "another",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "answer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "antenna",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "any",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ap3032ktr",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "api",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "app",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "appears",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "appfs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "application",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "applications",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "apply",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "applying",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "apps",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "apt-get",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "are",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "argument",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "around",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "artifact",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "as",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ascii",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "assemble",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "assembling",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "at",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "attached",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "audio",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "authoritative",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "automatic",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "automatically",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "available",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "avoid",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "b",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "back",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "backlight",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "backtraces",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "badge",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "badge-bsp",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "badgelink",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "badges",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "badgeteam",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "band",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "based",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bash",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "basic",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "battery",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "be",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "because",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "become",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "becomes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "been",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "before",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "being",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "below",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "between",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bin",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "binaries",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "binary",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bison",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bitmask",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bits",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "black",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "blank",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ble",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "blink",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "blinks",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "blue",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bluetooth",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bmi270",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "board",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "boards",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bolts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "boost",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "booster",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "boot",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bootloader",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bootloop",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bosch",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "both",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bottom",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "boxed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bq25895",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bq25895rtw",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bricking",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "brightness",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bringup",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "browser",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "browsers",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "browses",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bsp",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "buffer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bug",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "build",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "built-in",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bulbdk",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bus",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "but",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "button",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "buttons",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "by",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "byte",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "bytes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "c",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "call",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "called",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "camera",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "can",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cannot",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "capable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "capacity",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "carbon",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "card",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cards",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "carry",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "case",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "catt",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "caution",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ccache",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cell",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cern-ohl-p",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ch32v203",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ch32v203c8t6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ch32v20x",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ch32v30x",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "chance",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "changes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "changing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "char",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "character",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "charge",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "charged",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "charges",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "charging",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "chemically",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "chip",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "chips",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "chrome",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "chromium",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "circle",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "circuit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "circuits",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "clock",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "clone",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cloud",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cmake",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "co2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "codec",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "color",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "colored",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "colors",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "com",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "com5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "combine",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "combined",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "combining",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "command",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "communicate",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "communicates",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "communicating",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "communication",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "community",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "compared",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "compatibility",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "compatible",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "compile",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "component",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "components",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "computer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "concept",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "config",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "configuration",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "configure",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "configured",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "configures",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "configuring",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connect",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connected",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connecting",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connection",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connectivity",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connector",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connectors",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "connects",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "console",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "constant",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "contain",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "containing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "contains",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "content",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "contents",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "control",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "controllable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "controlled",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "controller",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "controls",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "converter",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "converts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "coprocessor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "copy",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "core",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "corner",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cortex",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "coupling",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cover",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "coverage",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cpu",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "crashes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "create",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "create-project",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "created",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "creates",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "creation",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "cross",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "csi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ctrl",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "current",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "currently",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "custom",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "d7",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dac",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dacs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "data",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dc",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "debian",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "debug",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "debugger",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "debugging",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "debugs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "decoded",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dedicated",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "deep",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "default",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "defaults",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "defined",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "delete",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "deletes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "depending",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "depends",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "deployed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "descriptor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "design",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "designs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "detect",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "detected",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "determined",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "developed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "development",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "device",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "devices",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "devkit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dfu-util",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "diacritical",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "diamond",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "different",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "differential",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "digital",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dimensions",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dio",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "diode",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dioxide",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dir",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "directly",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "directory",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "disabled",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "disabling",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "disconnected",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "disconnects",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "display",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "displayed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "distro",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dn",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "do",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "documented",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "does",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "domain",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "domburg",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dome",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "down",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "download",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "downloaded",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "downloading",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "downloads",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "downstream",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dp",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dpi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "draining",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "driver",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dsi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dual",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dual-core",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "due",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "during",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dust",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "dynamically",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e10",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e11",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e12",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e13",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e22-400m22s",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e22-900m22s",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e7",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e8",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "e9",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "each",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "early",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "easier",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ebyte",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "edge",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "editable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "eeprom",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "eight",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "eim",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "eim-sdk",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "electronics",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "elf",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "emoji",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "enable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "enabled",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "enabling",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "energy",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "enough",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "enters",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "entry",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "env",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "environment",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "erase",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "erases",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "es8156",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp-hosted",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp-hosted-mcu",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp-idf",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp-idf-tools",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp-idf-v5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-c6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-c6-wroom-1-n8",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-appfs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-badge-bsp",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-bmi270",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-es8156",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-mipi-dsi-abstraction",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-rvswd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-component-tanmatsu-coprocessor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-p4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-p4-function-ev-board",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32-p4nrw32",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32c6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esp32p4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "espressif",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esptool",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "esptool2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "etc",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "even",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "event",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "events",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "everest",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "every",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "example",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "exceed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "execution",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "exit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "expands",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "expansion",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "experimental",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "export",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "expose",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "exposed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "exposes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ext",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "extend",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "extended",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "external",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "extrudr",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "f6",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "facing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "factory",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "failed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fast",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fat",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fat32",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fault",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fbs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "feature",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "features",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "feedback",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "female",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "field",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "filament",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "file",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "filename",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "filenames",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "files",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "filesystem",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "finish",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "firmware",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "firmwares",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "first",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fixed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "flash",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "flashed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "flashes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "flashing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "flashmonitor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "flex",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fm8002a",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fn",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "folder",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "font",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "for",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "force",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "forces",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "format",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "formatted",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "found",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "frame",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "framebuffer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "freecad",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "freq",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "from",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "front",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "frontend",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "full",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "fully",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "function",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "functionality",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "functions",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "g",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "g-fsk",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gameconsole",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "generate",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "git",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "github",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "given",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gives",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gnd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gperf",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gpio",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gpio34",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gpio35",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gpios",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gr",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "graphics",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "grb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "green",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ground",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gui",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "gyroscope",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "h",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "haandrikman",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hackaday2025",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "half",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "happens",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hard",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hardware",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "has",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "have",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "head",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "header",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "headphone",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "headphones",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "height",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hello",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hex",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hidden",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "high",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hold",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "holding",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "home",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "homescreen",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "honoured",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "host",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "https",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "hub",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "human",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "humidity",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "i",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "i2c",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "i2s",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "i3c",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "icon",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "icons",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "identification",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "identifies",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "identify",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "identifying",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "idf",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ieee",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ieee802",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "if",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ignored",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ignoring",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "implements",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "imu",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "in",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "include",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "included",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "includes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "including",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "inclusion",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "incorporating",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "indicates",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "information",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "infrastructure",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "initial",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "initialize",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "input",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "inside",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "install",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "installable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "installation",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "installed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "installing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "installs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "instruments",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "int",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "integer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "interface",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "interfaces",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "internal",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "international",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "into",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "io",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ion",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ip",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ipex-1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "is",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "issues",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "it",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "its",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jack",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jelle",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jeroen",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jp1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jst",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jtag",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "jumper",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "kami",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "kb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "keep",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "key",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "key-value",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "keyboard",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "keychain",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "keymap",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "keys",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "kicad",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "kilobyte",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "know",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "konsool64",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "l",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lanes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "last",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "later",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "launcher",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "layer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "layout",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lcd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ldo",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led0",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led0-b",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led0-g",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led0-r",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led5-b",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led5-g",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "led5-r",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "leds",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "left",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "left-right",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "length",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "less",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "letter",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "letters",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "level",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "levels",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lh397k-ic01",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "li-po",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "libffi-dev",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "libraries",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "libssl-dev",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "libusb-1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "license",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "like",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "likely",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "limitations",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "limited",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "limiting",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "line",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lines",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "linux",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "list",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lists",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lithium",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "loadable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "loading",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "loads",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "located",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "location",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "locfd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "log",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "logic",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "long",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "looks",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lora",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "low",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lower",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lowercase",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lrck",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "lvgl",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "m2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "m2x15m",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "m2x5mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mac",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "made",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "magenta",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mah",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "main",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mainboard",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "make",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "makefile",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "makes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "male",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "manage",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "managed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "management",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "manager",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "manages",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "managing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mandatory",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "manipulating",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "manually",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "manufacturer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mapped",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "maps",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "marked",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "marks",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "master",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "match",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "matrix",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "maximum",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "may",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mbit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mch2022",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mclk",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "meaning",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "memory",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "menu",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "menuconfig",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mesh",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "meshtastic",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "meshtastic-gui",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "message",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "messages",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "metal",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "method",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mhz",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "micro",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "microcontroller",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "microsoft",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "middle",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mini",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "minimum",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "minus",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mipi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mkdir",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mmc",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mode",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "model",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "models",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modern",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modification",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modifications",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modified",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modifier",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modulation",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "module",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "modules",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "monitor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "monitoring",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mono",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "most",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mostly",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mounted",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mtck",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mtdi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mtdo",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "mtms",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "must",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "my",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "myapp",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "n",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "name",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "named",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "namespace",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "navigation",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "need",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "needed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "needs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "networking",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "never",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "new",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "next",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "nicolai",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "nicolai-electronics",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ninja-build",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "no",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "nominal",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "non-volatile",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "nor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "normally",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "not",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "num",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "number",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "nuts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "nvs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "o",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "occurred",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "of",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "off",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "official",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "offset",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ohm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "omits",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "on",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "on-board",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "once",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "one",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "only",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "open",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "opened",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "opens",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "opera",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "option",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "optional",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "optionally",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "options",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "or",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "orange",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "order",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "orientation",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "original",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "originally",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ota",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "other",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "otherwise",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "out",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "output",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "outputs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ov5647",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "over",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "overrule",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "overwrites",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "own",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "p",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "p4",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "package",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "page",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pairs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "panel",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "parameters",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "parsing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "part",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "partition",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "partition-table",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "partitions",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "parts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "path",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "path-tools",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pc",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "per",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "period",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "peripheral",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "peripherals",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "permanently",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "personality",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ph",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ph-2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "phone",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "phy",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "phys",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "picker",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "picoblade",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pin",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pinheader",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pinout",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pinout-compatible",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pins",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pinsocket",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pip",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pitch",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "place",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "planned",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "plug",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "plugged",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "plugging",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "plugs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "plus",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pmic",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pmod",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "png",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pocketsprite",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "point",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "polymer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "populated",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "port",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "possible",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "power",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "powered",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "powering",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "powers",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pre-installed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pre-order",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "prepare",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "presents",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "press",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pressed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pressing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "prevent",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "preventing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "primary",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "print",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "printables",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "printed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "printers",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "printf",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "printing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "problems",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "processor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "production",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "programmer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "programs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "progress",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "project",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "projects",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "prolonged",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "proof",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "properly",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "protect",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "protected",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "protection",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "protective",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "protocol",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "provide",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "provides",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "prusa",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pseudo",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "psram",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "published",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pull",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pull-up",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pulled",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "purple",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "purpose",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "purposes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "push",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "puts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pwd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "pwm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "py",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "python",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "python3",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "python3-pip",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "python3-venv",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "q",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "qt",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "quad",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "questions",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "quick",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "quit",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "qwerty",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "qwiic",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "r",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "radio",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rail",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rails",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ram",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "range",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rapid",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rapidly",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "raspberry",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rated",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rather",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reaches",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "read",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "readable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reader",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reads",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ready",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rearranged",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "receives",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reconfigured",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "recovery",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "recreated",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "red",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reference",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "regardless",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "region",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "register",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "registers",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "related",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "release",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "releases",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "remapped",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "removes",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "removing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "render",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "replaced",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "repository",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reprogramming",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reprograms",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "requested",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "require",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "required",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "requirements",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "requires",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "requiring",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reserve",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reset",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "resides",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "resistor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "resolution",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "resolved",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "restarting",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "restore",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "restored",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "retained",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "retrieves",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "reuse",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "revision",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rgb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rgb565",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rgb888",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "right",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "risc-v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rmdir",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rom",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "root",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rotation",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "row",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rtc",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rules",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "run",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "running",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "runs",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rvswd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "rx",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "s",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "safely",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sample",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sao",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "save",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scancode",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scanned",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scd40",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scd41",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scd4x",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scl",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sclk",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "screen",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "script",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "scripts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sd",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sda",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sdio",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sdk",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "second",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "seconds",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "section",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sector",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sectors",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "secure",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "select",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "selected",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "selection",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "self-discharge",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "semiconductor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sends",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sensor",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sensors",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "separate",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "separately",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sequence",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "serial",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "set",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "set-target",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sets",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "settings",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "setup",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "seven",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sh",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "share",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shared",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sheet",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shell",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shift",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shifted",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shifter",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shipping",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "short",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "should",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "show",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "shows",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "side",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sides",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "signal",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "simple",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "single",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "six",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "size",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sk6805-ec20",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sleep",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "slightly",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "slot",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "slow",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "slowly",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "slug",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sma",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "small",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "socket",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "software",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sold",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "soldered",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "source",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sourced",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "space",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "spacer",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "spaces",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sparkfun",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "speaker",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "special",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "special-character",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "specific",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "specifications",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "specifying",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "speed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "spi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "splits",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sprite",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "square",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "st7701",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "st7701s",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stack",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stage",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stages",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "standalone",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "standard",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "start",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "started",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "starting",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "starts",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "startup",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stat",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "state",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stay",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stays",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stemma",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stereo",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stopped",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "storage",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "store",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stored",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stores",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "storing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stream",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "string",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stub",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "stuck",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "style",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "subfolder",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "subfolders",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "subset",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "subsystem",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "subtype",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "such",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "sudo",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "superspeed",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "supplied",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "supply",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "support",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "supported",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "supporting",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "supports",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "swapped",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "swi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "switch",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "switched",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "switches",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "symbol",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "symbols",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "symlink",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "synthwave",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "system",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "table",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tanmatsu",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tanmatsu-addon-catt-jtag",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tanmatsu-launcher",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tanmatsu-mechanical",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tanmatsu-template",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "target",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "targets",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "team",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "temperature",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "template",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "test",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tested",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tewaycell",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "texas",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "text",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "than",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "that",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "the",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "their",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "them",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "then",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "theoretically",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "things",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "third",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "this",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "thread",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "three",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "through",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "time",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "timestamps",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "timezone",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "title",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "to",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "today",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tool",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "toolchain",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tools",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "top",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "total",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "transfers",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "triangle",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "trigger",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "trying",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "turned",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "turns",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "two",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "tx",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "txt",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "type",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "types",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "uart",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ubuntu",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "udev",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "udevadm",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unavailable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "under",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unique",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "units",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unread",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unsigned",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unstable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unstripped",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unusable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unused",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "unzip",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "up",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "updated",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "updates",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "upload",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "uppercase",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "upside",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "us",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usable",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usage",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usb-a",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usb-c",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usb-serial",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "usb1",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "use",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "used",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "user",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "uses",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "using",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "utf-8",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "v",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "v5",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "valid",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "variables",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "variant",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "variants",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "various",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "vbatt",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "venv",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "version",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "via",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "viewing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "virtual",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "visible",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "visual",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "volt",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "voltage",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "volume",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "votg",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "vsdc",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "vsys",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "vtref",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "w",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wake",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wakeup",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "was",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "waterproof",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wch",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "web",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "webbrowser",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "website",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "webusb",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "weight",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "well",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "were",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wget",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "what",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "when",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "whether",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "which",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "while",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "white",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wide",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "width",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wifi",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "will",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "windows",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wired",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "with",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "without",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "word",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "work",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "working",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "world",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "would",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wraps",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "write",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "writing",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wsl",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "wsl2",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "x",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "xpetg",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "y",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "years",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "yellow",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "yet",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "you",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "your",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "ytec",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "zero",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "zigbee",
+      "tier": "answers_existing"
+    },
+    {
+      "token": "zip",
+      "tier": "answers_existing"
+    }
+  ],
+  "tier_counts": {
+    "punctuation": 28,
+    "answers_existing": 1507
+  }
+}
